@@ -1,0 +1,43 @@
+import React from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { CaseProvider } from "./context/CaseContext";
+import { AppShell } from "./components/layout/AppShell";
+import { DashboardPage } from "./features/dashboard/DashboardPage";
+import { CasesPage } from "./features/cases/CasesPage";
+import { CaseOverviewPage } from "./features/cases/CaseOverviewPage";
+import { ImagingWorkstationPage } from "./features/imaging/ImagingWorkstationPage";
+import { CohortsPage } from "./features/cohorts/CohortsPage";
+import { JobsComputePage } from "./features/jobs/JobsComputePage";
+import { SettingsAuditPage } from "./features/settings/SettingsAuditPage";
+import { WorkflowModulePage } from "./features/gated/WorkflowModulePage";
+
+export const App: React.FC = () => {
+  return (
+    <BrowserRouter>
+      <CaseProvider>
+        <AppShell>
+          <Routes>
+            <Route path="/" element={<DashboardPage />} />
+            <Route path="/cases" element={<CasesPage />} />
+            <Route path="/cases/:caseId" element={<CaseOverviewPage />} />
+            <Route path="/imaging" element={<ImagingWorkstationPage />} />
+            <Route path="/segmentation" element={<WorkflowModulePage kind="segmentation" />} />
+            <Route path="/adc-analysis" element={<WorkflowModulePage kind="adc" />} />
+            <Route path="/btv" element={<WorkflowModulePage kind="btv" />} />
+            <Route path="/radiotherapy" element={<WorkflowModulePage kind="radiotherapy" />} />
+            <Route path="/comparison" element={<WorkflowModulePage kind="comparison" />} />
+            <Route path="/cohorts" element={<CohortsPage />} />
+            <Route path="/experiments" element={<WorkflowModulePage kind="experiments" />} />
+            <Route path="/models" element={<WorkflowModulePage kind="models" />} />
+            <Route path="/jobs" element={<JobsComputePage />} />
+            <Route path="/reports" element={<WorkflowModulePage kind="reports" />} />
+            <Route path="/settings" element={<SettingsAuditPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </AppShell>
+      </CaseProvider>
+    </BrowserRouter>
+  );
+};
+
+export default App;

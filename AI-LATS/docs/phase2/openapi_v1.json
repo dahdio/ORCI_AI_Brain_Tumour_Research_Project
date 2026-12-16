@@ -782,6 +782,332 @@
           }
         }
       }
+    },
+    "/api/v1/dashboard/summary": {
+      "get": {
+        "tags": [
+          "workstation"
+        ],
+        "summary": "Get Dashboard Summary",
+        "operationId": "get_dashboard_summary_api_v1_dashboard_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardSummaryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workstation/cases": {
+      "get": {
+        "tags": [
+          "workstation"
+        ],
+        "summary": "List Workstation Cases",
+        "operationId": "list_workstation_cases_api_v1_workstation_cases_get",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dataset Id"
+            }
+          },
+          {
+            "name": "dataset_name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dataset Name"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "name": "inclusion_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Inclusion Status"
+            }
+          },
+          {
+            "name": "segmentation_ready",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Segmentation Ready"
+            }
+          },
+          {
+            "name": "adc_ready",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Adc Ready"
+            }
+          },
+          {
+            "name": "dose_inspection_ready",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dose Inspection Ready"
+            }
+          },
+          {
+            "name": "rt_reopt_ready",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Rt Reopt Ready"
+            }
+          },
+          {
+            "name": "has_imaging",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Has Imaging"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 300,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedWorklistResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/detail": {
+      "get": {
+        "tags": [
+          "workstation"
+        ],
+        "summary": "Get Case Detail",
+        "operationId": "get_case_detail_api_v1_cases__case_id__detail_get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/phantoms/asymmetric": {
+      "get": {
+        "tags": [
+          "workstation"
+        ],
+        "summary": "Get Asymmetric Phantom Info",
+        "operationId": "get_asymmetric_phantom_info_api_v1_phantoms_asymmetric_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhantomInfoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/phantoms/asymmetric/{modality}": {
+      "get": {
+        "tags": [
+          "workstation"
+        ],
+        "summary": "Download Asymmetric Phantom Volume",
+        "operationId": "download_asymmetric_phantom_volume_api_v1_phantoms_asymmetric__modality__get",
+        "parameters": [
+          {
+            "name": "modality",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Modality"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1013,6 +1339,34 @@
         ],
         "title": "ArtifactRead"
       },
+      "CacheStats": {
+        "properties": {
+          "cache_dir": {
+            "type": "string",
+            "title": "Cache Dir"
+          },
+          "max_bytes": {
+            "type": "integer",
+            "title": "Max Bytes"
+          },
+          "used_bytes": {
+            "type": "integer",
+            "title": "Used Bytes"
+          },
+          "file_count": {
+            "type": "integer",
+            "title": "File Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cache_dir",
+          "max_bytes",
+          "used_bytes",
+          "file_count"
+        ],
+        "title": "CacheStats"
+      },
       "CaseCreate": {
         "properties": {
           "subject_id": {
@@ -1103,6 +1457,69 @@
           "case_code"
         ],
         "title": "CaseCreate"
+      },
+      "CaseDetailResponse": {
+        "properties": {
+          "case": {
+            "$ref": "#/components/schemas/CaseRead"
+          },
+          "subject": {
+            "$ref": "#/components/schemas/SubjectRead"
+          },
+          "dataset": {
+            "$ref": "#/components/schemas/DatasetRead"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/CaseSeriesItem"
+            },
+            "type": "array",
+            "title": "Series"
+          },
+          "segmentations": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Segmentations"
+          },
+          "adc_calibrations": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Adc Calibrations"
+          },
+          "artifact_lineage": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Artifact Lineage"
+          },
+          "jobs": {
+            "items": {
+              "$ref": "#/components/schemas/JobRead"
+            },
+            "type": "array",
+            "title": "Jobs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case",
+          "subject",
+          "dataset",
+          "series",
+          "segmentations",
+          "adc_calibrations",
+          "artifact_lineage",
+          "jobs"
+        ],
+        "title": "CaseDetailResponse"
       },
       "CaseRead": {
         "properties": {
@@ -1206,6 +1623,246 @@
           "created_at"
         ],
         "title": "CaseRead"
+      },
+      "CaseSeriesItem": {
+        "properties": {
+          "series_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Series Id"
+          },
+          "modality": {
+            "type": "string",
+            "title": "Modality"
+          },
+          "series_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Series Description"
+          },
+          "source_format": {
+            "type": "string",
+            "title": "Source Format"
+          },
+          "qc_status": {
+            "type": "string",
+            "title": "Qc Status"
+          },
+          "artifact_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Artifact Id"
+          },
+          "storage_provider": {
+            "type": "string",
+            "title": "Storage Provider"
+          },
+          "storage_key": {
+            "type": "string",
+            "title": "Storage Key"
+          },
+          "external_file_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External File Id"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes"
+          },
+          "shape": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Shape"
+          },
+          "spacing_mm": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Spacing Mm"
+          },
+          "orientation_code": {
+            "type": "string",
+            "title": "Orientation Code"
+          },
+          "affine_4x4": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Affine 4X4"
+          },
+          "physical_units": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Physical Units"
+          },
+          "dtype": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dtype"
+          },
+          "download_url": {
+            "type": "string",
+            "title": "Download Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "series_id",
+          "modality",
+          "source_format",
+          "qc_status",
+          "artifact_id",
+          "storage_provider",
+          "storage_key",
+          "sha256",
+          "size_bytes",
+          "shape",
+          "spacing_mm",
+          "orientation_code",
+          "affine_4x4",
+          "download_url"
+        ],
+        "title": "CaseSeriesItem"
+      },
+      "DashboardSummaryResponse": {
+        "properties": {
+          "total_datasets": {
+            "type": "integer",
+            "title": "Total Datasets"
+          },
+          "total_subjects": {
+            "type": "integer",
+            "title": "Total Subjects"
+          },
+          "total_cases": {
+            "type": "integer",
+            "title": "Total Cases"
+          },
+          "included_cases": {
+            "type": "integer",
+            "title": "Included Cases"
+          },
+          "excluded_cases": {
+            "type": "integer",
+            "title": "Excluded Cases"
+          },
+          "segmentation_ready_cases": {
+            "type": "integer",
+            "title": "Segmentation Ready Cases"
+          },
+          "adc_ready_cases": {
+            "type": "integer",
+            "title": "Adc Ready Cases"
+          },
+          "dose_inspection_ready_cases": {
+            "type": "integer",
+            "title": "Dose Inspection Ready Cases"
+          },
+          "rt_reopt_ready_cases": {
+            "type": "integer",
+            "title": "Rt Reopt Ready Cases"
+          },
+          "clinical_plan_reconstruction_ready_cases": {
+            "type": "integer",
+            "title": "Clinical Plan Reconstruction Ready Cases"
+          },
+          "imaging_loaded_cases": {
+            "type": "integer",
+            "title": "Imaging Loaded Cases"
+          },
+          "total_artifacts": {
+            "type": "integer",
+            "title": "Total Artifacts"
+          },
+          "jobs_by_status": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Jobs By Status"
+          },
+          "datasets": {
+            "items": {
+              "$ref": "#/components/schemas/DatasetSummaryItem"
+            },
+            "type": "array",
+            "title": "Datasets"
+          },
+          "recent_jobs": {
+            "items": {
+              "$ref": "#/components/schemas/JobRead"
+            },
+            "type": "array",
+            "title": "Recent Jobs"
+          },
+          "pilot_ready_cases": {
+            "items": {
+              "$ref": "#/components/schemas/EnrichedCaseItem"
+            },
+            "type": "array",
+            "title": "Pilot Ready Cases"
+          },
+          "cache_stats": {
+            "$ref": "#/components/schemas/CacheStats"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_datasets",
+          "total_subjects",
+          "total_cases",
+          "included_cases",
+          "excluded_cases",
+          "segmentation_ready_cases",
+          "adc_ready_cases",
+          "dose_inspection_ready_cases",
+          "rt_reopt_ready_cases",
+          "clinical_plan_reconstruction_ready_cases",
+          "imaging_loaded_cases",
+          "total_artifacts",
+          "jobs_by_status",
+          "datasets",
+          "recent_jobs",
+          "pilot_ready_cases",
+          "cache_stats"
+        ],
+        "title": "DashboardSummaryResponse"
       },
       "DatasetCreate": {
         "properties": {
@@ -1416,6 +2073,275 @@
           "created_at"
         ],
         "title": "DatasetRead"
+      },
+      "DatasetSummaryItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "doi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doi"
+          },
+          "access_tier": {
+            "type": "string",
+            "title": "Access Tier"
+          },
+          "license_id": {
+            "type": "string",
+            "title": "License Id"
+          },
+          "cloud_export_allowed": {
+            "type": "boolean",
+            "title": "Cloud Export Allowed"
+          },
+          "subject_count": {
+            "type": "integer",
+            "title": "Subject Count"
+          },
+          "case_count": {
+            "type": "integer",
+            "title": "Case Count"
+          },
+          "included_case_count": {
+            "type": "integer",
+            "title": "Included Case Count"
+          },
+          "segmentation_ready_count": {
+            "type": "integer",
+            "title": "Segmentation Ready Count"
+          },
+          "adc_ready_count": {
+            "type": "integer",
+            "title": "Adc Ready Count"
+          },
+          "dose_inspection_ready_count": {
+            "type": "integer",
+            "title": "Dose Inspection Ready Count"
+          },
+          "rt_reopt_ready_count": {
+            "type": "integer",
+            "title": "Rt Reopt Ready Count"
+          },
+          "metadata_jsonb": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata Jsonb"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "version",
+          "access_tier",
+          "license_id",
+          "cloud_export_allowed",
+          "subject_count",
+          "case_count",
+          "included_case_count",
+          "segmentation_ready_count",
+          "adc_ready_count",
+          "dose_inspection_ready_count",
+          "rt_reopt_ready_count"
+        ],
+        "title": "DatasetSummaryItem"
+      },
+      "EnrichedCaseItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "case_code": {
+            "type": "string",
+            "title": "Case Code"
+          },
+          "timepoint_label": {
+            "type": "string",
+            "title": "Timepoint Label"
+          },
+          "dataset_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Dataset Id"
+          },
+          "dataset_name": {
+            "type": "string",
+            "title": "Dataset Name"
+          },
+          "dataset_version": {
+            "type": "string",
+            "title": "Dataset Version"
+          },
+          "dataset_access_tier": {
+            "type": "string",
+            "title": "Dataset Access Tier"
+          },
+          "subject_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Subject Id"
+          },
+          "external_subject_id": {
+            "type": "string",
+            "title": "External Subject Id"
+          },
+          "age_years": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age Years"
+          },
+          "sex": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sex"
+          },
+          "diagnosis": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diagnosis"
+          },
+          "who_grade": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Who Grade"
+          },
+          "idh_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idh Status"
+          },
+          "treatment_status": {
+            "type": "string",
+            "title": "Treatment Status"
+          },
+          "cohort_inclusion_status": {
+            "type": "string",
+            "title": "Cohort Inclusion Status"
+          },
+          "exclusion_reason_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exclusion Reason Code"
+          },
+          "segmentation_ready": {
+            "type": "boolean",
+            "title": "Segmentation Ready"
+          },
+          "adc_ready": {
+            "type": "boolean",
+            "title": "Adc Ready"
+          },
+          "dose_inspection_ready": {
+            "type": "boolean",
+            "title": "Dose Inspection Ready"
+          },
+          "rt_reopt_ready": {
+            "type": "boolean",
+            "title": "Rt Reopt Ready"
+          },
+          "clinical_plan_reconstruction_ready": {
+            "type": "boolean",
+            "title": "Clinical Plan Reconstruction Ready"
+          },
+          "available_modalities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Available Modalities"
+          },
+          "series_count": {
+            "type": "integer",
+            "title": "Series Count",
+            "default": 0
+          },
+          "qc_status": {
+            "type": "string",
+            "title": "Qc Status",
+            "default": "pending"
+          },
+          "metadata_jsonb": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata Jsonb"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "case_code",
+          "timepoint_label",
+          "dataset_id",
+          "dataset_name",
+          "dataset_version",
+          "dataset_access_tier",
+          "subject_id",
+          "external_subject_id",
+          "treatment_status",
+          "cohort_inclusion_status",
+          "segmentation_ready",
+          "adc_ready",
+          "dose_inspection_ready",
+          "rt_reopt_ready",
+          "clinical_plan_reconstruction_ready"
+        ],
+        "title": "EnrichedCaseItem"
       },
       "HTTPValidationError": {
         "properties": {
@@ -1965,6 +2891,110 @@
           "sha256"
         ],
         "title": "ManifestArtifactRef"
+      },
+      "PaginatedWorklistResponse": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/EnrichedCaseItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "limit",
+          "offset",
+          "items"
+        ],
+        "title": "PaginatedWorklistResponse"
+      },
+      "PhantomInfoResponse": {
+        "properties": {
+          "phantom_id": {
+            "type": "string",
+            "title": "Phantom Id"
+          },
+          "shape": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Shape"
+          },
+          "spacing_mm": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Spacing Mm"
+          },
+          "orientation_code": {
+            "type": "string",
+            "title": "Orientation Code"
+          },
+          "affine_4x4": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Affine 4X4"
+          },
+          "adc_raw_scale_factor": {
+            "type": "number",
+            "title": "Adc Raw Scale Factor"
+          },
+          "landmarks": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Landmarks"
+          },
+          "mask_label_dictionary": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Mask Label Dictionary"
+          },
+          "modalities": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Modalities"
+          }
+        },
+        "type": "object",
+        "required": [
+          "phantom_id",
+          "shape",
+          "spacing_mm",
+          "orientation_code",
+          "affine_4x4",
+          "adc_raw_scale_factor",
+          "landmarks",
+          "mask_label_dictionary",
+          "modalities"
+        ],
+        "title": "PhantomInfoResponse"
       },
       "ResultImportResponse": {
         "properties": {

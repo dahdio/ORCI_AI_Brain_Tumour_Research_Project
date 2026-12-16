@@ -26,7 +26,15 @@ def create_app() -> FastAPI:
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
-        expose_headers=["X-Request-ID", "X-AI-LATS-Notice", "X-Artifact-ID", "X-Artifact-SHA256"],
+        expose_headers=[
+            "X-Request-ID",
+            "X-AI-LATS-Notice",
+            "X-Artifact-ID",
+            "X-Artifact-SHA256",
+            "Accept-Ranges",
+            "Content-Range",
+            "Content-Length",
+        ],
     )
 
     app.include_router(api_v1_router)

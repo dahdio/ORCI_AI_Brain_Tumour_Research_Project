@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter
 
-from api_app.api.v1.endpoints import artifacts, cases, datasets, health, jobs
+from api_app.api.v1.endpoints import artifacts, cases, datasets, health, jobs, workstation
 
 api_v1_router = APIRouter(prefix="/api/v1")
 api_v1_router.include_router(health.router)
@@ -10,3 +10,4 @@ api_v1_router.include_router(datasets.router)
 api_v1_router.include_router(cases.router)
 api_v1_router.include_router(artifacts.router)
 api_v1_router.include_router(jobs.router)
+api_v1_router.include_router(workstation.router)

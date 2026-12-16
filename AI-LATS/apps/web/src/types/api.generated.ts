@@ -35,6 +35,13 @@ export interface ArtifactRead {
   created_at: string;
 }
 
+export interface CacheStats {
+  cache_dir: string;
+  max_bytes: number;
+  used_bytes: number;
+  file_count: number;
+}
+
 export interface CaseCreate {
   subject_id: string;
   case_code: string;
@@ -48,6 +55,17 @@ export interface CaseCreate {
   rt_reopt_ready?: boolean;
   clinical_plan_reconstruction_ready?: boolean;
   metadata_jsonb?: Record<string, unknown>;
+}
+
+export interface CaseDetailResponse {
+  case: CaseRead;
+  subject: SubjectRead;
+  dataset: DatasetRead;
+  series: Array<CaseSeriesItem>;
+  segmentations: Array<Record<string, unknown>>;
+  adc_calibrations: Array<Record<string, unknown>>;
+  artifact_lineage: Array<Record<string, unknown>>;
+  jobs: Array<JobRead>;
 }
 
 export interface CaseRead {
@@ -65,6 +83,47 @@ export interface CaseRead {
   metadata_jsonb?: Record<string, unknown>;
   id: string;
   created_at: string;
+}
+
+export interface CaseSeriesItem {
+  series_id: string;
+  modality: string;
+  series_description?: string | null;
+  source_format: string;
+  qc_status: string;
+  artifact_id: string;
+  storage_provider: string;
+  storage_key: string;
+  external_file_id?: string | null;
+  sha256: string;
+  size_bytes: number;
+  shape: Array<number>;
+  spacing_mm: Array<number>;
+  orientation_code: string;
+  affine_4x4: Array<Array<number>>;
+  physical_units?: string | null;
+  dtype?: string | null;
+  download_url: string;
+}
+
+export interface DashboardSummaryResponse {
+  total_datasets: number;
+  total_subjects: number;
+  total_cases: number;
+  included_cases: number;
+  excluded_cases: number;
+  segmentation_ready_cases: number;
+  adc_ready_cases: number;
+  dose_inspection_ready_cases: number;
+  rt_reopt_ready_cases: number;
+  clinical_plan_reconstruction_ready_cases: number;
+  imaging_loaded_cases: number;
+  total_artifacts: number;
+  jobs_by_status: Record<string, unknown>;
+  datasets: Array<DatasetSummaryItem>;
+  recent_jobs: Array<JobRead>;
+  pilot_ready_cases: Array<EnrichedCaseItem>;
+  cache_stats: CacheStats;
 }
 
 export interface DatasetCreate {
@@ -97,6 +156,53 @@ export interface DatasetRead {
   metadata_jsonb?: Record<string, unknown>;
   id: string;
   created_at: string;
+}
+
+export interface DatasetSummaryItem {
+  id: string;
+  name: string;
+  version: string;
+  doi?: string | null;
+  access_tier: string;
+  license_id: string;
+  cloud_export_allowed: boolean;
+  subject_count: number;
+  case_count: number;
+  included_case_count: number;
+  segmentation_ready_count: number;
+  adc_ready_count: number;
+  dose_inspection_ready_count: number;
+  rt_reopt_ready_count: number;
+  metadata_jsonb?: Record<string, unknown>;
+}
+
+export interface EnrichedCaseItem {
+  id: string;
+  case_code: string;
+  timepoint_label: string;
+  dataset_id: string;
+  dataset_name: string;
+  dataset_version: string;
+  dataset_access_tier: string;
+  subject_id: string;
+  external_subject_id: string;
+  age_years?: number | null;
+  sex?: string | null;
+  diagnosis?: string | null;
+  who_grade?: string | null;
+  idh_status?: string | null;
+  treatment_status: string;
+  cohort_inclusion_status: string;
+  exclusion_reason_code?: string | null;
+  segmentation_ready: boolean;
+  adc_ready: boolean;
+  dose_inspection_ready: boolean;
+  rt_reopt_ready: boolean;
+  clinical_plan_reconstruction_ready: boolean;
+  available_modalities?: Array<string>;
+  series_count?: number;
+  qc_status?: string;
+  metadata_jsonb?: Record<string, unknown>;
 }
 
 export interface HTTPValidationError {
@@ -178,6 +284,25 @@ export interface ManifestArtifactRef {
   mime_type?: string;
   relationship_type?: string;
   metadata_jsonb?: Record<string, unknown>;
+}
+
+export interface PaginatedWorklistResponse {
+  total: number;
+  limit: number;
+  offset: number;
+  items: Array<EnrichedCaseItem>;
+}
+
+export interface PhantomInfoResponse {
+  phantom_id: string;
+  shape: Array<number>;
+  spacing_mm: Array<number>;
+  orientation_code: string;
+  affine_4x4: Array<Array<number>>;
+  adc_raw_scale_factor: number;
+  landmarks: Record<string, unknown>;
+  mask_label_dictionary: Record<string, unknown>;
+  modalities: Record<string, unknown>;
 }
 
 export interface ResultImportResponse {

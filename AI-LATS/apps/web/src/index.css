@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   AI-LATS Design System — Soft UI + Restrained Neumorphism + Dark Imaging
+   Aligned with AI_LATS_Web_Application_UI_UX_Blueprint.md (Blueprint 1.0)
+   ========================================================================== */
+
+:root {
+  --ailats-canvas: #EEF2F6;
+  --ailats-surface: #F8FAFC;
+  --ailats-border: #DCE4EC;
+  --ailats-text: #1B2938;
+  --ailats-text-muted: #526477;
+
+  --ailats-teal: #167D83;
+  --ailats-teal-hover: #11666B;
+  --ailats-soft-teal: #D9F1EE;
+  --ailats-blue: #3478A5;
+  --ailats-soft-blue: #E6EDF4;
+
+  --ailats-viewport: #070D14;
+  --ailats-toolbar: #131F2B;
+  --ailats-overlay: #263747;
+  --ailats-viewport-muted: #A7BAC8;
+}
+
+@layer base {
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--ailats-canvas);
+    color: var(--ailats-text);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono-tech {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Soft Neumorphic shell surfaces (restrained depth — 2 levels only) */
+.neu-card {
+  background-color: var(--ailats-surface);
+  border: 1px solid var(--ailats-border);
+  box-shadow:
+    7px 7px 16px rgba(150, 163, 178, 0.16),
+    -7px -7px 16px rgba(255, 255, 255, 0.85);
+}
+
+.neu-panel {
+  background-color: #F4F7FA;
+  border: 1px solid var(--ailats-border);
+  box-shadow:
+    5px 5px 12px rgba(150, 163, 178, 0.14),
+    -5px -5px 12px rgba(255, 255, 255, 0.8);
+}
+
+.neu-inset {
+  background-color: #E9EFF5;
+  border: 1px solid #CFD9E3;
+  box-shadow:
+    inset 3px 3px 6px rgba(150, 163, 178, 0.22),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.85);
+}
+
+.neu-btn {
+  background-color: var(--ailats-surface);
+  border: 1px solid var(--ailats-border);
+  box-shadow:
+    3px 3px 8px rgba(150, 163, 178, 0.15),
+    -3px -3px 8px rgba(255, 255, 255, 0.9);
+  transition: background-color 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+
+.neu-btn:hover:not(:disabled) {
+  background-color: #FFFFFF;
+  border-color: #C2D0DE;
+}
+
+.neu-btn:active:not(:disabled),
+.neu-btn-pressed {
+  box-shadow:
+    inset 2px 2px 5px rgba(150, 163, 178, 0.24),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.85);
+}
+
+.btn-primary-teal {
+  background-color: var(--ailats-teal);
+  color: #FFFFFF;
+  border: 1px solid #126A6F;
+  box-shadow: 0 3px 10px rgba(22, 125, 131, 0.24);
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.btn-primary-teal:hover:not(:disabled) {
+  background-color: var(--ailats-teal-hover);
+}
+
+/* Focus visibility (WCAG 2.2 AA target) */
+:focus-visible {
+  outline: 2px solid var(--ailats-teal);
+  outline-offset: 2px;
+}
+
+/* Dark medical imaging canvas scrollbar */
+.dark-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.dark-scroll::-webkit-scrollbar-track {
+  background: #0B131C;
+}
+.dark-scroll::-webkit-scrollbar-thumb {
+  background: #2C4154;
+  border-radius: 3px;
+}

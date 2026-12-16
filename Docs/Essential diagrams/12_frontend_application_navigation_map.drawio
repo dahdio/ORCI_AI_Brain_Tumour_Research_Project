@@ -1,0 +1,116 @@
+<mxfile host="app.diagrams.net" modified="2026-12-16T21:25:00.000Z" agent="AI-LATS Phase 4 Builder" version="24.7.17" type="device">
+  <diagram id="diag12-frontend-nav" name="12 - Frontend Application Navigation &amp; Module Map">
+    <mxGraphModel dx="1500" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title" value="Diagram 12 — AI-LATS Frontend Application Navigation &amp; Module Map (React + Vite + TypeScript + Cornerstone3D)&#xa;Soft UI + Restrained Neumorphism Shell • Persistent Case Context &amp; 8-Stage Scientific Workflow Gating • Not for Clinical Use" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#1E293B;fontColor=#F8FAFC;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1590" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Global Application Shell -->
+        <mxCell id="shell_root" value="AI-LATS Medical Imaging Research Workstation (AppShell)&#xa;• Persistent Non-Clinical Research Disclaimer Banner • Top Header (Active Pilot Switcher + Live PG19 / Memurai Health)&#xa;• Persistent Case Context Header (Case ID · Dataset · Timepoint · 5 Readiness Badges · 8-Stage Scientific Workflow Stepper)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#166534;fontColor=#14532D;fontSize=12;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="170" y="100" width="1310" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Group 1: Workspace (Core) -->
+        <mxCell id="grp_ws" value="1. Core Workspace" style="swimlane;startSize=28;fillColor=#EFF6FF;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=12;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="210" width="320" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="p_dash" value="Page 01 — Dashboard (/)&#xa;• Live PostgreSQL summary cards&#xa;• E01–E04 pipeline overview&#xa;• Verified 10-case pilot quick-launch&#xa;• Local services &amp; cache health" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="grp_ws">
+          <mxGeometry x="15" y="40" width="290" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p_cases" value="Page 02 — Research Cases (/cases)&#xa;• Filterable 765-case worklist&#xa;• Search, dataset, CLAIM exclusions&#xa;• 5 independent readiness filters" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="grp_ws">
+          <mxGeometry x="15" y="130" width="290" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="p_case_ov" value="Page 03 — Case Overview (/cases/:id)&#xa;• Pathology &amp; readiness flags&#xa;• Imaging series &amp; physical geometry&#xa;• Artifact lineage &amp; provenance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="grp_ws">
+          <mxGeometry x="15" y="214" width="290" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Group 2: Case-Centred Scientific Modules -->
+        <mxCell id="grp_sci" value="2. Case-Centred Scientific Workspaces (Gated by Workflow Stepper)" style="swimlane;startSize=28;fillColor=#F0FDF4;strokeColor=#166534;fontColor=#14532D;fontSize=12;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="210" width="540" height="535" as="geometry" />
+        </mxCell>
+        <mxCell id="p_img" value="Page 04 — Imaging Workstation (/imaging) [Milestone 1 Signature]&#xa;• Dark canvas (#070D14) • Synchronized Axial / Coronal / Sagittal MPR&#xa;• Canonical 4×4 affine → Radiological RAS (Zero L/R inversion)&#xa;• Lazy sequence browser (T1, T1ce, T2, FLAIR, Calibrated ADC)&#xa;• Discrete reference mask overlays • 1-click Asymmetric Phantom QC&#xa;• Cornerstone3D 256 MB cap &amp; strict WebGL disposal on unmount" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#166534;fontColor=#14532D;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="grp_sci">
+          <mxGeometry x="18" y="40" width="504" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="p_seg" value="Page 05 — AI Segmentation Workspace (/segmentation) [E01 / E02]&#xa;• nnU-Net V2 vs MONAI SegResNet vs Reference Mask overlays&#xa;• Case metrics (WT/TC/ET Dice, HD95) &amp; reviewer provenance (Phase 5)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#166534;fontColor=#14532D;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_sci">
+          <mxGeometry x="18" y="158" width="504" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="p_adc" value="Page 06 — ADC Habitat Analysis (/adc-analysis) [E03]&#xa;• Calibrated physical ADC (mm²/s) histogram • Q25 vs 3-cluster K-means&#xa;• Explicit tumour domain &amp; inter-method agreement (Phase 6)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#166534;fontColor=#14532D;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_sci">
+          <mxGeometry x="18" y="236" width="504" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="p_btv" value="Page 07 — Candidate BTV Review (/btv) [E03 Output]&#xa;• Imaging-derived BTV (Tumour ∩ Low-ADC) + VTK.js 3D view&#xa;• Spatial containment validation &amp; component filtering (Phase 6)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B45309;fontColor=#78350F;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_sci">
+          <mxGeometry x="18" y="314" width="504" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="p_rt" value="Pages 10–12 — Radiotherapy Eligibility, Setup &amp; Monitor (/radiotherapy) [E04]&#xa;• Independent readiness gate (CT, OARs, MRI-CT reg, BTV)&#xa;• Paired Plan A vs Plan B matRad v3.2.3 Colab CPU job setup (Phase 7)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B45309;fontColor=#78350F;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_sci">
+          <mxGeometry x="18" y="392" width="504" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p_cmp" value="Page 13 — Plan Comparison (/comparison) [E04 Evaluation]&#xa;• 3-entity separation: Clinical RTDOSE Ref | matRad Plan A | Plan B&#xa;• Plotly.js DVHs, OAR PASS/FAIL constraints, LQ/Poisson ΔTCP (Phase 8)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_sci">
+          <mxGeometry x="18" y="464" width="504" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Group 3: Research Management -->
+        <mxCell id="grp_rm" value="3. Research Management" style="swimlane;startSize=28;fillColor=#FAF5FF;strokeColor=#6B21A8;fontColor=#581C87;fontSize=12;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="210" width="330" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="p_coh" value="Pages 08–09 — Cohorts &amp; Data (/cohorts)&#xa;• UCSF-PDGM v5 CLAIM flow (368 GBM)&#xa;• CFB-GBM v4 264-patient T0 matrix&#xa;• Cloud-export governance locks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="grp_rm">
+          <mxGeometry x="15" y="40" width="300" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="p_exp" value="Page 14 — Experiments (/experiments)&#xa;• Immutable E01–E04 configs &amp; splits&#xa;• Git commit &amp; compute provenance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="grp_rm">
+          <mxGeometry x="15" y="126" width="300" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="p_mod" value="Page 15 — Model Registry (/models)&#xa;• Pinned MONAI 1.6.2 / nnU-Net 2.8.1&#xa;• Checkpoint SHA-256 &amp; training curves" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="grp_rm">
+          <mxGeometry x="15" y="206" width="300" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="p_jobs" value="Page 16 — Jobs &amp; Compute (/jobs)&#xa;• Local Memurai Streams worker queue&#xa;• Colab HMAC manifest export/import" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="grp_rm">
+          <mxGeometry x="15" y="286" width="300" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="p_rep" value="Page 17 — Reports (/reports)&#xa;• Reproducible PDF &amp; JSON dossiers&#xa;• Embedded DOIs, SHA-256 &amp; disclaimer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="grp_rm">
+          <mxGeometry x="15" y="366" width="300" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- Group 4: System & Blocked-State Policy -->
+        <mxCell id="grp_sys" value="4. System &amp; Safety" style="swimlane;startSize=28;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#1E293B;fontSize=12;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="210" width="290" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="p_set" value="Page 18 — Settings &amp; Audit (/settings)&#xa;• PostgreSQL 19 &amp; Memurai health&#xa;• Bounded viewing cache LRU stats&#xa;• COOP/COEP header evaluation&#xa;• Governance locks (no plaintext secrets)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#475569;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="grp_sys">
+          <mxGeometry x="15" y="40" width="260" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="p_blk" value="Honest Blocked-State Contract&#xa;Every gated page MUST state:&#xa;1. Requirement failed&#xa;2. Artifact / metadata cause&#xa;3. Resolution action&#xa;(Never fabricates 0s or fake passes)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B91C1C;fontColor=#7F1D1D;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="grp_sys">
+          <mxGeometry x="15" y="160" width="260" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- Shared Frontend Engine & FastAPI Backend Layer -->
+        <mxCell id="shared_layer" value="Shared Frontend Modules &amp; FastAPI v1 Backend Integration&#xa;• src/api/client.ts + src/types/api.generated.ts (25 OpenAPI TypeScript interfaces) • src/context/CaseContext.tsx (persistent active case state)&#xa;• src/viewers/ (Cornerstone3D lifecycle + Canonical RAS NIfTI loader + Synchronized 3-Plane MPR) • FastAPI /api/v1/artifacts/{id}/download (SHA-256 + HTTP Range 206 + Drive LRU Cache)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#475569;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="790" width="1570" height="74" as="geometry" />
+        </mxCell>
+
+        <!-- Edges from AppShell to 4 Navigation Groups -->
+        <mxCell id="e_root_ws" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="shell_root" target="grp_ws">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_root_sci" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="shell_root" target="grp_sci">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_root_rm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#6B21A8;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="shell_root" target="grp_rm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_root_sys" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#475569;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="shell_root" target="grp_sys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ws_shared" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#475569;strokeWidth=1.5;dashed=1;endArrow=classic;" edge="1" parent="1" source="grp_ws" target="shared_layer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sci_shared" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="grp_sci" target="shared_layer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rm_shared" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#6B21A8;strokeWidth=1.5;dashed=1;endArrow=classic;" edge="1" parent="1" source="grp_rm" target="shared_layer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
