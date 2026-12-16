@@ -4019,3 +4019,1357 @@ Developing an integrated AI-assisted medical-imaging and radiotherapy research p
 That should be the consistent message in both PDFs, your implementation, your methodology chapter and your final research defence.
 
 Next step: Produce a revised, harmonised pair of PDFs, preserving the 26-page brief as the concise academic document and the 150-page handbook as its detailed technical companion.
+
+
+
+
+# **Recommended AI-LATS project structure**
+
+For this project, I recommend a **modular monorepo with a React research workstation, a Python/FastAPI backend, dedicated AI and image-processing pipelines, and an isolated radiotherapy simulation layer**.
+
+The repository should be designed around the actual research workflow:
+
+## **AI-LATS research workflow**
+
+**1. Dataset acquisition**
+
+TCIA collections · DICOM · NIfTI · dataset manifests
+
+**2. Image preprocessing and quality control**
+
+Conversion · registration · orientation · spacing · ADC calibration
+
+**3. AI tumour segmentation**
+
+MONAI · nnU-Net V2 · SegResNet comparison
+
+**4. ADC habitat analysis**
+
+Q25 thresholding · K-means · candidate low-ADC regions
+
+**5. Candidate biological target volume**
+
+BTV generation · spatial validation · volume measurements
+
+**6. Research radiotherapy simulation**
+
+matRad · dose optimisation · DVH · TCP/NTCP where justified
+
+**7. Results and research evaluation**
+
+Conventional versus ADC-guided plans · metrics · reports
+
+This workflow should determine the repository structure. Do not organise the project merely around programming languages or pages of the web interface.
+
+## **1. Recommended architecture**
+
+I recommend five major technical areas.
+
+| Area                  | Technology                                    | Main responsibility                         |
+| --------------------- | --------------------------------------------- | ------------------------------------------- |
+| Research workstation  | React, Vite, TypeScript                       | User interface and image visualisation      |
+| Application backend   | Python, FastAPI                               | API, validation, orchestration and metadata |
+| AI and image science  | MONAI, nnU-Net V2, NumPy, SciPy, scikit-learn | Segmentation and ADC analysis               |
+| Radiotherapy research | matRad, MATLAB, 3D Slicer, SlicerRT           | Dose simulation, RT structures and analysis |
+| Infrastructure        | PostgreSQL, Redis, local file storage         | Metadata, jobs and research artefacts       |
+
+The backend should be a **modular monolith**, not a collection of independent microservices.
+
+The API and worker should be separate running processes, but they should share the same Python application code and core packages. This provides process isolation for expensive computation without introducing unnecessary distributed-system complexity.
+
+# **2. Complete recommended repository tree**
+
+PROJECT ROOT
+
+```
+ai-lats/
+│
+├── README.md
+├── LICENSE
+├── .gitignore
+├── .env.example
+├── .python-version
+├── pyproject.toml
+├── package.json
+├── pnpm-lock.yaml
+├── compose.yaml
+├── Makefile
+│
+├── apps/
+│   └── web/
+│       ├── public/
+│       │   ├── images/
+│       │   └── icons/
+│       │
+│       ├── src/
+│       │   ├── app/
+│       │   ├── routes/
+│       │   ├── features/
+│       │   ├── components/
+│       │   ├── viewers/
+│       │   ├── hooks/
+│       │   ├── services/
+│       │   ├── stores/
+│       │   ├── types/
+│       │   ├── utils/
+│       │   └── styles/
+│       │
+│       ├── tests/
+│       ├── index.html
+│       ├── vite.config.ts
+│       ├── tsconfig.json
+│       └── package.json
+│
+├── services/
+│   ├── api/
+│   │   ├── app/
+│   │   │   ├── main.py
+│   │   │   ├── dependencies.py
+│   │   │   ├── middleware/
+│   │   │   └── api/
+│   │   │       └── v1/
+│   │   │           ├── router.py
+│   │   │           └── endpoints/
+│   │   │
+│   │   └── tests/
+│   │
+│   └── worker/
+│       ├── app/
+│       │   ├── main.py
+│       │   ├── registry.py
+│       │   ├── dispatch.py
+│       │   └── handlers/
+│       │
+│       └── tests/
+│
+├── packages/
+│   └── python/
+│       └── ailats_core/
+│           ├── domain/
+│           ├── schemas/
+│           ├── imaging/
+│           ├── geometry/
+│           ├── provenance/
+│           ├── storage/
+│           ├── database/
+│           ├── jobs/
+│           └── utilities/
+│
+├── pipelines/
+│   ├── ingestion/
+│   ├── conversion/
+│   ├── preprocessing/
+│   ├── registration/
+│   ├── quality_control/
+│   ├── dataset_builder/
+│   └── export/
+│
+├── ml/
+│   ├── segmentation/
+│   │   ├── nnunet/
+│   │   ├── segresnet/
+│   │   ├── inference/
+│   │   └── evaluation/
+│   │
+│   ├── adc_analysis/
+│   │   ├── calibration/
+│   │   ├── thresholding/
+│   │   ├── clustering/
+│   │   ├── habitat_generation/
+│   │   └── evaluation/
+│   │
+│   ├── btv/
+│   │   ├── generation/
+│   │   ├── postprocessing/
+│   │   └── validation/
+│   │
+│   └── common/
+│
+├── radiotherapy/
+│   ├── adapters/
+│   │   └── matrad/
+│   │       ├── adapter.py
+│   │       ├── input_mapping.py
+│   │       ├── output_mapping.py
+│   │       ├── validation.py
+│   │       └── matlab/
+│   │
+│   ├── planning/
+│   ├── dose_analysis/
+│   ├── dvh/
+│   ├── radiobiology/
+│   │   ├── tcp/
+│   │   └── ntcp/
+│   │
+│   ├── comparison/
+│   └── validation/
+│
+├── experiments/
+│   ├── manifests/
+│   ├── splits/
+│   ├── configurations/
+│   ├── e01_nnunet_segmentation/
+│   ├── e02_segresnet_comparison/
+│   ├── e03_adc_habitats/
+│   └── e04_rt_integration/
+│
+├── database/
+│   ├── migrations/
+│   ├── seeds/
+│   └── schema/
+│
+├── configs/
+│   ├── application/
+│   ├── datasets/
+│   ├── imaging/
+│   ├── segmentation/
+│   ├── adc/
+│   ├── radiotherapy/
+│   └── environments/
+│
+├── scripts/
+│   ├── setup/
+│   ├── data/
+│   ├── training/
+│   ├── inference/
+│   ├── evaluation/
+│   └── maintenance/
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── scientific_validation/
+│   ├── data_contracts/
+│   └── end_to_end/
+│
+├── docs/
+│   ├── research/
+│   ├── architecture/
+│   ├── datasets/
+│   ├── methodology/
+│   ├── experiments/
+│   ├── validation/
+│   ├── api/
+│   ├── user_guide/
+│   └── decisions/
+│
+└── infra/
+    ├── docker/
+    ├── database/
+    ├── redis/
+    ├── development/
+    └── deployment/
+```
+
+This is the proposed full structure. You do not need to implement every folder immediately. The following sections explain the responsibility of each area and the important implementation boundaries.
+
+# **3. Frontend:&#x20;**`apps/web/`
+
+This is the actual AI-LATS research workstation.
+
+It should not contain Python image processing, model training, ADC calculations or radiotherapy dose calculation. It communicates with FastAPI and displays the results produced by the scientific backend.
+
+## **3.1 Frontend feature organisation**
+
+```
+apps/web/src/
+│
+├── app/
+│   ├── App.tsx
+│   ├── main.tsx
+│   ├── router.tsx
+│   └── providers.tsx
+│
+├── routes/
+│   ├── DashboardPage.tsx
+│   ├── CasesPage.tsx
+│   ├── CaseDetailsPage.tsx
+│   ├── ImagingPage.tsx
+│   ├── SegmentationPage.tsx
+│   ├── ADCHabitatPage.tsx
+│   ├── RadiotherapyPage.tsx
+│   ├── ComparisonPage.tsx
+│   └── ExperimentsPage.tsx
+│
+├── features/
+│   ├── dashboard/
+│   ├── cases/
+│   ├── datasets/
+│   ├── imaging/
+│   ├── segmentation/
+│   ├── adc-analysis/
+│   ├── btv/
+│   ├── radiotherapy/
+│   ├── dose-analysis/
+│   ├── comparison/
+│   ├── experiments/
+│   └── reports/
+│
+├── viewers/
+│   ├── dicom/
+│   │   ├── DicomViewer.tsx
+│   │   ├── MPRViewer.tsx
+│   │   └── DicomViewport.tsx
+│   │
+│   ├── nifti/
+│   │   └── NiftiViewer.tsx
+│   │
+│   ├── three-d/
+│   │   ├── Tumour3DViewer.tsx
+│   │   ├── SurfaceRenderer.tsx
+│   │   └── VolumeRenderer.tsx
+│   │
+│   └── overlays/
+│       ├── TumourMaskOverlay.tsx
+│       ├── ADCHabitatOverlay.tsx
+│       ├── BTVOverlay.tsx
+│       └── DoseOverlay.tsx
+│
+├── services/
+│   ├── api-client.ts
+│   ├── cases.api.ts
+│   ├── imaging.api.ts
+│   ├── segmentation.api.ts
+│   ├── adc.api.ts
+│   ├── radiotherapy.api.ts
+│   ├── experiments.api.ts
+│   └── jobs.api.ts
+│
+├── stores/
+│   ├── case.store.ts
+│   ├── viewer.store.ts
+│   └── workspace.store.ts
+│
+└── types/
+    ├── case.types.ts
+    ├── imaging.types.ts
+    ├── segmentation.types.ts
+    ├── adc.types.ts
+    ├── radiotherapy.types.ts
+    └── job.types.ts
+```
+
+### **3.2 What each frontend feature does**
+
+| Feature       | Main functionality                                                  |
+| ------------- | ------------------------------------------------------------------- |
+| Dashboard     | Overview of datasets, cases, experiments and processing jobs        |
+| Cases         | Import, organise and inspect research cases                         |
+| Imaging       | Display MRI sequences and ADC maps                                  |
+| Segmentation  | Display AI-predicted tumour masks and reference masks               |
+| ADC analysis  | Show ADC distribution, Q25 and K-means habitats                     |
+| BTV           | Display candidate biological target volumes                         |
+| Radiotherapy  | Configure research planning and simulation jobs                     |
+| Dose analysis | Inspect dose distributions and DVH results                          |
+| Comparison    | Compare conventional and ADC-guided plans                           |
+| Experiments   | Track models, configurations, patient splits and evaluation results |
+| Reports       | Export research results and figures                                 |
+
+### **3.3 Visualisation libraries**
+
+Keep each library responsible for a particular visualisation task.
+
+**Cornerstone3D**
+
+MRI viewing, axial/sagittal/coronal planes, image scrolling, image tools and segmentation overlays.
+
+**VTK.js**
+
+Three-dimensional tumour surfaces, volume rendering and spatial visualisation.
+
+[Pre-segmented 2-Step IMRT with subsequent direct machine parameter optimisation – a planning study | Radiation Oncology | Springer Nature Link](https://images.openai.com/static-rsc-4/jjQiiyY-WLSoKj3L6TaXRnqmBw8jXM7vCvw9VqcqPazQqXvnHKWQZQIqN--8cDC_ol9-kyjfpTKo6BCgcdn9r26Z_5fDpRfHSypxe-Rl85CTsOzWByCMOma-Mv8vRiOQJIvrrdVyg6NcDBPsvrcBZcd7flofc11HoBxjlB3vYYA?purpose=inline)
+
+**Plotly.js**
+
+Dose-volume histograms, ADC distributions, model metrics and quantitative comparison charts.
+
+Do not try to build an imaging viewer from ordinary React components. Create a dedicated viewer layer that handles volume loading, coordinate transforms, rendering and overlays.
+
+# **4. Backend:&#x20;**`services/`
+
+The backend is responsible for managing the research workflow. It receives requests from React, validates them, creates jobs and provides access to the completed results.
+
+I recommend two processes:
+
+- `services/api/`: FastAPI application.
+- `services/worker/`: background scientific computation.
+
+They should share `packages/python/ailats_core/`.
+
+## **4.1 FastAPI application**
+
+```
+services/api/app/
+│
+├── main.py
+│
+├── api/
+│   └── v1/
+│       ├── router.py
+│       └── endpoints/
+│           ├── health.py
+│           ├── datasets.py
+│           ├── cases.py
+│           ├── imaging.py
+│           ├── segmentation.py
+│           ├── adc.py
+│           ├── btv.py
+│           ├── radiotherapy.py
+│           ├── experiments.py
+│           ├── jobs.py
+│           ├── artifacts.py
+│           └── reports.py
+│
+├── middleware/
+│   ├── request_id.py
+│   └── error_handling.py
+│
+├── dependencies.py
+│
+└── tests/
+```
+
+The API should be organised by research resource rather than by individual frontend page.
+
+For example:
+
+| API area       | Responsibility                                  |
+| -------------- | ----------------------------------------------- |
+| `datasets`     | Register TCIA collections and dataset manifests |
+| `cases`        | Create and retrieve case records                |
+| `imaging`      | Manage MRI, ADC and imaging metadata            |
+| `segmentation` | Start segmentation and retrieve predictions     |
+| `adc`          | Run ADC habitat analysis                        |
+| `btv`          | Create and retrieve candidate BTVs              |
+| `radiotherapy` | Manage research planning jobs                   |
+| `experiments`  | Register experiments and evaluation runs        |
+| `jobs`         | Track computation status                        |
+| `artifacts`    | Provide references to generated files           |
+| `reports`      | Generate structured research reports            |
+
+## **4.2 Worker**
+
+The worker handles long-running tasks. Training a segmentation model, preprocessing a 3D volume and conducting a radiotherapy simulation should not block an HTTP request.
+
+```
+services/worker/app/
+│
+├── main.py
+├── registry.py
+├── dispatch.py
+│
+└── handlers/
+    ├── dataset_import.py
+    ├── image_conversion.py
+    ├── image_preprocessing.py
+    ├── image_registration.py
+    ├── quality_control.py
+    ├── dataset_build.py
+    ├── model_training.py
+    ├── tumour_inference.py
+    ├── adc_analysis.py
+    ├── btv_generation.py
+    ├── radiotherapy_simulation.py
+    ├── dose_analysis.py
+    ├── evaluation.py
+    └── report_generation.py
+```
+
+For example, a segmentation request should follow this sequence:
+
+1. React sends a segmentation request to FastAPI.
+2. FastAPI verifies the case, input modalities and model configuration.
+3. FastAPI records a job in PostgreSQL.
+4. The job is placed on a Redis-backed queue.
+5. The worker executes the segmentation pipeline.
+6. The worker saves the output mask and metadata.
+7. PostgreSQL receives the final job status and artifact references.
+8. React retrieves the result and displays it.
+
+Use PostgreSQL as the durable record of job state. Redis should support queueing and coordination, not become the authoritative database.
+
+# **5. Shared Python package:&#x20;**`packages/python/ailats_core/`
+
+This is an important part of the design.
+
+Both the API and worker need to understand cases, images, spatial geometry, artefacts and job records. Without a shared core package, you risk duplicating validation and scientific metadata logic.
+
+```
+packages/python/ailats_core/
+│
+├── domain/
+│   ├── dataset.py
+│   ├── subject.py
+│   ├── case.py
+│   ├── imaging_series.py
+│   ├── segmentation.py
+│   ├── adc_analysis.py
+│   ├── btv.py
+│   ├── radiotherapy_plan.py
+│   ├── experiment.py
+│   ├── job.py
+│   └── artifact.py
+│
+├── schemas/
+│   ├── dataset.schema.py
+│   ├── imaging.schema.py
+│   ├── segmentation.schema.py
+│   ├── adc.schema.py
+│   └── radiotherapy.schema.py
+│
+├── imaging/
+│   ├── metadata.py
+│   ├── orientation.py
+│   ├── spacing.py
+│   ├── affine.py
+│   ├── resampling.py
+│   ├── transforms.py
+│   └── validation.py
+│
+├── geometry/
+│   ├── coordinates.py
+│   ├── affine_utils.py
+│   ├── image_geometry.py
+│   ├── mask_geometry.py
+│   └── registration.py
+│
+├── provenance/
+│   ├── source_tracking.py
+│   ├── processing_history.py
+│   ├── model_provenance.py
+│   └── checksums.py
+│
+├── storage/
+│   ├── file_store.py
+│   ├── local_store.py
+│   └── artifact_store.py
+│
+├── database/
+│   ├── session.py
+│   └── repositories/
+│
+├── jobs/
+│   ├── job_models.py
+│   ├── job_status.py
+│   └── job_events.py
+│
+└── utilities/
+```
+
+**The geometry and provenance components are especially important.**
+
+Every MRI, ADC map, tumour segmentation and dose grid has physical-space information. The system must preserve:
+
+- Voxel spacing.
+- Image orientation.
+- Voxel-to-world affine transformation.
+- Dimensions and image shape.
+- Reference coordinate system.
+- Registration information.
+- Original source and processing history.
+
+A tumour mask that looks correct on screen but is spatially displaced from its ADC map is not a valid input to the following scientific analysis.
+
+# **6. Data pipelines:&#x20;**`pipelines/`
+
+This directory manages the movement of imaging data from its original source to usable research inputs.
+
+It is separate from AI model code.
+
+```
+pipelines/
+│
+├── ingestion/
+│   ├── tcia/
+│   │   ├── collection_registry.py
+│   │   ├── subject_import.py
+│   │   ├── series_import.py
+│   │   └── download_manifest.py
+│   │
+│   └── generic/
+│
+├── conversion/
+│   ├── dicom_to_nifti.py
+│   ├── nifti_validation.py
+│   └── format_detection.py
+│
+├── preprocessing/
+│   ├── bias_correction.py
+│   ├── denoising.py
+│   ├── normalization.py
+│   ├── resampling.py
+│   └── channel_preparation.py
+│
+├── registration/
+│   ├── intra_subject.py
+│   ├── modality_alignment.py
+│   └── registration_validation.py
+│
+├── quality_control/
+│   ├── geometry_checks.py
+│   ├── modality_checks.py
+│   ├── mask_checks.py
+│   ├── adc_checks.py
+│   └── qc_report.py
+│
+├── dataset_builder/
+│   ├── subject_manifest.py
+│   ├── patient_splits.py
+│   ├── nnunet_builder.py
+│   ├── dataset_json.py
+│   └── dataset_validation.py
+│
+└── export/
+    ├── nifti_export.py
+    ├── dicom_export.py
+    └── research_export.py
+```
+
+## **6.1 Recommended dataset handling**
+
+I recommend implementing separate dataset adapters for:
+
+- UCSF-PDGM.
+- CFB-GBM.
+- Other approved collections added later.
+
+Do not put collection-specific assumptions throughout the segmentation and ADC code. For example, the UCSF-PDGM adapter and CFB-GBM adapter should each interpret their own file organisation and metadata, then produce a common internal representation.
+
+A case should not be considered ready for model training until the pipeline has checked that the required image channels and reference segmentation are available and geometrically compatible.
+
+### **Important processing distinction**
+
+Maintain two versions of ADC where necessary:
+
+| ADC representation      | Purpose                                                       |
+| ----------------------- | ------------------------------------------------------------- |
+| Original calibrated ADC | Quantitative analysis, thresholding and physical measurements |
+| Normalised ADC copy     | Model input, where the training design requires it            |
+
+Do not use an intensity-normalised ADC copy for physical ADC measurements.
+
+# **7. AI and scientific analysis:&#x20;**`ml/`
+
+This is where the project's computational research methods belong.
+
+I recommend separating tumour segmentation, ADC analysis and BTV generation. They are connected, but they answer different scientific questions.
+
+## **7.1 Tumour segmentation**
+
+```
+ml/segmentation/
+│
+├── nnunet/
+│   ├── dataset_preparation.py
+│   ├── configuration.py
+│   ├── training.py
+│   ├── inference.py
+│   ├── checkpoint_management.py
+│   └── result_export.py
+│
+├── segresnet/
+│   ├── model.py
+│   ├── training.py
+│   ├── inference.py
+│   └── configuration.py
+│
+├── inference/
+│   ├── model_loader.py
+│   ├── prediction.py
+│   └── postprocessing.py
+│
+└── evaluation/
+    ├── dice.py
+    ├── iou.py
+    ├── sensitivity.py
+    ├── specificity.py
+    ├── hd95.py
+    └── volume_difference.py
+```
+
+The primary model should be nnU-Net V2.
+
+SegResNet should be implemented as a comparison model using compatible data, patient-level splits and evaluation procedures.
+
+**The supervised learning task is tumour segmentation.** Its training labels are the tumour reference masks supplied with compatible imaging cases.
+
+## **7.2 ADC habitat analysis**
+
+```
+ml/adc_analysis/
+│
+├── calibration/
+│   ├── adc_scaling.py
+│   ├── physical_units.py
+│   └── calibration_validation.py
+│
+├── thresholding/
+│   ├── percentile_threshold.py
+│   ├── q25.py
+│   └── threshold_sensitivity.py
+│
+├── clustering/
+│   ├── kmeans.py
+│   ├── cluster_selection.py
+│   └── cluster_statistics.py
+│
+├── habitat_generation/
+│   ├── low_adc_habitat.py
+│   ├── intermediate_habitat.py
+│   ├── high_adc_habitat.py
+│   └── habitat_measurements.py
+│
+└── evaluation/
+    ├── spatial_consistency.py
+    ├── volume_consistency.py
+    └── expert_review.py
+```
+
+The ADC pipeline takes:
+
+- An original calibrated ADC volume.
+- An anatomical tumour mask.
+- A defined analysis configuration.
+
+It then performs the selected quantitative analysis within the tumour region.
+
+The output should identify candidate low-ADC regions, not claim that MRI has directly measured cellularity.
+
+## **7.3 BTV generation**
+
+```
+ml/btv/
+│
+├── generation/
+│   ├── create_btv.py
+│   ├── combine_habitats.py
+│   └── btv_metadata.py
+│
+├── postprocessing/
+│   ├── connected_components.py
+│   ├── small_region_filter.py
+│   └── morphology.py
+│
+└── validation/
+    ├── tumour_containment.py
+    ├── volume_validation.py
+    └── spatial_validation.py
+```
+
+The BTV generation module should receive the ADC habitat output and tumour mask. It should ensure that the resulting candidate BTV stays within the intended tumour region unless a documented methodology explicitly defines otherwise.
+
+### **Critical scientific boundary**
+
+**Do not train an independent low-ADC U-Net as the initial approach.**
+
+Public tumour segmentation masks are not histologically validated low-ADC labels. Creating pseudo-labels from Q25 or K-means and then training another model against those labels would teach the model to reproduce the pseudo-labelling method. It would not independently establish high-cellularity regions.
+
+Keep tumour segmentation supervised and ADC habitat identification as a separate quantitative analysis stage.
+
+# **8. Radiotherapy simulation:&#x20;**`radiotherapy/`
+
+Keep radiotherapy separate from AI. This is important because tumour segmentation, ADC analysis and dose optimisation involve different input requirements, assumptions and validation procedures.
+
+```
+radiotherapy/
+│
+├── adapters/
+│   └── matrad/
+│       ├── adapter.py
+│       ├── input_mapping.py
+│       ├── output_mapping.py
+│       ├── validation.py
+│       │
+│       └── matlab/
+│           ├── run_planning.m
+│           ├── optimise_plan.m
+│           ├── calculate_dose.m
+│           └── export_results.m
+│
+├── planning/
+│   ├── conventional_plan.py
+│   ├── adc_guided_plan.py
+│   ├── target_definition.py
+│   └── planning_constraints.py
+│
+├── dose_analysis/
+│   ├── dose_import.py
+│   ├── dose_statistics.py
+│   ├── dose_sampling.py
+│   └── dose_comparison.py
+│
+├── dvh/
+│   ├── dvh_calculation.py
+│   ├── dvh_metrics.py
+│   └── dvh_comparison.py
+│
+├── radiobiology/
+│   ├── tcp/
+│   │   ├── tcp_model.py
+│   │   └── tcp_parameters.py
+│   │
+│   └── ntcp/
+│       ├── ntcp_model.py
+│       └── ntcp_parameters.py
+│
+├── comparison/
+│   ├── conventional_vs_boost.py
+│   ├── constraint_comparison.py
+│   └── comparison_report.py
+│
+└── validation/
+    ├── geometry_validation.py
+    ├── dose_validation.py
+    └── constraint_validation.py
+```
+
+### **Responsibility of the main components**
+
+| Component       | Responsibility                                                                    |
+| --------------- | --------------------------------------------------------------------------------- |
+| `matrad`        | Interface with the MATLAB-based research planning engine                          |
+| `planning`      | Define conventional and ADC-guided research plan inputs                           |
+| `dose_analysis` | Read and analyse dose grids                                                       |
+| `dvh`           | Calculate DVH curves and metrics                                                  |
+| `radiobiology`  | Calculate appropriately parameterised model-estimated TCP and, if justified, NTCP |
+| `comparison`    | Compare the research planning strategies                                          |
+| `validation`    | Check physical geometry, dose and planning constraints                            |
+
+**Important radiotherapy requirement:** an ADC map is not a substitute for a planning CT. A legitimate dose-calculation workflow requires suitable planning CT data, patient geometry, structures, beam configuration and the necessary machine and calculation parameters.
+
+Similarly, the presence of an RTDOSE file does not automatically mean you have all the information required to reproduce or re-optimise the original radiotherapy plan.
+
+The adapter should reject incomplete inputs rather than silently generate a misleading simulation.
+
+3D Slicer and SlicerRT should be treated as research visualisation and analysis tools, not as replacements for a commissioned clinical treatment planning system.
+
+# **9. Experiments and research reproducibility:&#x20;**`experiments/`
+
+This is one of the most important folders for the academic quality of the project.
+
+Your project has multiple research experiments. Their configurations, datasets, patient splits, model versions and outputs must be traceable.
+
+```
+experiments/
+│
+├── manifests/
+│   ├── ucsf_pdgm_manifest.csv
+│   ├── cfb_gbm_manifest.csv
+│   └── case_availability.csv
+│
+├── splits/
+│   ├── segmentation_train.csv
+│   ├── segmentation_validation.csv
+│   ├── segmentation_test.csv
+│   └── external_validation.csv
+│
+├── configurations/
+│   ├── nnunet.yaml
+│   ├── segresnet.yaml
+│   ├── adc_q25.yaml
+│   ├── adc_kmeans.yaml
+│   └── radiotherapy.yaml
+│
+├── e01_nnunet_segmentation/
+│   ├── experiment.yaml
+│   ├── evaluation.py
+│   └── README.md
+│
+├── e02_segresnet_comparison/
+│   ├── experiment.yaml
+│   ├── evaluation.py
+│   └── README.md
+│
+├── e03_adc_habitats/
+│   ├── experiment.yaml
+│   ├── comparison.py
+│   └── README.md
+│
+└── e04_rt_integration/
+    ├── experiment.yaml
+    ├── comparison.py
+    └── README.md
+```
+
+## **9.1 Map experiments to your research objectives**
+
+| Experiment                    | Research purpose                                   | Main evaluation                                               |
+| ----------------------------- | -------------------------------------------------- | ------------------------------------------------------------- |
+| E01: nnU-Net V2               | Anatomical tumour segmentation                     | Dice, IoU, HD95, sensitivity, specificity                     |
+| E02: SegResNet                | Compare segmentation approaches                    | Same patient splits and metrics                               |
+| E03: ADC habitats             | Identify candidate low-ADC regions                 | Habitat volumes, spatial consistency and sensitivity analysis |
+| E04: Radiotherapy integration | Compare conventional and ADC-guided research plans | DVH, dose constraints and model-estimated TCP                 |
+
+For every experiment, record:
+
+- Dataset and collection.
+- Subject and exam identifiers.
+- Patient-level train/validation/test assignment.
+- Input modalities and channel order.
+- Preprocessing configuration.
+- Model and checkpoint.
+- Model and library versions.
+- Random seed.
+- Evaluation parameters.
+- Processing date.
+- Git commit identifier.
+- Output artefact locations.
+
+Never split individual image slices randomly across training and testing. The split must be performed at the patient level.
+
+Also ensure that the model evaluation and ADC analysis do not accidentally use information from the test cohort during training or parameter selection.
+
+# **10. Database design:&#x20;**`database/`
+
+PostgreSQL should store metadata and research workflow records, not the actual MRI voxel data.
+
+The image volumes, masks, model checkpoints and dose files should live in file storage.
+
+I recommend beginning with these logical entities:
+
+| Entity               | What it stores                                     |
+| -------------------- | -------------------------------------------------- |
+| `datasets`           | TCIA collection metadata                           |
+| `subjects`           | Dataset-specific subject identity                  |
+| `cases`              | Subject and selected examination/time point        |
+| `imaging_series`     | MRI, ADC, CT and related series information        |
+| `image_files`        | File locations, format, geometry and checksum      |
+| `segmentations`      | Reference and AI-generated masks                   |
+| `model_versions`     | Model architecture, checkpoint and configuration   |
+| `segmentation_runs`  | Individual model predictions                       |
+| `adc_analyses`       | ADC thresholding and clustering parameters         |
+| `habitat_results`    | Low, intermediate and high ADC habitat metadata    |
+| `btv_results`        | Candidate BTV definitions and volumes              |
+| `rt_studies`         | Radiotherapy study metadata                        |
+| `rt_plans`           | Conventional and ADC-guided research plans         |
+| `dose_results`       | Dose analysis artefact references and measurements |
+| `experiments`        | Experimental configurations                        |
+| `evaluation_results` | Model and radiotherapy evaluation metrics          |
+| `jobs`               | Background job state                               |
+| `artifacts`          | Generated file references and checksums            |
+
+## **10.1 The case relationship**
+
+The system should distinguish a subject, an examination and an individual image series.
+
+For example:
+
+```
+Dataset
+   │
+   └── Subject
+        │
+        ├── Examination T0
+        │    ├── T1 MRI
+        │    ├── T2-FLAIR MRI
+        │    ├── ADC
+        │    ├── Reference tumour mask
+        │    └── Related RT data, if available
+        │
+        └── Examination T1
+             ├── T1 MRI
+             ├── ADC
+             └── Related annotations, if available
+```
+
+A `case` should represent a specific subject and examination/time point.
+
+This structure prevents a serious error: using an ADC map from one examination with a tumour mask or radiotherapy data from an unrelated examination and treating them as one patient-specific analysis.
+
+Use explicit spatial registration references when different image series need to be aligned.
+
+# **11. Data and artefact storage**
+
+Do not place raw TCIA datasets, trained model weights or large imaging files inside Git.
+
+Instead, configure an external data root, for example:
+
+```
+AILATS_DATA_ROOT=/data/ai-lats
+```
+
+The storage layout could be:
+
+```
+/data/ai-lats/
+│
+├── raw/
+│   └── tcia/
+│       ├── ucsf-pdgm/
+│       └── cfb-gbm/
+│
+├── manifests/
+│   ├── source_manifests/
+│   └── availability/
+│
+├── converted/
+│   └── nifti/
+│
+├── processed/
+│   ├── registered/
+│   ├── normalized/
+│   └── quality_control/
+│
+├── nnunet/
+│   ├── nnUNet_raw/
+│   ├── nnUNet_preprocessed/
+│   └── nnUNet_results/
+│
+├── predictions/
+│   ├── tumour_masks/
+│   └── evaluation/
+│
+├── adc/
+│   ├── calibrated/
+│   ├── habitats/
+│   └── statistics/
+│
+├── btv/
+│
+├── radiotherapy/
+│   ├── input/
+│   ├── plans/
+│   ├── dose/
+│   ├── dvh/
+│   └── comparison/
+│
+├── checkpoints/
+│
+├── reports/
+│
+└── logs/
+```
+
+This layout keeps the original data separate from processed data and final research outputs.
+
+Use checksums and manifests to track source files and derived artefacts. Keep any future ORCI clinical data in an appropriately approved, access-controlled environment rather than mixing it with public development datasets.
+
+# **12. Configuration management**
+
+Avoid hardcoding dataset paths, thresholds, model names or planning parameters throughout the source code.
+
+Put changeable settings under `configs/`.
+
+Example:
+
+```
+configs/
+│
+├── application/
+│   ├── development.yaml
+│   └── production.yaml
+│
+├── datasets/
+│   ├── ucsf_pdgm.yaml
+│   └── cfb_gbm.yaml
+│
+├── imaging/
+│   ├── preprocessing.yaml
+│   ├── registration.yaml
+│   └── quality_control.yaml
+│
+├── segmentation/
+│   ├── nnunet.yaml
+│   └── segresnet.yaml
+│
+├── adc/
+│   ├── q25.yaml
+│   └── kmeans.yaml
+│
+└── radiotherapy/
+    ├── conventional.yaml
+    └── adc_guided.yaml
+```
+
+Example ADC configuration:
+
+```
+method:
+  name: percentile_threshold
+  percentile: 25
+
+input:
+  adc_source: calibrated_adc
+  mask_source: predicted_tumour_mask
+
+processing:
+  restrict_to_tumour: true
+  preserve_original_adc: true
+
+output:
+  generate_binary_mask: true
+  calculate_volume: true
+  save_statistics: true
+```
+
+This makes experiments reproducible and allows you to compare Q25 with K-means without modifying the underlying algorithm.
+
+# **13. The most important data contracts**
+
+The folders alone will not make the system scientifically reliable. The modules must agree on what data they exchange.
+
+I recommend establishing these contracts before building the advanced processing pipelines.
+
+| Contract              | Input                                        | Output                         |
+| --------------------- | -------------------------------------------- | ------------------------------ |
+| Dataset import        | TCIA files and metadata                      | Dataset manifest               |
+| Imaging preprocessing | Source MRI and ADC                           | Validated, processed volumes   |
+| Segmentation          | MRI channels and model configuration         | Predicted tumour mask          |
+| ADC habitat           | Calibrated ADC and tumour mask               | Habitat maps and statistics    |
+| BTV generation        | Tumour mask and ADC habitat                  | Candidate BTV                  |
+| RT planning           | Suitable CT, structures, plan inputs and BTV | Research dose results          |
+| Evaluation            | Reference masks, predictions or plans        | Metrics and comparison results |
+
+Every output should carry enough metadata to establish:
+
+1. Which subject and examination produced it.
+2. Which exact input files were used.
+3. What processing and registration were performed.
+4. Which model or algorithm produced it.
+5. Which configuration and parameters were used.
+6. Where the result is stored.
+7. Whether quality-control checks passed.
+
+This is particularly important for ADC values and radiation dose. Their numerical outputs are only meaningful when their physical units, geometry and processing history are known.
+
+# **14. API workflow examples**
+
+These are proposed API conventions, not existing endpoints.
+
+| Method | Endpoint                                    | Purpose                                          |
+| ------ | ------------------------------------------- | ------------------------------------------------ |
+| `GET`  | `/api/v1/datasets`                          | List registered datasets                         |
+| `POST` | `/api/v1/cases/import`                      | Register a research case                         |
+| `GET`  | `/api/v1/cases/{case_id}`                   | Retrieve case information                        |
+| `GET`  | `/api/v1/cases/{case_id}/imaging`           | Retrieve available imaging series                |
+| `POST` | `/api/v1/cases/{case_id}/segmentation-runs` | Start tumour segmentation                        |
+| `GET`  | `/api/v1/cases/{case_id}/segmentations`     | Retrieve segmentation results                    |
+| `POST` | `/api/v1/cases/{case_id}/adc-analyses`      | Start ADC habitat analysis                       |
+| `GET`  | `/api/v1/cases/{case_id}/adc-analyses`      | Retrieve ADC results                             |
+| `POST` | `/api/v1/cases/{case_id}/btv`               | Generate candidate BTV                           |
+| `POST` | `/api/v1/cases/{case_id}/rt-simulations`    | Start research RT simulation                     |
+| `GET`  | `/api/v1/cases/{case_id}/rt-results`        | Retrieve dose and planning results               |
+| `GET`  | `/api/v1/jobs/{job_id}`                     | Retrieve job status                              |
+| `GET`  | `/api/v1/experiments`                       | List research experiments                        |
+| `GET`  | `/api/v1/artifacts/{artifact_id}`           | Retrieve artefact metadata or access information |
+
+Use versioned API schemas and generate TypeScript types from the FastAPI OpenAPI specification where practical. This reduces differences between frontend and backend data definitions.
+
+# **15. Testing strategy**
+
+The project needs more than ordinary application tests. It also needs scientific and imaging-specific validation.
+
+```
+tests/
+│
+├── unit/
+│   ├── adc/
+│   ├── geometry/
+│   ├── segmentation/
+│   ├── btv/
+│   └── radiotherapy/
+│
+├── integration/
+│   ├── api/
+│   ├── database/
+│   ├── worker/
+│   └── storage/
+│
+├── data_contracts/
+│   ├── modality_compatibility/
+│   ├── mask_alignment/
+│   ├── adc_units/
+│   └── rt_geometry/
+│
+├── scientific_validation/
+│   ├── segmentation_metrics/
+│   ├── adc_calibration/
+│   ├── habitat_validation/
+│   └── dose_validation/
+│
+└── end_to_end/
+    └── complete_research_workflow/
+```
+
+Examples of important tests:
+
+**Imaging tests:** verify that an image and its corresponding mask share the expected geometry; verify that transformations preserve spatial correspondence.
+
+**ADC tests:** verify calibrated physical values, threshold behaviour and habitat-volume calculations using controlled example arrays.
+
+**Segmentation tests:** verify that evaluation metrics operate correctly and that patient-level data splits do not overlap.
+
+**Radiotherapy tests:** verify coordinate compatibility, valid dose units, target definitions and required planning inputs.
+
+**End-to-end tests:** process a small, approved sample case from import to segmentation, ADC analysis and result visualisation. Run the RT portion only where the required planning inputs are available.
+
+A successful API response or attractive overlay is not evidence that a scientific calculation is correct.
+
+# **16. Documentation structure**
+
+The `docs/` directory should support both software development and the academic thesis.
+
+```
+docs/
+│
+├── research/
+│   ├── research_problem.md
+│   ├── aim_and_objectives.md
+│   ├── research_questions.md
+│   └── scope_and_limitations.md
+│
+├── architecture/
+│   ├── system_overview.md
+│   ├── architecture_diagram.md
+│   ├── data_flow.md
+│   └── module_responsibilities.md
+│
+├── datasets/
+│   ├── ucsf_pdgm.md
+│   ├── cfb_gbm.md
+│   ├── case_availability.md
+│   └── data_dictionary.md
+│
+├── methodology/
+│   ├── image_preprocessing.md
+│   ├── tumour_segmentation.md
+│   ├── adc_habitat_analysis.md
+│   ├── btv_generation.md
+│   └── radiotherapy_simulation.md
+│
+├── experiments/
+│   ├── experiment_01.md
+│   ├── experiment_02.md
+│   ├── experiment_03.md
+│   └── experiment_04.md
+│
+├── validation/
+│   ├── validation_protocol.md
+│   ├── evaluation_metrics.md
+│   └── reproducibility.md
+│
+├── api/
+│   └── api_conventions.md
+│
+├── user_guide/
+│   └── workstation_guide.md
+│
+└── decisions/
+    ├── ADR-001-modular-monolith.md
+    ├── ADR-002-data-storage.md
+    ├── ADR-003-segmentation-approach.md
+    ├── ADR-004-adc-habitat-method.md
+    └── ADR-005-radiotherapy-engine.md
+```
+
+The architecture decision records (ADRs) are useful because they document why the project uses particular approaches. For example, they can explain why nnU-Net V2 is the primary model and why ADC habitat analysis is separate from supervised tumour segmentation.
+
+# **17. Development order: what to build first**
+
+Do not attempt to build the complete tree in one development phase. Implement the project as a sequence of working research capabilities.
+
+1. **Phase 1 — Repository and application foundation**
+
+   Create the repository, React application, FastAPI application, shared Python package, PostgreSQL database, Redis queue and local file-storage adapter.
+
+   Deliverable: the workstation opens, FastAPI responds, and a research case can be registered.
+2. **Phase 2 — Dataset ingestion and image viewing**
+
+   Implement UCSF-PDGM and CFB-GBM metadata adapters, image conversion, case manifests, geometry validation and the Cornerstone3D viewer.
+
+   Deliverable: open a compatible research case and inspect its MRI, ADC and reference mask.
+3. **Phase 3 — Tumour segmentation**
+
+   Build the nnU-Net V2 data preparation pipeline, patient-level splits, training/inference and evaluation. Add SegResNet as a controlled comparison.
+
+   Deliverable: produce and evaluate tumour segmentation predictions.
+4. **Phase 4 — ADC habitat analysis**
+
+   Implement ADC calibration, Q25 thresholding, K-means, habitat visualisation, statistics and sensitivity analysis.
+
+   Deliverable: identify candidate low-ADC intratumoral regions and compare the analysis methods.
+5. **Phase 5 — Candidate BTV generation**
+
+   Generate the candidate BTV from the ADC analysis, preserve physical geometry and validate its relationship to the whole-tumour mask.
+
+   Deliverable: a candidate BTV that can be inspected in 2D and 3D.
+6. **Phase 6 — Radiotherapy research integration**
+
+   Build the matRad adapter, check that compatible CT, structure and planning inputs exist, then implement conventional-versus-ADC-guided simulation and dose analysis.
+
+   Deliverable: comparable research planning outputs for cases with sufficient valid inputs.
+7. **Phase 7 — Research results and reporting**
+
+   Implement experiment tracking, result comparisons, DVH visualisations, reproducibility records and report export.
+
+   Deliverable: a complete, traceable research workflow suitable for analysis and thesis reporting.
+
+# **18. What I would deliberately leave out of the initial version**
+
+To keep the project manageable and scientifically focused, I would not initially build:
+
+| Avoid initially                      | Reason                                                           |
+| ------------------------------------ | ---------------------------------------------------------------- |
+| Microservices                        | The project does not need distributed service management         |
+| Kubernetes                           | Unnecessary for the initial single-machine research prototype    |
+| Multiple frontend applications       | One React workstation is sufficient                              |
+| Independent AI models for every task | Only tumour segmentation requires the initial supervised model   |
+| AI-based treatment decisions         | Outside the feasibility and in-silico scope                      |
+| Real-time collaborative editing      | Not needed for the research workflow                             |
+| Automated clinical deployment        | Requires a different level of clinical validation and governance |
+| Complex user/organisation management | Not a primary research requirement                               |
+| Cloud-native image storage           | Local storage is adequate for the initial prototype              |
+
+Keep the future possibility of ORCI data validation in mind, but do not make the initial development depend on clinical data access. Public TCIA data should support the first prototype, with ORCI data introduced only after the necessary institutional, ethics and data-governance approvals.
+
+# **19. My final architectural recommendation**
+
+# **AI-LATS**
+
+Recommended implementation architecture
+
+**Frontend**
+
+React + Vite
+
+TypeScript · Tailwind · Cornerstone3D · VTK.js · Plotly.js
+
+**Backend**
+
+Python + FastAPI
+
+API · validation · workflow orchestration
+
+**Scientific engine**
+
+MONAI + nnU-Net V2
+
+Segmentation · ADC · BTV
+
+**RT engine**
+
+matRad + SlicerRT
+
+Planning · dose · DVH · visualisation
+
+**Persistent metadata**
+
+PostgreSQL
+
+**Job coordination**
+
+Redis
+
+**Imaging and artefacts**
+
+Local file storage initially
+
+**Execution**
+
+API process + worker process
+
+My strongest recommendation is to make **data integrity, spatial geometry, provenance and reproducibility first-class components of AI-LATS**, rather than treating them as supporting utilities. Those concerns connect every stage of this research: MRI segmentation, ADC habitat analysis, candidate BTV creation and radiotherapy simulation.
+
+The first implementation milestone should be a complete, small workflow using one compatible TCIA case: import the case, inspect its MRI and reference mask, run segmentation, perform ADC analysis and display the results in the React workstation. Only after that workflow is reliable should the project expand into radiotherapy integration.
+
+
