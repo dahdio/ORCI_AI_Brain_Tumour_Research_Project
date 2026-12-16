@@ -1,0 +1,487 @@
+This is your second ORCI project - different from the neutron one. This one is about *brain cancer + AI + MRI*.
+
+Here is the breakdown:
+
+### 1. What is the Title?
+
+*Assessment of AI-Assisted Identification of High-Cellularity Brain Tumour Regions and Radiotherapy Dose Optimization Using MRI at ORCI.*
+
+In simple Swahili/English:
+> Can AI look at an MRI and find the most dangerous part of a brain tumour, and can we give that part more radiation without hurting the normal brain?
+
+### 2. What is it About?
+
+When a doctor treats a brain tumour with radiotherapy at ORCI, they normally use a normal MRI / CT to see the tumour shape, then they give the _whole_ tumour the same dose, e.g. 60 Gy.
+
+But a brain tumour is not the same everywhere inside.
+
+Some parts are *high-cellularity* - meaning many cancer cells packed tightly together. Those parts are more aggressive, grow faster, and are harder to kill. They are the parts that cause recurrence.
+
+How do we see them?
+With a special MRI called *Diffusion-Weighted MRI (DWI)*. It measures *ADC - Apparent Diffusion Coefficient*.
+
+- *Low ADC = water cannot move freely = cells are packed tight = high-cellularity, dangerous region*
+- *High ADC = water moves freely = less dense, less aggressive*
+
+Right now at ORCI, doctors see the tumour, but they do NOT routinely use that low-ADC map to change the dose. The AI project wants to fix that.
+
+### 3. What is the Problem?
+
+*The Research Problem is:*
+
+1.  Conventional planning treats all tumour parts equally, even though some parts are more dangerous.
+2.  Low-ADC regions are not routinely identified or used.
+3.  Manually drawing those regions is slow, hard, and different doctors draw them differently.
+4.  We don't know if giving extra dose ONLY to the low-ADC region - called *dose painting* or *dose escalation* - will help without damaging normal brain.
+
+So the problem = *We are under-treating the most aggressive part, and over-treating normal brain, because we don't use cellularity information.*
+
+### 4. What is the Aim?
+
+> *To investigate if AI can find the low-ADC regions, and if a simulated plan that gives extra dose to those regions is better than the normal plan.*
+
+Not to treat a real patient yet. It's a *feasibility / simulation study*.
+
+### 5. What is Needed? - The Two Objectives
+
+*Objective 1: Build the AI*
+You need ORCI brain MRI datasets that already have DWI / ADC.
+- Train / use AI (e.g. U-Net, nnU-Net) to automatically segment:
+  a) Whole tumour
+  b) Low-ADC subregion inside it
+- Compare AI vs doctor's manual drawing: Dice score, accuracy.
+
+*Objective 2: Compare Two Plans*
+Make 2 radiotherapy plans for the same patient in a Treatment Planning System:
+
+*Plan A - Conventional:* Same dose to whole tumour
+*Plan B - Dose-painted:* Normal dose to whole tumour + extra boost dose ONLY to low-ADC region
+
+Then compare using:
+- *DVH - Dose Volume Histogram:* How much dose did tumour get vs normal brain, brainstem, optic nerves?
+- *TCP - Tumour Control Probability:* Using a radiobiological model, what is the estimated chance of killing the tumour?
+
+### 6. What is Expected to be Delivered?
+
+i. *AI segmentation images* - coloured maps showing tumour + low-ADC region
+ii. *Accuracy numbers* - How good is AI vs human?
+iii. *Two plans* - Conventional vs Dose-painted
+iv. *Comparison table* - Tumour coverage improved? Normal brain dose still safe?
+v. *TCP estimate* - Did TCP go up without breaking constraints?
+
+*In one sentence:*
+> Find the most dangerous core of the brain tumour with AI from MRI, give it more dose in simulation, and prove it is safer and more effective than the current ORCI method.
+
+Do you want me to help you write Chapter 1 for this one - Background, Problem Statement, and why low-ADC matters for brain tumours?
+
+
+
+
+
+Okay, let's go deep - part by part - like you are preparing to defend this in front of the professor at ORCI. I will explain *what it really means, why it matters, and what you will actually do.*
+
+---
+
+### 1. THE TITLE - Deep Explanation
+
+> *Assessment of AI-Assisted Identification of High-Cellularity Brain Tumour Regions and Radiotherapy Dose Optimization Using MRI at ORCI.*
+
+Let's break the title word by word, because every word is a task:
+
+*Assessment* = You are not proving it works for all hospitals in the world. You are _testing_ if it is feasible. It's a feasibility study.
+
+*AI-Assisted* = AI does not replace the doctor. The doctor still checks. AI helps to find and draw faster and more consistently.
+
+*Identification of High-Cellularity Regions* = This is the core. Inside a brain tumour, not all cells are equal. Some areas have 10x more cancer cells per mm3 than others. Those are the high-cellularity regions. They are the engine of the tumour.
+
+*Radiotherapy Dose Optimization* = Don't just give more dose everywhere. Give the _right_ dose to the _right_ place. Optimize = maximize tumour kill, minimize brain damage.
+
+*Using MRI at ORCI* = Your data comes from ORCI, not from Google or a US hospital. ORCI has its own MRI machine, its own protocols, its own patients. That makes your work real and usable for Tanzania.
+
+*In deep sense:* The title is saying: _ORCI has MRI data. Can we use AI on that MRI to see the most dangerous part of the tumour, and can we use that to make a smarter radiotherapy plan?_
+
+---
+
+### 2. WHAT IS IT ABOUT? - Deep Explanation
+
+*How ORCI treats brain tumours now:*
+
+1. Patient does MRI (T1, T2, FLAIR) + CT scan.
+2. Oncologist draws GTV (Gross Tumour Volume - what you can see), then CTV (CTV = GTV + margin for invisible spread), then PTV (PTV = CTV + margin for movement).
+3. Physicist makes a plan: e.g., 60 Gy in 30 fractions (2 Gy per day) to the whole PTV.
+4. Every part of PTV gets the same 60 Gy.
+
+*The hidden problem with this:*
+
+A brain tumour like Glioblastoma is like a city.
+- The centre is very dense, like Kariakoo market - thousands of cells crowded.
+- The edge is sparse, like a suburb - few cells spread out.
+- Some areas are dead - necrosis, no living cells.
+
+If you give the same dose to the market and the suburb, you are *under-dosing the market* where recurrence starts, and *over-dosing the suburb* where there is mostly normal brain.
+
+*Why High-Cellularity matters:*
+
+High-cellularity regions:
+- Divide faster
+- Need more radiation to kill because there are more cells to kill - it's a numbers game. If you have 1 million cells and you kill 99%, 10,000 remain. If you have 10 million and you kill 99%, 100,000 remain.
+- Are often hypoxic (low oxygen) which makes them _more resistant_ to radiation. Radiation needs oxygen to damage DNA.
+- Are where the tumour comes back after treatment in 80-90% of cases - it comes back _inside_ the old high-dose area.
+
+*How do we see cellularity without cutting the brain?*
+
+We use *Diffusion-Weighted MRI (DWI)*.
+
+Physics in simple form:
+Your brain is 80% water. Water molecules are always moving randomly - Brownian motion.
+In MRI DWI, we measure how freely water moves.
+
+- In normal brain / edema (swelling): Water moves freely. ADC is HIGH, e.g., 1.5 - 2.0 x 10^-3 mm2/s. Image looks dark on DWI, bright on ADC map.
+- In dense tumour: Cell membranes are like walls. Water is trapped between many cells. It cannot move. ADC is LOW, e.g., 0.6 - 0.8 x 10^-3 mm2/s. Image looks BRIGHT on DWI, DARK on ADC map.
+
+So *Low ADC = Dark spot on ADC map = High cellularity = Dangerous.*
+
+Doctors at ORCI can _see_ this dark spot, but they don't have a standard way to use it for planning. That's the gap.
+
+---
+
+### 3. THE RESEARCH PROBLEM - Deep Explanation
+
+The problem has 4 layers:
+
+*Layer 1: Biological Problem*
+Conventional planning uses only _anatomy_ (shape/size). It ignores _biology_ (how aggressive is each part). We are treating a biological disease with only an anatomical map. That's like treating a fire without knowing where the hottest flame is.
+
+*Layer 2: Clinical Problem at ORCI*
+ORCI doctors know about ADC, but:
+- There is no protocol to contour low-ADC regions
+- No time - one oncologist may have 40 patients per day
+- No software to automatically calculate ADC thresholds
+
+So the information exists in the MRI, but it is wasted.
+
+*Layer 3: Technical Problem - Manual Contouring*
+If a doctor tries to draw the low-ADC region by hand:
+- It takes 30-45 minutes per patient
+- Two doctors will draw two different shapes - inter-observer variability is 20-30%
+- It's subjective - where do you stop? ADC < 0.9? < 1.0? < 1.1?
+
+You cannot build a reliable treatment on a drawing that changes with the doctor.
+
+*Layer 4: Unknown Benefit vs Risk*
+Even if we _can_ find the low-ADC region, we don't know:
+- If we boost it to 70 Gy or 72 Gy, will tumour control really improve?
+- Will we break the dose limits for brainstem, optic nerves, optic chiasm, and normal brain?
+- Will the patient get more side effects like brain necrosis?
+
+That is why you cannot just do it on a real patient. You must *simulate* it first. That is the whole project.
+
+*Summary of problem:* _We have valuable biological information in MRI that we are not using, and we don't know if using it will help or harm._
+
+---
+
+### 4. THE AIM - Deep Explanation
+
+> *To investigate the feasibility of AI-assisted identification and simulated dose optimization of low-ADC tumour subregions in brain tumours.*
+
+Feasibility = Can it be done at ORCI with ORCI data, ORCI machines, and available software?
+
+You are NOT aiming to:
+- Cure brain cancer
+- Treat a patient
+- Replace the oncologist
+
+You ARE aiming to answer 2 questions:
+1. Can AI reliably find the low-ADC region in ORCI scans?
+2. If we make a simulated boosted plan, is it _dosimetrically_ better (better coverage, still safe) than the standard plan?
+
+If yes to both, then ORCI can think about a clinical trial later. If no, you have still proven why it doesn't work - that's also a valid final year result.
+
+---
+
+### 5. WHAT IS NEEDED - OBJECTIVE 1 Deep
+
+*Objective 1: To develop an AI-based method for identifying and segmenting low-ADC tumour subregions*
+
+What you will actually do step-by-step:
+
+*a) Data Collection at ORCI:*
+- Need 20-40 brain tumour patients (retrospective - already treated) who have MRI with DWI + ADC + T1 contrast + FLAIR.
+- Need ethical clearance from ORCI / MUHAS.
+- Anonymize data - remove names.
+
+*b) Pre-processing:*
+- Convert DICOM to NIfTI
+- Align all MRI sequences to the same space (co-registration)
+- Normalize ADC values
+- Remove skull, remove noise
+
+*c) Ground Truth:*
+- A radiation oncologist / radiologist at ORCI manually draws:
+    - Whole tumour
+    - Low-ADC region (e.g., ADC < 1.0 x 10^-3)
+- This becomes the "gold standard" to train AI.
+
+*d) AI Model:*
+You don't need to invent AI from zero. You will use:
+- *U-Net* or *nnU-Net* - the standard for medical image segmentation. It learns: "When ADC is dark here + T1 contrast is bright here, this is tumour core."
+- Train on 70% of patients, test on 30%.
+
+*e) How you prove it works:*
+- *Dice Similarity Coefficient (DSC):* 0 = no overlap, 1 = perfect overlap. Good is >0.75 for tumour, >0.65 for small low-ADC region.
+- *Hausdorff Distance:* How far is AI edge from doctor edge in mm?
+- *Volume difference:* Did AI overestimate or underestimate?
+
+If AI gets Dice 0.80, you can say: "AI is as good as a human, but does it in 2 minutes instead of 40 minutes."
+
+---
+
+### 6. WHAT IS NEEDED - OBJECTIVE 2 Deep
+
+*Objective 2: To compare conventional vs simulated dose-escalation plans*
+
+This is done in a Treatment Planning System (TPS) like Eclipse, Monaco, or RayStation, or free research TPS like matRad / 3D Slicer + SlicerRT.
+
+*Plan A - Conventional (What ORCI does now):*
+- Target: PTV = Whole tumour + margin
+- Dose: 60 Gy in 30 fractions
+- Goal: 95% of PTV gets 95% of dose (57 Gy)
+- Constraints: Brainstem max < 54 Gy, Optic nerves < 55 Gy, Normal brain V60 < etc.
+
+*Plan B - Dose-Painted / Simultaneous Integrated Boost (SIB):*
+- Target 1: PTV_whole = 60 Gy (same as before)
+- Target 2: PTV_boost = Low-ADC region + 3-5mm margin = 66 Gy, 70 Gy, or 72 Gy (you will choose one and justify)
+- Same constraints for normal organs - you must NOT break them.
+
+This is called *Dose Painting by Contours* - you paint a higher dose onto the biological target.
+
+*How you compare them:*
+You use *DVH - Dose Volume Histogram.*
+
+DVH is a graph that answers: "What % of the volume got what dose?"
+- For Tumour: You want D95% (dose to 95% of volume) to go UP in Plan B. V60, V66 should improve.
+- For Normal Brain: You want V30, V40, Mean dose to stay same or only slightly increase.
+- For Brainstem: Dmax must stay < 54 Gy in BOTH plans. If Plan B breaks it, Plan B fails.
+
+Then you use *Radiobiological Models:*
+
+- *TCP - Tumour Control Probability:* Based on Poisson model. If you increase dose to the resistant core from 60 to 70 Gy, TCP might go from 45% to 60%. That is a big clinical win.
+- *NTCP - Normal Tissue Complication Probability:* Probability of side effect, e.g., brain necrosis, using Lyman-Kutcher-Burman model. If NTCP goes from 2% to 2.5%, it's acceptable. If it goes to 10%, it's not acceptable.
+
+Your job is to show: *TCP up, NTCP same.*
+
+---
+
+### 7. EXPECTED RESULTS - Deep Explanation
+
+*i. AI-generated segmentation:* Pictures - axial MRI slices with red = whole tumour, yellow = low-ADC core. This is your proof AI can see it.
+
+*ii. Comparison of segmentation accuracy:* Table with Dice, sensitivity, specificity for each patient. Average Dice = ?
+
+*iii. Conventional vs dose-painted plans:* Two isodose colour washes side-by-side. Plan B shows a hot red spot only inside the low-ADC core, not everywhere.
+
+*iv. Comparison of tumour coverage and normal brain dose:* Table:
+Parameter | Plan A | Plan B | Difference
+PTV D95% | 59.2 Gy | 60.1 Gy | +0.9 Gy
+Boost D95% | 59.5 Gy | 69.2 Gy | +9.7 Gy
+Brainstem Dmax | 52 Gy | 53.1 Gy | Still safe
+Normal Brain Mean | 18 Gy | 18.8 Gy | Acceptable
+*v. Estimated TCP:* Graph: TCP vs Dose. Plan A = 48%, Plan B = 62%. You show the gain.
+
+---
+
+*Final One-Line for Your Defense:*
+
+> _"I used AI to turn an ignored MRI signal (low ADC) into a biological target, and I proved in simulation that we can safely give that target more dose to increase the chance of controlling the tumour, without harming the normal brain at ORCI."_
+
+Want me to now make you the *full Chapter 1* for this - Introduction, Background, Problem Statement, Aim, Objectives, Significance - in the format your professor expects?
+
+
+
+
+
+
+This is the professor / supervisor's technical correction to your project - and it's very important. He is saying:
+
+> *"Yes, use TCIA, but don't confuse 2 different things: Segmenting the tumour vs Finding the low-ADC region. They need different labels."*
+
+Let me explain his whole message deeply, part by part:
+
+---
+
+### 1. The Core Idea: You Need PAIRS, Not Just Images
+
+He says you cannot just download 500 MRIs and give them to AI.
+
+Supervised learning needs *2 files for every patient:*
+
+*Input:* MRI (T1, T1ce, T2, FLAIR)
+*Answer:* Mask - an image where a doctor has coloured every voxel: 0 = not tumour, 1 = necrosis, 2 = edema, 3 = enhancing tumour
+
+AI learns: _When MRI looks like THIS, the answer is THAT._
+
+If you give it only MRI with no mask, it learns nothing. That's why TCIA is good - it already gives you both.
+
+*NNA = nnU-Net* - Yes, you were right, it's a typo. nnU-Net = *no-new-U-Net*. It's not a new network, it's an automatic system that decides for you: patch size, batch size, learning rate, etc. You just give it data in the right folder, it does the rest.
+
+### 2. TCIA vs U-Net vs nnU-Net vs MONAI - Deep
+
+Think of building a house:
+
+- *TCIA = The Bricks Store:* The Cancer Imaging Archive. Public hospital data from USA. Gives you MRI + masks + sometimes ADC, CT, RT Dose. You don't need to go to ORCI to get 500 patients for training. You train on TCIA, then test on ORCI's small data later.
+
+- *U-Net = The Blueprint:* A neural network shaped like a U. Left side goes down (learns _what_ is in image), right side goes up (learns _where_ exactly). It has skip connections so it doesn't lose small details. This is the classic for medical segmentation.
+
+- *nnU-Net V2 = The Automatic Builder:* It takes the U-Net blueprint and automatically configures it for your dataset. You don't need to guess hyperparameters. This is what you will actually run.
+
+- *MONAI Core 1.6.2 = The Toolbox:* Made by NVIDIA for medical AI. It gives you: DICOM loading, data augmentation, Dice loss, evaluation metrics, and a runner for nnU-Net. You use MONAI to prepare data, nnU-Net to train.
+
+*Summary:* TCIA supplies teaching material, U-Net is the brain, nnU-Net is the trainer, MONAI is the lab.
+
+### 3. The Two Datasets He Recommends - Why These Two?
+
+*Dataset A: UCSF-PDGM - Your MAIN training set*
+- 495-501 patients with brain tumours (glioma)
+- Has T1, T1ce, T2, FLAIR + DWI/ADC + expert masks
+- Masks were first made by AI, then *corrected by radiologists and approved by 2 experts*. So they are high quality.
+- *Use this to train your whole-tumour model.*
+
+*Dataset B: CFB-GBM - Your BRIDGE to radiotherapy*
+- 264 Glioblastoma patients
+- Has: T1Gd 264, FLAIR 255, ADC 129, CT 195, RTDOSE 194, GTV 261
+- This is the ONLY dataset that has *MRI + CT + GTV + Real RT Dose* together.
+- *Use this to test dose painting:* You can take a patient who already has a real dose plan, and make your new boosted plan and compare.
+
+*Important warning he gives:* Those numbers are NOT all the same patients. Only 129 have ADC. Only maybe 80 have ALL of ADC + CT + Dose together. You must check patient-by-patient which ones have complete data. Don't assume 264 = 264 complete.
+
+His table:
+- Train whole tumour: UCSF-PDGM
+- Test externally: CFB-GBM
+- ADC habitat: Both, where ADC exists
+- Dose: CFB-GBM only
+- Repeatability: QIN-GBM (patients scanned twice, to see if ADC is stable)
+
+### 4. What You Train FIRST - Deep
+
+You do *NOT* train AI to find low-ADC first. That's a mistake.
+
+*Step 1: Train AI to find the anatomical tumour.*
+Input: 4 channels - T1, T1ce, T2, FLAIR
+Output: 4 labels:
+- 0 = Background
+- 1 = Necrotic / Non-enhancing core (dead centre)
+- 2 = Edema / FLAIR abnormality (swelling around)
+- 3 = Enhancing tumour (active, bright after contrast)
+
+Why 4 sequences? Each shows something different:
+- T1ce shows active tumour (blood-brain barrier broken)
+- FLAIR shows edema
+- T2 shows fluid
+- T1 shows anatomy
+
+AI learns to combine them.
+
+*Step 2: THEN find low-ADC INSIDE that tumour mask.*
+Once you have the tumour mask from Step 1, you look ONLY inside that mask at the ADC values.
+
+You have 50,000 voxels inside tumour, each with an ADC number. You need to find the lowest ones.
+
+*Method A: Relative Thresholding*
+`ADC_threshold = Q25` = 25th percentile. Take the lowest 25% ADC voxels inside tumour. Simple, reproducible, easy to explain to professor.
+Problem: Always 25%, even if tumour is not dense.
+
+*Method B: K-means Clustering (Unsupervised)*
+AI groups voxels into 3 clusters without being told:
+- Cluster 1: Low ADC (candidate high-cellularity)
+- Cluster 2: Intermediate
+- Cluster 3: High ADC (edema/necrosis)
+
+Low cluster = your candidate Biological Target Volume (BTV).
+
+*His critical point:* Do NOT call this "proven high-cellularity". Call it *"candidate high-cellularity imaging region"*. Because TCIA has no biopsy proof for each voxel that low ADC = high cells. It's an imaging surrogate, not histology. In your thesis, this wording will save you in defense.
+
+So your system is *Hybrid:*
+- Supervised Deep Learning (nnU-Net) for tumour
+- + Unsupervised ML (K-means) for low-ADC
+- + Quantitative processing (ADC threshold)
+
+### 5. What the nnU-Net Folder MUST Look Like
+
+nnU-Net is very strict. If folder is wrong, it won't train.
+Dataset501_Glioma/
+  dataset.json
+  imagesTr/
+    CASE001_0000.nii.gz  <- T1
+    CASE001_0001.nii.gz  <- T1ce
+    CASE001_0002.nii.gz  <- T2
+    CASE001_0003.nii.gz  <- FLAIR
+  labelsTr/
+    CASE001.nii.gz       <- mask
+  imagesTs/
+    CASE101_0000.nii.gz ...
+Rules:
+- All images must be *NIfTI (.nii.gz)*, not DICOM, not JPG screenshots. Never use screenshots.
+- All 4 sequences must be *registered* - same size, same orientation, same patient position.
+- Channel order must be same for all patients.
+- `dataset.json` tells nnU-Net: how many channels, what labels mean.
+
+*ADC as 5th channel?* He says you _can_ try later as experiment: 0004 = ADC. But only if ALL patients have ADC and it's registered. For first experiment, keep ADC OUT of training, use it AFTER for habitat analysis. Safer.
+
+*UCSF-PDGM advantage:* It gives you conversion factor to turn ADC pixel values into real physical units (x10^-3 mm2/s). Without this, ADC values from different scanners are not comparable.
+
+### 6. The 4 Experiments He Wants
+
+Don't do 1 big training. Do 4 clear experiments for your thesis:
+
+*Experiment 1: Baseline nnU-Net*
+Train on UCSF-PDGM. Purpose: How well can we segment tumour? This is your baseline result.
+
+*Experiment 2: MONAI SegResNet*
+Train a _different_ architecture on same data, same patient splits. Purpose: Is nnU-Net really better, or is SegResNet similar? This shows you compared, not just used one.
+
+*Experiment 3: ADC Habitat*
+Inside predicted mask, try Method A vs Method B. Which gives more stable, more consistent low-ADC volume? Which one is more reproducible?
+
+*Experiment 4: External Validation*
+Take your model trained on UCSF-PDGM, test it on CFB-GBM patients it has never seen. If Dice drops from 0.85 to 0.60, your model doesn't generalize. If it stays 0.80, it's robust.
+
+*Training split rule:* Split by PATIENT, not by slice. If Patient 1's slices are in both train and test, AI has already seen that patient - that's cheating (data leakage). Use 5-fold cross-validation.
+
+### 7. How You Know AI Learned - Metrics Deep
+
+*Dice (DSC) = Main metric*
+`DSC = 2|A∩B| / (|A|+|B|)`
+A = AI mask, B = Doctor mask.
+- 1.0 = perfect, 0 = no overlap
+- For whole tumour, aim >0.85
+- For small low-ADC region, >0.65 is already good because it's small and hard.
+
+*Other metrics you must report:*
+- *IoU:* Similar to Dice but stricter
+- *Sensitivity:* Did AI miss tumour voxels? (False negatives = dangerous)
+- *Specificity:* Did AI call normal brain tumour? (False positives)
+- *HD95:* 95th percentile Hausdorff Distance - How far is AI border from doctor border in mm? If HD95 = 2mm, it's good. If 10mm, border is off.
+- *Volume difference:* AI says tumour is 45cc, doctor says 50cc = -10% error.
+
+For low-ADC, you cannot report Dice against histology because you don't have it. You report *stability* and *expert review* - did 2 radiologists agree the low-ADC region looks plausible?
+
+### 8. His Final Strategy - What to Do First
+
+*DO NOT start training immediately.*
+
+*Week 1-2 tasks:*
+1. Download *10 patients* from UCSF-PDGM only.
+2. Open them in 3D Slicer / ITK-SNAP. Check:
+   - Do you have T1, T1ce, T2, FLAIR?
+   - Does mask exist? What are label values? 1,2,3 or 1,2,4?
+   - Does ADC exist? Is it scaled correctly?
+   - Are images aligned?
+3. Build a small Dataset501 with those 10 patients.
+4. Run a short nnU-Net training (e.g., 20 epochs) just to prove pipeline works.
+
+*First achievement =* An AI that takes an unseen MRI and outputs a 3D tumour mask. Once that works, you add ADC analysis. Then you add matRad dose planning.
+
+*Final pipeline he proposes:*
+TCIA (UCSF-PDGM + CFB-GBM) -> MONAI + nnU-Net V2 -> Tumour mask + Candidate BTV -> Export to AI-LATS -> matRad simulation -> Compare conventional vs dose-escalated plan.
+
+Do you want me to make you the *exact step-by-step checklist for downloading UCSF-PDGM and building Dataset501*, with the commands for MONAI 1.6.2 + nnU-Net V2?

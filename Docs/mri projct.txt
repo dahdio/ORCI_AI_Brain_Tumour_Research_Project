@@ -1,0 +1,4021 @@
+Assessment of AI-Assisted Identification of High-Cellularity Brain Tumour Regions and Radiotherapy Dose Optimization Using MRI at ORCI.
+1. Simple Research Problem
+Conventional radiotherapy planning for brain tumours mainly relies on anatomical imaging and does not adequately account for variations in tumour cellularity. Low-ADC regions identified using diffusion-weighted MRI may represent highly cellular tumour regions that require particular attention during treatment planning. However, these regions are not routinely incorporated into radiotherapy dose optimization.
+The research problem is therefore to determine whether artificial intelligence can identify low-ADC tumour subregions and whether selectively increasing the simulated radiation dose to these regions can improve tumour dose coverage without exceeding normal brain tissue dose constraints.
+2. Aim
+To investigate the feasibility of AI-assisted identification and simulated dose optimization of low-ADC tumour subregions in brain tumours.
+3. Two Research Objectives
+Objective 1:
+To develop an AI-based method for identifying and segmenting low-ADC tumour subregions from ORCI available brain MRI datasets.
+Objective 2:
+To compare conventional radiotherapy plans with simulated dose-escalation plans targeting low-ADC tumour subregions using dose-volume histogram and radiobiological parameters.
+4. Expected Results
+i.	AI-generated tumour and low-ADC region segmentation.
+ii.	Comparison of segmentation accuracy.
+iii.	Conventional versus dose-painted radiotherapy plans.
+
+iv.	Comparison of tumour coverage and normal brain dose.
+v.	Estimated tumour control probability using an established radiobiological model.
+
+
+
+
+
+
+
+
+
+
+# **Understanding the research: AI-assisted identification of high-cellularity brain tumour regions and radiotherapy dose optimization using MRI at ORCI**
+
+This research is fundamentally about **using MRI to identify potentially more aggressive parts of a brain tumour, using artificial intelligence to locate those parts, and investigating whether radiotherapy could deliver a higher radiation dose specifically to those regions.**
+
+It combines four scientific disciplines:
+
+1. **Medical imaging:** Understanding what MRI reveals about the internal structure of a brain tumour.
+2. **Cancer biology:** Understanding why some regions of the same tumour may contain more densely packed cancer cells than others.
+3. **Artificial intelligence:** Developing a computer model that can identify and segment those regions.
+4. **Medical physics and radiotherapy:** Investigating whether the radiation dose can be redistributed to target those regions more intensively while respecting normal brain tissue constraints.
+
+The central scientific question is:
+
+> Can we use information from MRI to identify the parts of a brain tumour that may contain a higher concentration of cancer cells, and can we use that information to design a better radiation treatment plan?
+
+To understand the research properly, we need to go through the science behind it.
+
+## **1. First, understand the actual problem: brain tumours are not necessarily uniform**
+
+Imagine a patient diagnosed with a brain tumour.
+
+A conventional anatomical MRI might show a tumour as one identifiable abnormal structure. A doctor can examine its location, boundaries, size, contrast enhancement, surrounding swelling and other anatomical characteristics.
+
+However, there is an important biological fact:
+
+**A brain tumour does not necessarily contain the same type or concentration of cancer cells throughout its entire volume.**
+
+Different regions can have different biological characteristics.
+
+For example, one tumour could contain:
+
+- A region with densely packed cancer cells.
+- A region with moderately distributed cancer cells.
+- A region with fewer viable tumour cells.
+- A region containing necrotic tissue (dead cells).
+- A region containing fluid or surrounding oedema.
+
+[Tumor Heterogeneity in Glioblastomas: From Light Microscopy to Molecular Pathology](https://images.openai.com/static-rsc-4/soEhmnzCJdlK70h2E4tiZLqGtvoxdAoNjJM3oAUE8BdldtQFt0cUA2RkKj6hzvyFF-RQAXf9HZTct1Jj156cKf2bOxiYq92WoqK-MdkmmFseJUVoy9PaF3kK9Q7Wxx6_6dBYwytgwmxE3PtEFjBZZMx_Pz9BCuSRT2j_GGKQ2so?purpose=inline)
+
+[Glioblastoma, typical MRI appearance: A) axial T1weighted image; B)... | Download Scientific Diagram](https://images.openai.com/static-rsc-4/cbob7x-glfp1kWSbF0yTG8tkoMnIrVPitjmRVcRu26uPTzvqLWeRONVx3kQlzFiz4KH3DQGfqx3WhDZk-lsgQ_ctBGQ9St7kipDkPKAdTJhx7VptTnxmhnjG9Tffha-QlM0wNiJI0gyW3wO-j2DQ6lgC8HqoOkUdQMEVMfWWWOQ?purpose=inline)
+
+[JaypeeDigital | The Nervous System](https://images.openai.com/static-rsc-4/vrpRxIkC7A9U6rDBZhSJNeysHQBj-vDaNbWnpvr7zqvTTAT7W4GQEwJIccEA-mE3S_iRRQeJR4WqURW9_yJ00u784MqqxVI8cqoEp7uOKIpTtSOgQHW3Uvg-dMSz5gMXiKzgDrGT9Wkr5cwxZr-XJLhdDrCAth5XlPZCDQmeIFs?purpose=inline)
+
+12
+
+These regions are important because the biological behaviour of the tumour can vary from one location to another.
+
+A densely cellular region may contain a large number of tumour cells within a given volume of tissue. Such regions may be associated with more aggressive tumour characteristics.
+
+This creates an important question for radiotherapy:
+
+**Should every part of a tumour receive exactly the same radiation dose, or should certain biologically suspicious regions receive a higher dose?**
+
+That is the central problem your research is investigating.
+
+### **Why is tumour cellularity important?**
+
+Tumour cellularity refers to the concentration or density of tumour cells within a particular volume of tissue.
+
+Consider two regions, each measuring 1 mm³.
+
+[File:Glioblastoma mitotic activity.jpg - Wikimedia Commons](https://images.openai.com/static-rsc-4/I_R_ysCzRx1-rw3mTxuTE41INi-ZSEwfsixSLTtbE7XV7vYchfb9Y3RU9mihcKy5N6M8FsP-0k9i2SU4JYprvrf90L9umjNsjQ8IFNpEVe-t6MiOHa3sRdOzwcqn89rKCLXrUzPay1l6VPzvWNt3vAHr2XXxmdppe3OsfSqNzAw?purpose=inline)
+
+**Region A**
+
+High cellularity
+
+Many closely packed tumour cells, relatively little extracellular space.
+
+[File:Diffuse astrocytoma HE stain.jpg - Wikimedia Commons](https://images.openai.com/static-rsc-4/FBma6sz9CiU05Xwc-05NDoKZPKY27uSVh5we6n_rcVWC4lNr2safjacdHUIhkjEApo402t_lKeEAtxiDOlP9ckVaoFo3EVXzrPRhMvNb4yf-VSRSKZIaI0KeBjUKihyV-PC1Uvidyp3aojopFergMZqhFVp0j3ZC2RwPIOSz4o4?purpose=inline)
+
+**Region B**
+
+Lower cellularity
+
+Fewer tumour cells distributed within the same volume.
+
+Illustrative histological comparison, not measurements from ORCI patients.
+
+The difference matters because tumour cells are the biological targets of radiation treatment.
+
+However, high cellularity does not automatically mean that the region is more radioresistant. Radiation response also depends on oxygenation, genetic characteristics, cell-cycle state, repair mechanisms and other biological factors.
+
+Your research is therefore investigating a potential imaging-based marker of biologically important tumour regions, rather than directly measuring radiation resistance.
+
+## **2. Why MRI? Understanding diffusion-weighted imaging and ADC**
+
+This is probably the most important scientific concept in your entire proposal.
+
+You are not simply using MRI to see where the tumour is.
+
+You are using a particular MRI technique called **Diffusion-Weighted Imaging (DWI)** to investigate differences in microscopic water movement inside the tumour.
+
+### **2.1 What is diffusion in biological tissue?**
+
+Water molecules are constantly moving randomly.
+
+This movement is commonly described as Brownian motion.
+
+In biological tissues, water movement is influenced by the surrounding cellular structures.
+
+For example:
+
+- In relatively open extracellular spaces, water molecules can move more freely.
+- In tissues containing many closely packed cells, cell membranes and other structures can restrict water movement.
+- Therefore, densely cellular tissues can demonstrate reduced water diffusion.
+
+This is the physical principle behind diffusion-weighted MRI.
+
+[EPOS\&trade;](https://images.openai.com/static-rsc-4/IrrWfDNlNcK6rN0Qg_EbmVaOhIbIBsZakUyzJpzWkBOtuifgZX-uyFy4ME3HTB8ColHHuVI-7dogmrtW7ovnTWYn-gNSrLHb0RHKI12tFU1AW5skwS-vI1k_1jvKfm8GuZ7H5KkGUSNP2xFJeOtjJItnPgcDL71lStoRI47hlQc?purpose=inline)
+
+[Checking your browser - reCAPTCHA](https://images.openai.com/static-rsc-4/v3uE6QDOY2zzdtC1g5ou0ci78Dsq5TTvkok4BW93822XNL9GccbuoQ0xWXOZtGpSaugr6AWv3sZtB_UHb9vELTw9cexeK5b66NzyTxsSkBepEnvvXM0GeFINj5KAPy27fZxvBK8oviR1zYY0J6VmvGnoyC7UZ8UqyL16d1ywzlE?purpose=inline)
+
+[The role of diffusion and perfusion weighted imaging in the differential diagnosis of cerebral tumors: a review and future perspectives | Cancer Imaging | Springer Nature Link](https://images.openai.com/static-rsc-4/b-pAc__9PtdSP8KIYGM7EICTVA7mlYgMk1K8OejxPyxlUqVA1w4Gva2yLZKpskTG4owSofhrcratu4u62ik5CgZTFia17d8aP9sxtsHCsVUTaEj-3Nm2TGhKmaXSIO99GvnQG3yJe-ywcGmv7wynKiSVkux6oS02MHdlFoUh4O4?purpose=inline)
+
+11
+
+### **2.2 What exactly is DWI?**
+
+Diffusion-Weighted Imaging is an MRI technique designed to make the image sensitive to the microscopic movement of water molecules.
+
+It does not directly count cancer cells.
+
+Instead, it provides information about how freely water molecules move within the tissue.
+
+The scanner acquires diffusion-weighted signals using different diffusion sensitivities, commonly described by the parameter called the *b-value*.
+
+From these signals, an ADC map can be calculated.
+
+### **2.3 What is ADC?**
+
+ADC stands for **Apparent Diffusion Coefficient**.
+
+It is a quantitative measurement of water diffusivity in tissue.
+
+The word *apparent* is important: the measurement represents effective water diffusion within a complex biological environment, rather than unrestricted diffusion in pure water.
+
+The commonly used unit is:
+
+\\[ \text{mm}^2/\text{s} \\]
+
+The general relationship you are investigating is:
+
+## **The ADC–cellularity relationship**
+
+**Higher ADC**
+
+# **↑**
+
+Greater measured water diffusivity
+
+May be associated with lower cellular density.
+
+**Lower ADC**
+
+# **↓**
+
+More restricted water diffusivity
+
+May be associated with higher cellular density.
+
+### **Inverse association**
+
+\\[ \text{ADC}\downarrow\quad\Longrightarrow\quad\text{Potential cellularity}\uparrow \\]
+
+This is a general biological association, not a universal one-to-one relationship.
+
+This is why your research identifies low-ADC regions as potential high-cellularity tumour regions.
+
+### **2.4 An example**
+
+Imagine that an MRI examination produces an ADC map of a brain tumour.
+
+For illustration, suppose the tumour has these measurements:
+
+| Region | ADC measurement   | Initial interpretation       |
+| ------ | ----------------- | ---------------------------- |
+| A      | 0.65 × 10⁻³ mm²/s | Marked diffusion restriction |
+| B      | 0.85 × 10⁻³ mm²/s | Relatively low ADC           |
+| C      | 1.20 × 10⁻³ mm²/s | Intermediate ADC             |
+| D      | 1.65 × 10⁻³ mm²/s | Relatively high ADC          |
+
+These values are illustrative, not validated thresholds for ORCI patients.
+
+Based on the inverse ADC–cellularity association, regions A and B might be investigated as possible high-cellularity subregions.
+
+But there is an important scientific qualification.
+
+Low ADC is not exclusively caused by high tumour cellularity. Ischaemia, haemorrhage, treatment-related changes and other tissue characteristics can also influence ADC. Likewise, necrotic areas and oedema can alter measurements.
+
+Consequently, a low-ADC region should be described as a **potential high-cellularity region or imaging biomarker**, unless histopathological validation supports a stronger conclusion.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://pmc.ncbi.nlm.nih.gov\&sz=32)
+
+PubMed Central (PMC)+3
+
+
+
+This distinction is essential to making your research scientifically defensible.
+
+## **3. What exactly will artificial intelligence do?**
+
+Now we get to the first research objective.
+
+Your objective states:
+
+> To develop an AI-based method for identifying and segmenting low-ADC tumour subregions from ORCI available brain MRI datasets.
+
+This means developing a computer system that can examine MRI data and automatically identify the tumour and its potentially high-cellularity subregions.
+
+There are two different tasks here.
+
+### **3.1 Task A: Identify the entire tumour**
+
+First, the computer needs to know where the tumour is.
+
+You could provide it with different MRI sequences:
+
+| MRI sequence         | What it helps reveal                           |
+| -------------------- | ---------------------------------------------- |
+| T1-weighted          | Brain anatomy and tissue characteristics       |
+| T1 contrast-enhanced | Areas showing contrast enhancement             |
+| T2-weighted          | Tissue abnormalities and fluid-related changes |
+| FLAIR                | Tumour-associated abnormalities and oedema     |
+| DWI                  | Diffusion-related tissue characteristics       |
+| ADC map              | Quantitative water diffusivity                 |
+
+Not every patient will have all these sequences. The actual model inputs must depend on what ORCI has available.
+
+The computer needs to identify the tumour boundary and distinguish the tumour from surrounding normal brain tissue.
+
+This is called **tumour segmentation**.
+
+[Frontiers | A continuous learning approach to brain tumor segmentation: integrating multi-scale spatial distillation and pseudo-labeling strategies](https://images.openai.com/static-rsc-4/x4I5UgYKD0PKcr94fpmvmpYNq5WdKcElgy_e2MrFTMlLbGj8s0uvGumXjPn_tvQ5vg8pr7dBXujajtMDWB1Y1mkI16sOTNiABbrvfalb8UyR79sfEIOoSsXAbmIhkNs74ONFCUXQsvDCR2T5M_UfWc_XQeCeaF2NDtRC8Z2zufc?purpose=inline)
+
+[Deep learning based brain tumor segmentation: a survey | Complex & Intelligent Systems | Springer Nature Link](https://images.openai.com/static-rsc-4/LqxrdsEQc2YLvqCX52ctbku-5BPEDdOkual4PCdcmYKEBHPTv4zcYfZxZK4GoHOmwGZWzQuNz-0G086Np_8cEtezXTXbh6vGgKkLhSYKyj2SNJBM45MQmAxNkMnaJEVAsiYlzgK0Va8RCDNdTyj9PwMpNup2jcMTsGu3hGBH0jM?purpose=inline)
+
+[Quantifying U-Net Uncertainty in Multi-Parametric MRI-based Glioma Segmentation by Spherical Image Projection - PMC](https://images.openai.com/static-rsc-4/r06agYML0cvj14Ml76yPzWtOvz8-k5_0JiH0J6RMK6S4mwgMWUTz2XFZ0nOGoBLaAER8FAsoldGwzmUBkWxHpYNgITFrYzqgY4SWHisNIQiT7z36dzhfNyP03ReA1GbPk54Ocmt5YQFidp_sB0D9SLw18X_VakRoMe2po3SQ1yg?purpose=inline)
+
+14
+
+### **3.2 Task B: Identify the low-ADC regions inside the tumour**
+
+After identifying the entire tumour, the next task is more specific.
+
+The computer needs to identify areas within that tumour that demonstrate relatively low ADC measurements.
+
+For example:
+
+**Conceptual tumour segmentation**
+
+[Isolated restricted diffusion in glioblastoma: incidence, progression, and survival impact ‘ | Neuroradiology | Springer Nature Link](https://images.openai.com/static-rsc-4/0xwtYmZ9PTBKAzrMZ7-9suU4puakgm0u3st19xSCBs2eYOgAJieHeF8Qd7HgPN9xG55gUMi7e5OWa5bkZC4VNorhaYgXNglHyShE2bB30GREE5t3t4Q4QMyBm5_x7ErqBkvHasCEP_BCsygs0wvDp2-6qZAIozZMr2if1wIllLI?purpose=inline)
+
+[link.springer.com](https://link.springer.com/article/10.1007/s00234-025-03672-4?utm_source=chatgpt.com)
+
+Whole tumour
+
+Candidate low-ADC region
+
+Other tumour tissue
+
+Schematic interpretation of the desired output, not an actual ORCI segmentation.
+
+The resulting output would be a three-dimensional map showing:
+
+- The complete tumour.
+- The low-ADC subregions within that tumour.
+- The location and volume of each identified subregion.
+
+This is valuable because a tumour is three-dimensional. Identifying a suspicious area on one axial MRI slice is not enough. You need its spatial distribution across the entire tumour volume.
+
+### **3.3 What type of AI could you develop?**
+
+One reasonable approach is a convolutional neural network (CNN), particularly a U-Net architecture.
+
+[GitHub - jupiiiii/Brain-Tumor-Segmentation-Using-3D-U-Net](https://images.openai.com/static-rsc-4/tdv_FP9xdWHV6zSWWJk2L6pvTZH4fLl7bbWFPvSwjvoStKhsUKvgke9AfsUAMXEhQ5cibXBXGIHfrIpYztPaEGW9DzKHvABq0wDO_pdJU2g5PWiWAm2lcIoRLfXCSpJY808ZyDWkF-hRX5sCud934Yys-nuQBQPq4sJUCpp-xAw?purpose=inline)
+
+[github.com](https://github.com/jupiiiii/Brain-Tumor-Segmentation-Using-3D-U-Net?utm_source=chatgpt.com)
+
+A U-Net learns spatial patterns from MRI images and produces segmentation masks.
+
+Your training process would look approximately like this:
+
+**Step 1: Collect the MRI data.**
+
+Obtain anonymised brain MRI examinations from ORCI, subject to institutional permission and ethical approval.
+
+**Step 2: Prepare the images.**
+
+Convert or process the MRI and ADC data into a consistent format. Correct relevant image inconsistencies, register the sequences and ensure that they align spatially.
+
+**Step 3: Create reference segmentations.**
+
+A qualified radiologist or appropriate clinical expert identifies the tumour and reviews the low-ADC regions.
+
+These expert-reviewed segmentations become reference labels for training and evaluation.
+
+**Step 4: Train the AI model.**
+
+Feed the prepared MRI images and their reference segmentations into the AI model.
+
+The model learns how to distinguish tumour regions and candidate low-ADC subregions.
+
+**Step 5: Test the model.**
+
+Provide MRI images it has not encountered during training. Compare its predicted regions with the expert reference segmentations.
+
+### **3.4 How do you know whether the AI is accurate?**
+
+You need measurable segmentation-performance parameters.
+
+| Parameter                         | What it measures                                        |
+| --------------------------------- | ------------------------------------------------------- |
+| Dice Similarity Coefficient (DSC) | Agreement between AI and expert segmentation            |
+| Intersection over Union (IoU)     | Overlap between predicted and reference regions         |
+| Sensitivity                       | Proportion of reference regions successfully identified |
+| Specificity                       | Proportion of non-target regions correctly excluded     |
+| Hausdorff Distance                | Spatial disagreement between segmentation boundaries    |
+
+For instance, a Dice score of 0.85 indicates substantial spatial overlap between the AI-generated segmentation and its reference mask.
+
+However, there is a particularly important distinction:
+
+**A model that accurately reproduces expert low-ADC contours has demonstrated segmentation agreement, not necessarily that it has correctly identified histologically high-cellularity tissue.**
+
+To establish that latter biological claim directly, you would ideally need corresponding histopathological evidence.
+
+Without that evidence, your research should validate the AI against expert-reviewed imaging-based reference masks and describe the result as low-ADC identification.
+
+This is an important distinction when writing your methodology and interpreting your findings.
+
+## **4. Now comes the medical physics: what does radiation dose optimization mean?**
+
+This is the second major part of the research.
+
+Once the AI has identified the potentially high-cellularity regions, you want to investigate whether the radiotherapy treatment plan could be improved by giving those regions additional radiation.
+
+To understand this, you first need to understand conventional radiotherapy planning.
+
+### **4.1 How conventional brain radiotherapy planning works**
+
+Radiotherapy uses ionising radiation to damage cancer-cell DNA and prevent cancer cells from continuing to reproduce.
+
+At ORCI, the relevant treatment modality for this research would be external-beam radiotherapy delivered using a medical linear accelerator (LINAC), assuming the patients and planning records meet your study requirements.
+
+[Pioneering NHS trial targets brain tumours before surgery | Cancer research | The Guardian](https://images.openai.com/static-rsc-4/DZLqoGITp5d8HDOrXvCYznd2Q3bQ4iKHzZrFnuAd_xJbbScad92j8Lq4X2NbgODZpekUc1G3QknjdaUf9gRTPrCiWjpGoQY8eHrF6Y-HlZDFUY0e_gNwpn1_5mtjM7uZ-SK-UZF1cMHnpVgC8vRSTDJQp9N7FbUalwYgr9JIl9k?purpose=inline)
+
+[Full article: Survival impact of incidental subventricular zone irradiation in IDH-wildtype glioblastoma](https://images.openai.com/static-rsc-4/ar-v6RFmF1umLkh8aMRda_KIpIhWVFJFOGB1Ejhyt6zwmASNey2G2mqHXzx8q6VXO8X9FEKmLZ-Wf4aTGm8c5WpOfF27-hzoVoQG3TMgvj71JwvMWBdahcpIl_WS8_IN_0EEP5tPQSaIGkD-8Yy0AtjAO6J39naU4RGzmeW1Q_w?purpose=inline)
+
+[Efficacy of moderately hypofractionated simultaneous integrated boost intensity-modulated radiotherapy combined with temozolomide for the postoperative treatment of glioblastoma multiforme: a single-institution experience | Radiation Oncology | Springer Nature Link](https://images.openai.com/static-rsc-4/_QE96_9h2Wj9IAozzKUTKQvyoUtXc21EQgKceiOmeyn6KhmyfDn4i9rWcm9PZakddN5u6FJ2Odvj8Mukxy5lxo9SjrJn-3wIyRUfUN6VDW7NGsuu-0fzFDKo8ZGgcsxYsN2JtLcwhAHYuK0ZBZ-zlV9N-dMIcb21nVa7p7C9nHw?purpose=inline)
+
+13
+
+The planning process generally involves:
+
+**1. CT simulation**
+
+The patient undergoes CT simulation in a treatment position. CT provides anatomical information and electron-density information needed for dose calculation.
+
+**2. MRI fusion**
+
+MRI can be registered with the planning CT to provide more detailed tumour information.
+
+**3. Target delineation**
+
+A radiation oncologist identifies the relevant treatment volumes.
+
+| Volume | Meaning                                                                                    |
+| ------ | ------------------------------------------------------------------------------------------ |
+| GTV    | Gross Tumour Volume: visible or demonstrable tumour                                        |
+| CTV    | Clinical Target Volume: GTV plus tissue considered at risk of microscopic disease          |
+| PTV    | Planning Target Volume: CTV expanded to account for positioning and delivery uncertainties |
+| OAR    | Organs At Risk: normal tissues that require protection                                     |
+
+**4. Treatment planning**
+
+A medical physicist uses a treatment planning system (TPS) to calculate how radiation should be delivered.
+
+The planning system considers radiation beams, their angles, intensity, energy and the patient's anatomy.
+
+**5. Dose evaluation**
+
+The medical physicist assesses how radiation is distributed throughout the treatment volumes and normal tissues.
+
+### **4.2 What is the limitation your research is addressing?**
+
+Conventional radiotherapy planning is primarily based on anatomical and clinical target delineation.
+
+It does not ordinarily prescribe a separate higher dose to an internal tumour subregion simply because that region has a lower ADC value.
+
+An important clarification: conventional radiotherapy does not literally deliver an identical dose to every tumour voxel. Dose distributions have variations due to geometry, beam arrangement and planning constraints.
+
+The difference in your research is that you want to introduce **biological information into the optimisation process**.
+
+Instead of treating the whole tumour as biologically homogeneous, you investigate whether its lower-ADC subregions could receive additional radiation.
+
+This concept is called **dose painting**.
+
+### **4.3 What is dose painting?**
+
+Dose painting means intentionally changing the radiation dose distribution according to information about the biological or functional characteristics of different regions within a tumour.
+
+For your project:
+
+- The standard target receives its conventional prescription.
+- The identified low-ADC region receives an additional radiation boost.
+- The surrounding normal brain and other organs at risk remain subject to their established dose constraints.
+
+[Dose-painting multicenter phase III trial in newly diagnosed glioblastoma: the SPECTRO-GLIO trial comparing arm A standard radiochemotherapy to arm B radiochemotherapy with simultaneous integrated boost guided by MR spectroscopic imaging | BMC Cancer | Springer Nature Link](https://images.openai.com/static-rsc-4/6r0ZaI-vUFvmPBKDwnmYITcQiLBwNESrmaKMDk7t8C6COv-JM0drqJIIn_LV3j28QoZd700-7DydI9jVkLXZTCHf-koqZ-MPhAsqcTEoI55S1tnbmJBaTvolhdjRz1YwwMXEx3UNeloAftjmr1MiuVkpluCbAd1VgzyWE3mPhM8?purpose=inline)
+
+[Efficacy of moderately hypofractionated simultaneous integrated boost intensity-modulated radiotherapy combined with temozolomide for the postoperative treatment of glioblastoma multiforme: a single-institution experience | Radiation Oncology | Springer Nature Link](https://images.openai.com/static-rsc-4/_QE96_9h2Wj9IAozzKUTKQvyoUtXc21EQgKceiOmeyn6KhmyfDn4i9rWcm9PZakddN5u6FJ2Odvj8Mukxy5lxo9SjrJn-3wIyRUfUN6VDW7NGsuu-0fzFDKo8ZGgcsxYsN2JtLcwhAHYuK0ZBZ-zlV9N-dMIcb21nVa7p7C9nHw?purpose=inline)
+
+[Integrated-boost IMRT or 3-D-CRT using FET-PET based auto-contoured target volume delineation for glioblastoma multiforme - a dosimetric comparison | Radiation Oncology | Springer Nature Link](https://images.openai.com/static-rsc-4/YlKVYNJ_l9B_tMaZKgJqeW5eFVyyWNYfa3mJokb2qeAm6OOdv0SZn3urXUreZdzpJAL2A5ItAe5sx6AeWRnkCFCSa-Yzt3ecN5-Fa0fGfisCMSIbjdhIf08aCKi4WQ5Tnv9KZtGofhprqiOaOtfeRvcEh-KteFTGd7oc-DqGWtg?purpose=inline)
+
+11
+
+This can be implemented conceptually through a technique called **Simultaneous Integrated Boost (SIB)**.
+
+### **4.4 What is a Simultaneous Integrated Boost?**
+
+Suppose a hypothetical patient has a conventional treatment prescription of:
+
+\\[ 60\text{ Gy in }30\text{ fractions} \\]
+
+This gives:
+
+\\[ \frac{60}{30}=2\text{ Gy per fraction} \\]
+
+Now suppose your AI identifies a low-ADC subregion inside the tumour.
+
+Your study could investigate a simulated plan in which:
+
+| Treatment region          | Conventional plan | Dose-escalated plan |
+| ------------------------- | ----------------- | ------------------- |
+| Main treatment target     | 60 Gy             | 60 Gy               |
+| Low-ADC biological target | 60 Gy             | 66 Gy               |
+| Normal brain              | Constraint-based  | Constraint-based    |
+
+Illustrative doses only. The 66 Gy example is not a recommended prescription for an ORCI patient.
+
+In the modified plan, the biological target receives 66 Gy over the same 30 fractions:
+
+\\[ \frac{66}{30}=2.2\text{ Gy per fraction} \\]
+
+The other target regions remain at the original prescription.
+
+Both dose levels are delivered as part of the same treatment course.
+
+That is the principle of a simultaneous integrated boost.
+
+However, the planned increase is not automatically acceptable.
+
+The treatment planning system must recalculate and optimise the dose distribution to determine whether the proposed boost can be achieved without violating the applicable normal tissue constraints.
+
+This is why the research needs a medical physicist and a radiation oncologist.
+
+### **4.5 Why not increase the dose to the entire tumour?**
+
+Because increasing radiation to the entire tumour can also increase radiation exposure to nearby normal structures.
+
+For brain tumours, the location of the tumour is particularly important.
+
+Depending on the tumour's location, nearby structures may include:
+
+- Brainstem.
+- Optic nerves.
+- Optic chiasm.
+- Eyes.
+- Other critical neurological structures.
+
+Increasing the dose indiscriminately could expose these tissues to unacceptable radiation levels.
+
+Your research is investigating a more selective approach: concentrate the additional dose on an internal tumour subregion rather than escalating the entire target volume.
+
+This is also why the term *isotoxic dose escalation* appears in related scientific literature. It describes dose escalation while maintaining the specified normal-tissue safety constraints.
+
+There is already a published in-silico study that investigated almost exactly this underlying concept.
+
+In 2023, Pang and colleagues studied 10 patients with glioblastoma. They used DWI-derived ADC maps to estimate cellular density, constructed tumour control probability maps, identified biological target volumes and simulated simultaneous integrated boost plans.
+
+Their model estimated a mean increase in tumour control probability of 8.44%, with the modelled organ-at-risk constraints maintained. Importantly, these were computational predictions, not evidence that patients actually experienced an 8.44% improvement in tumour control.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://oup.silverchair-cdn.com\&sz=32)
+
+oup.silverchair-cdn.com+1
+
+
+
+This publication provides a strong scientific precedent for the second part of your research.
+
+## **5. What exactly will you compare in the two radiotherapy plans?**
+
+This is where the second objective becomes measurable.
+
+Your study will create or obtain two versions of the same patient's radiotherapy plan.
+
+## **Plan A: Conventional radiotherapy**
+
+[Principles in the Management of Glioblastoma | MDPI](https://images.openai.com/static-rsc-4/9zfY9L-hpaJVHhdsKwxAkVuRMTM9NLGSg2trXpArcZxET0AOIGhkWy7tzU2qlp_Tc1TOaH5ytQRHYzBJhZWDK8u_FUwpRIgm8LyCwsGkkg3EajT5GcSivGcjmBL4CS9giy0v8i_eGmsuNECWz5xIl9Xjp1plgtUC1andzw740cM?purpose=inline)
+
+[mdpi.com](https://www.mdpi.com/2073-4425/15/4/501?utm_source=chatgpt.com)
+
+The reference treatment plan, without an intentionally prescribed low-ADC boost.
+
+## **Plan B: AI-assisted dose escalation**
+
+[Dose-painting multicenter phase III trial in newly diagnosed glioblastoma: the SPECTRO-GLIO trial comparing arm A standard radiochemotherapy to arm B radiochemotherapy with simultaneous integrated boost guided by MR spectroscopic imaging | BMC Cancer | Springer Nature Link](https://images.openai.com/static-rsc-4/6r0ZaI-vUFvmPBKDwnmYITcQiLBwNESrmaKMDk7t8C6COv-JM0drqJIIn_LV3j28QoZd700-7DydI9jVkLXZTCHf-koqZ-MPhAsqcTEoI55S1tnbmJBaTvolhdjRz1YwwMXEx3UNeloAftjmr1MiuVkpluCbAd1VgzyWE3mPhM8?purpose=inline)
+
+[link.springer.com](https://link.springer.com/article/10.1186/s12885-019-5317-x?utm_source=chatgpt.com)
+
+The modified plan with an additional dose directed to the identified biological target.
+
+You then ask:
+
+**Does Plan B improve the predicted tumour treatment coverage without making normal tissue doses unacceptable?**
+
+You investigate this using three important groups of measurements.
+
+### **A. Dose-volume histogram (DVH)**
+
+A Dose-Volume Histogram describes how much radiation different volumes of tissue receive.
+
+It allows you to quantify the dose distribution rather than relying only on coloured radiation-planning images.
+
+[Checking your browser - reCAPTCHA](https://images.openai.com/static-rsc-4/8jfKq4SruGZog50eRgBhE2ZnqEY7yJDVb7iLjam08A77BvpAY-W1HoOUs5pYNK0au6mK9nPYsz-gJUcRgCsk6VZ-XcOEScSPMPepqxAfVBd8t96uoJkl2Tzqj3JvFQAeCV0ofrEjX5J1xaZrP7PX6BH-uZIL0dtHD3zQ_63I6P4?purpose=inline)
+
+[pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8683603/?utm_source=chatgpt.com)
+
+Some useful parameters include:
+
+| Parameter | Meaning                                                                               |
+| --------- | ------------------------------------------------------------------------------------- |
+| D98       | Dose received by at least 98% of the specified volume                                 |
+| D95       | Dose received by at least 95% of the specified volume                                 |
+| D50       | Median dose to the specified volume                                                   |
+| D2        | Dose received by at least 2% of the volume; often used to represent near-maximum dose |
+| Dmean     | Mean dose received by a volume                                                        |
+| Vx        | Percentage or volume receiving at least a specified dose x                            |
+
+For example, you could investigate whether the biological target volume receives a better minimum dose in the modified plan.
+
+At the same time, you examine whether the brainstem, optic structures and other relevant organs at risk remain within their protocol-specific limits.
+
+### **B. Tumour Control Probability (TCP)**
+
+This is another important part of your proposed research.
+
+TCP stands for **Tumour Control Probability**.
+
+It is a mathematical estimate of the probability that radiation treatment will achieve local control of the tumour under a specified radiobiological model.
+
+The important idea is that radiation dose, tumour-cell population and cellular radiosensitivity all influence the probability of tumour control.
+
+A model may consider parameters such as:
+
+- Number of tumour cells.
+- Radiation dose.
+- Dose per fraction.
+- Alpha (α) radiosensitivity parameter.
+- Beta (β) radiosensitivity parameter.
+
+One commonly used mathematical framework is the Linear-Quadratic (LQ) model, which describes radiation-induced biological effects.
+
+Your study could use this framework to estimate TCP for:
+
+1. The conventional plan.
+2. The AI-assisted dose-escalation plan.
+
+You would then investigate:
+
+\\[ \Delta TCP=TCP\_{\text{boosted}}-TCP\_{\text{conventional}} \\]
+
+For example, suppose the model produces:
+
+| Measurement   | Conventional | Dose-escalated       |
+| ------------- | ------------ | -------------------- |
+| Estimated TCP | 72%          | 81%                  |
+| Difference    |              | +9 percentage points |
+
+These are hypothetical results, not an expected or guaranteed outcome.
+
+A result like this would suggest that the modified dose distribution has a better predicted tumour-control probability under the chosen model.
+
+It would not establish that the treatment actually increases patient survival or cures more patients.
+
+### **C. Normal tissue dose**
+
+This is the other side of the investigation.
+
+A treatment plan might improve the modelled TCP while increasing the dose to nearby normal brain structures.
+
+That would not necessarily constitute a better plan.
+
+You must therefore evaluate the radiation doses received by relevant organs at risk and normal brain tissue.
+
+A useful additional radiobiological measure, where an appropriate validated model is available, is Normal Tissue Complication Probability (NTCP).
+
+In simple terms:
+
+- TCP estimates the probability of controlling the tumour.
+- NTCP estimates the probability of radiation-related complications in normal tissue.
+
+Your overall scientific question is whether you can improve the first without creating an unacceptable increase in the second.
+
+## **6. How does the entire research work from beginning to end?**
+
+Now let us put the two objectives together.
+
+Your research is essentially a computational medical-imaging and radiotherapy-planning project.
+
+It starts with MRI data and ends with a comparison of two simulated treatment plans.
+
+## **Your complete research workflow**
+
+**PHASE 1: Data collection**
+
+Retrieve eligible, anonymised ORCI brain MRI examinations, including DWI and ADC data.
+
+**PHASE 2: MRI preparation**
+
+Image quality assessment, ADC generation or retrieval, registration, alignment and preprocessing.
+
+**PHASE 3: AI development**
+
+Train and evaluate a model for whole-tumour and low-ADC subregion segmentation.
+
+**PHASE 4: Biological target definition**
+
+Use the AI-generated low-ADC masks to define candidate Biological Target Volumes (BTVs).
+
+**PHASE 5: Radiotherapy planning**
+
+Prepare a conventional reference plan and a modified plan with an additional dose to the BTV.
+
+**PHASE 6: Dosimetric evaluation**
+
+Compare dose-volume histograms, target coverage and normal tissue doses.
+
+**PHASE 7: Radiobiological evaluation**
+
+Calculate and compare model-estimated tumour control probabilities.
+
+**FINAL RESULT**
+
+**Determine whether AI-assisted, ADC-guided dose escalation is dosimetrically and radiobiologically feasible.**
+
+Notice that your research has two major work packages.
+
+| Work package | Primary discipline               | Main output                                                           |
+| ------------ | -------------------------------- | --------------------------------------------------------------------- |
+| Objective 1  | AI and medical imaging           | Segmented 3D tumour and low-ADC regions                               |
+| Objective 2  | Medical physics and radiobiology | Conventional versus dose-escalated plans and their predicted outcomes |
+
+This is how your two research objectives connect. Objective 1 generates the biological target that Objective 2 uses.
+
+## **7. What data and equipment would you actually need at ORCI?**
+
+This is probably the most important practical consideration before committing to the research.
+
+Your proposal depends on having the right patient data. Merely having brain MRI images is not necessarily sufficient.
+
+### **7.1 Imaging data**
+
+You ideally need:
+
+| Required data            | Why you need it                                                 |
+| ------------------------ | --------------------------------------------------------------- |
+| DWI MRI                  | Provides diffusion-weighted images                              |
+| ADC maps                 | Identifies and quantifies regions of restricted water diffusion |
+| T1-weighted MRI          | Provides anatomical information                                 |
+| Contrast-enhanced T1 MRI | Helps define enhancing tumour regions                           |
+| T2/FLAIR MRI             | Helps assess tumour abnormalities and surrounding oedema        |
+
+A critical point: if ADC maps are not already generated, raw DWI images may be used to calculate them, provided their acquisition parameters and image quality are adequate.
+
+You must also establish that the imaging sequences can be registered accurately.
+
+### **7.2 Radiotherapy data**
+
+For objective 2, you will need additional information.
+
+| Required data               | Why you need it                                   |
+| --------------------------- | ------------------------------------------------- |
+| Planning CT                 | Used for radiotherapy dose calculation            |
+| GTV, CTV and PTV structures | Defines the existing treatment volumes            |
+| OAR contours                | Identifies normal structures requiring protection |
+| Original RT plan            | Provides the conventional reference plan          |
+| RT dose distribution        | Allows you to evaluate the conventional dose      |
+| Treatment prescription      | Establishes the planned dose and fractionation    |
+
+Ideally, you would retrieve the relevant DICOM files:
+
+- DICOM CT.
+- DICOM MRI.
+- DICOM RTSTRUCT.
+- DICOM RTPLAN.
+- DICOM RTDOSE.
+
+These files are important because you need to transfer the identified low-ADC region into the radiotherapy planning environment and evaluate its spatial relationship with the original treatment plan.
+
+MRI alone does not ordinarily provide all the electron-density information required for conventional photon dose calculation. That is why the planning CT is important.
+
+### **7.3 Software you might use**
+
+You do not necessarily need to develop an entire medical imaging platform. You can combine existing scientific software.
+
+| Software                         | Potential role                                     |
+| -------------------------------- | -------------------------------------------------- |
+| Python                           | Data processing and AI development                 |
+| PyTorch                          | Neural network development                         |
+| MONAI                            | Medical imaging AI workflows                       |
+| SimpleITK                        | Medical image registration and processing          |
+| 3D Slicer                        | Image visualisation and segmentation               |
+| MATLAB                           | Numerical and radiobiological calculations         |
+| Eclipse or another available TPS | Radiotherapy plan optimisation and dose evaluation |
+
+For example, Python, PyTorch and MONAI could handle the AI component, while an authorised treatment planning system at ORCI could handle the radiotherapy simulation.
+
+The actual TPS must be selected according to institutional availability and permission.
+
+## **8. Important scientific challenges you need to understand**
+
+Your proposal is scientifically interesting, but there are several challenges that could affect whether the research succeeds.
+
+### **Challenge 1: Low ADC does not always mean high tumour cellularity**
+
+This is the biggest biological limitation.
+
+Low ADC can be influenced by other tissue conditions, including ischaemia, haemorrhage, inflammation and treatment-related changes.
+
+Consequently, your model should not claim to have directly measured cancer-cell concentration.
+
+Your defensible interpretation is:
+
+**The model identifies low-ADC regions that may represent areas of increased tumour cellularity.**
+
+### **Challenge 2: AI needs reliable reference labels**
+
+An AI model cannot learn properly without appropriately prepared training data.
+
+You need expert-reviewed segmentation masks.
+
+But there is an additional issue: if your experts define low-ADC regions using exactly the same threshold that your AI is trained to reproduce, you are mainly testing whether the AI can reproduce an ADC-based segmentation procedure.
+
+That is legitimate, but it does not independently validate the biological meaning of low ADC.
+
+To strengthen the study, compare the AI approach with a simpler ADC-threshold segmentation baseline.
+
+This lets you investigate whether AI provides an actual improvement in segmentation consistency, accuracy or automation.
+
+### **Challenge 3: The number of ORCI patients**
+
+Deep-learning models normally require sufficient training data to learn reliable patterns.
+
+If ORCI has only a small number of eligible patients with the required MRI sequences, training a sophisticated 3D neural network from scratch might be unreliable.
+
+You should consider:
+
+- Patient-level cross-validation.
+- Transfer learning or appropriately validated pretrained models.
+- Carefully designed data augmentation.
+- A simpler semi-automated approach if the dataset is too small.
+- External validation if a suitable independent dataset is available.
+
+Importantly, images from the same patient must not be divided between training and testing sets. Otherwise, data leakage can make the model appear more accurate than it really is.
+
+### **Challenge 4: Different brain tumour types**
+
+Your current title says *brain tumours*.
+
+However, glioblastoma, lower-grade gliomas, meningiomas and brain metastases are biologically different.
+
+Their MRI characteristics, growth patterns and treatment approaches are not interchangeable.
+
+A low-ADC threshold suitable for investigating glioblastoma cannot automatically be applied to every brain tumour.
+
+My recommendation is to investigate whether ORCI has enough eligible patients to narrow the study to **gliomas**, ideally high-grade gliomas if the dataset supports that choice.
+
+A more homogeneous patient group would make the biological interpretation and radiotherapy comparison stronger.
+
+### **Challenge 5: The radiotherapy boost may not be possible**
+
+Imagine that your AI identifies a low-ADC region immediately adjacent to the brainstem or optic chiasm.
+
+You may want to increase the dose to this region, but the proximity of a critical structure could prevent the treatment planning system from achieving the proposed boost safely.
+
+This is not a failure of the research.
+
+It is an important research finding.
+
+You may discover that dose escalation is feasible in some tumour locations but not in others.
+
+Your results must report the actual feasibility rather than assume that every low-ADC region can receive a higher dose.
+
+### **Challenge 6: TCP is a mathematical estimate, not a clinical outcome**
+
+This is particularly important when presenting your research.
+
+A TCP model may predict an improvement in tumour control probability following dose escalation.
+
+However, the result depends on assumptions about tumour cell density, radiosensitivity, cell survival and radiation dose.
+
+If those assumptions are inaccurate, the calculated TCP can also be inaccurate.
+
+The 2023 published study and a further computational framework published in September 2026 demonstrate that this is an active research direction, but candidate biological targets and predicted treatment benefits still require further validation before routine clinical implementation.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://oup.silverchair-cdn.com\&sz=32)
+
+oup.silverchair-cdn.com+1
+
+
+
+## **9. What kind of research is this academically?**
+
+It is a combination of several research disciplines.
+
+[MRI  brain scan  axial T2 flair for detect  Brain  diseases sush as stroke disease, Brain tumors and Infections.](https://images.openai.com/static-rsc-4/nB0pmdD_u9hExlWTZ7_eQvYGvHuo2qb1QQlEhEsGGS1CdD12020dUJfsQ974Qy89bNY3sMgqBXIJNbXOz8i23Ep8aUdKwsJsiDP-UDyPkN74tD9AJp8SZgU2cY11w9zc3E3_u1MAnyJtwVpwgYzqYLgn0tIFPJZCBqs5QJqF1mCY5sa5JZDolWHq_MJVR1-_?purpose=inline)
+
+**Medical Imaging**
+
+DWI, ADC maps, MRI registration, image processing and segmentation.
+
+[Frontiers | MUNet: a novel framework for accurate brain tumor segmentation combining UNet and mamba networks](https://images.openai.com/static-rsc-4/mnS1PtuHpUQjcGtFliIlPvIEyl0D-lLQsYQi3ipLWdlN0NMV7mLG8797GiSIZfPRs4bpRJ5IyA922RBvacZcAwLj_uBMpXmO4GxOX7HTMStNi0GdWzgaI-q0DkigmNt6rSEuWVBUvAlvSFJtK7QXd33wiTYtYUBdfiQSIr_x3vM?purpose=inline)
+
+**Artificial Intelligence**
+
+CNNs, U-Net, medical image segmentation, model training and validation.
+
+[Best Cancer Hospital in Sarjapur Road, Bangalore - Manipal Hospitals](https://images.openai.com/static-rsc-4/CQQjARmjOdwPj4FifgvuFAvPASdf-Yn2wgX7cBoeV-fgHK_zAbCeyTf1WIp-jFpt8qItXmyShiCeqr4Bpm2o4qkx44LtYBFKjqTeIlqK2KGG_qx39NU_sjXZjnSRtwan5BtQvSmOC_G-MzDsM9CyqXHdHvVphfpghxmZZZjnT9M?purpose=inline)
+
+**Radiotherapy Medical Physics**
+
+Treatment planning, dose optimisation, isodose distributions and DVH analysis.
+
+[Frontiers | Ionising radiation exposure-induced regulation of selected biomarkers and their impact in cancer and treatment](https://images.openai.com/static-rsc-4/nnZwYr5bgJW90-KrGxClWgQDOasecV8vvQyUaGD8kptyjlKDMDa2-gArjcOX-mR_C4-c2m1NPB67nXdXPw5WlJT1WrcXZ_-afPZRR7I_Mr4tNIb1t_fRvubBExyozLk3SQirEmUp31eZZrQA0bQKifVELd-mz52FwKw-czIqwTA?purpose=inline)
+
+**Radiobiology**
+
+Cell survival, Linear-Quadratic modelling, TCP and normal tissue response.
+
+This is not simply an AI programming project. It is primarily a medical physics and medical imaging investigation that uses AI as a tool to improve the identification of candidate radiotherapy targets.
+
+It is also different from treatment-room neutron dosimetry using Geant4. That type of work investigates radiation fields and protection around a LINAC, whereas this project investigates the distribution and biological implications of therapeutic radiation doses inside an individual patient's tumour and normal tissues.
+
+## **10. How I would strengthen your research proposal**
+
+I think the research concept is good, but I would make several changes before finalising it.
+
+### **A. Improve the title**
+
+Your existing title is:
+
+*Assessment of AI-Assisted Identification of High-Cellularity Brain Tumour Regions and Radiotherapy Dose Optimization Using MRI at ORCI.*
+
+It is understandable, but it makes the relationship between AI, ADC and dose optimisation less explicit.
+
+I would recommend:
+
+**Feasibility Assessment of AI-Assisted Segmentation of Low-ADC Tumour Subregions and MRI-Guided Radiotherapy Dose Optimization in Brain Tumours at ORCI.**
+
+This is more scientifically precise because the actual imaging task is low-ADC segmentation, while increased cellularity is the biological interpretation.
+
+If ORCI has a sufficient number of glioma cases, an even more focused title would be:
+
+**AI-Assisted Identification of Low-ADC Subregions and Biological Target-Guided Radiotherapy Dose Optimization in Gliomas: An In-Silico Study at ORCI.**
+
+I prefer the second title if the patient population permits it.
+
+### **B. Refine the objectives**
+
+I would retain your two-objective structure but make the methodology more explicit.
+
+**Objective 1**
+
+To develop and validate an AI-based image segmentation method for identifying whole-tumour volumes and low-ADC subregions from available brain MRI datasets at ORCI.
+
+**Objective 2**
+
+To evaluate the dosimetric and radiobiological effects of simulated ADC-guided dose escalation by comparing conventional radiotherapy plans with modified plans targeting low-ADC subregions.
+
+This creates two measurable research tasks.
+
+### **C. Define your actual research design**
+
+Your study would most naturally be a:
+
+**Retrospective, computational, in-silico radiotherapy planning study.**
+
+This means you would use previously acquired patient imaging and, where available, radiotherapy planning data to perform your investigation.
+
+You would not need to administer an additional radiation dose to patients as part of the research.
+
+The modified treatment plans would be simulated and evaluated computationally under clinical supervision.
+
+### **D. Define what constitutes success**
+
+I would establish the following primary measurements:
+
+| Research component      | Measurements                                                  |
+| ----------------------- | ------------------------------------------------------------- |
+| AI segmentation         | Dice, IoU, sensitivity, specificity, Hausdorff distance       |
+| Target definition       | Volume and spatial distribution of low-ADC regions            |
+| Tumour dosimetry        | BTV D98, D95, Dmean and other relevant DVH parameters         |
+| Normal tissue dosimetry | Organ-at-risk maximum, mean and volume-based dose constraints |
+| Radiobiology            | Conventional versus boosted model-estimated TCP               |
+
+The analysis should compare the two plans for each patient and then examine the results across the cohort.
+
+## **11. The biggest question: Is this research actually feasible at ORCI?**
+
+Before developing the AI model, you need to establish whether the necessary data exist.
+
+I would make this your first investigation.
+
+## **ORCI feasibility assessment**
+
+These are the conditions to verify before committing to the full project.
+
+**Data availability checklist**
+
+0/9 verified
+
+ORCI has anonymisable brain MRI datasets for eligible tumour patients.
+
+The datasets include DWI images or ADC maps of adequate quality.
+
+There are sufficient cases with comparable MRI acquisition protocols.
+
+A radiologist or qualified clinical specialist can provide segmentation references.
+
+Planning CT images are available for the selected patients.
+
+Original radiotherapy structures and dose distributions are accessible.
+
+A treatment planning system is available for generating modified plans.
+
+A medical physicist and radiation oncologist can supervise the dosimetric evaluation.
+
+Ethical approval and institutional permission can be obtained.
+
+Mark an item only after confirming it with the relevant ORCI department. A checked item is not an institutional confirmation.
+
+Two conditions are particularly important:
+
+**Without DWI/ADC information, you cannot reliably carry out the proposed low-ADC identification objective.**
+
+**Without planning CT, radiotherapy structures and access to a treatment planning system, you cannot complete the proposed patient-specific dose-optimisation comparison in its intended form.**
+
+You might still conduct a narrower MRI/AI investigation, but that would be a different research scope.
+
+## **12. My overall assessment**
+
+I would rate the scientific idea highly as a research concept because it connects a real clinical problem with a potentially useful computational approach.
+
+Its strongest feature is the connection between the objectives:
+
+AI does not exist as an unrelated component. Its output directly informs the radiotherapy planning investigation.
+
+The real scientific contribution is not merely building a U-Net or producing attractive MRI segmentation images.
+
+It is investigating whether **spatial information about tumour heterogeneity, extracted from diffusion MRI, can be incorporated into radiotherapy planning to improve predicted tumour control while respecting normal tissue dose constraints.**
+
+There are three possible findings:
+
+| Possible finding                                                                         | Scientific interpretation                                |
+| ---------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| AI identifies low-ADC regions accurately and dose escalation is feasible                 | Supports further investigation of the approach           |
+| AI identifies regions accurately, but dose escalation violates normal tissue constraints | Identifies anatomical and dosimetric limitations         |
+| AI segmentation is unreliable or dose escalation provides little predicted benefit       | Provides evidence about the limitations of this approach |
+
+All three are scientifically meaningful.
+
+### **The central idea in one example**
+
+Imagine that a patient comes to ORCI with a glioblastoma.
+
+The MRI shows the tumour, but the ADC map reveals that different parts of that tumour have different diffusion characteristics.
+
+Your AI system identifies a subregion with particularly low ADC.
+
+A medical physicist then incorporates that subregion into a biological target volume and investigates whether an additional radiation boost can be delivered.
+
+You create two treatment plans, calculate their dose distributions, compare their DVHs, assess normal brain exposure and calculate their model-estimated tumour control probabilities.
+
+You then determine whether the modified plan offers a meaningful dosimetric and predicted radiobiological advantage over the conventional plan.
+
+**That is what your entire research is really about.**
+
+One final distinction is worth remembering: you are not proving that AI can cure brain cancer, nor are you proving that low ADC always identifies radioresistant cancer cells. You are investigating whether an MRI-derived biological imaging marker can help identify candidate tumour subregions for more individualised radiotherapy dose planning.
+
+That is a focused, scientifically defensible and potentially valuable medical physics research direction.
+
+
+
+
+
+# **Research review: Has anyone already developed this approach, and can we build our prototype without ORCI patient data?**
+
+**Yes. You do not need ORCI patient data to begin developing the prototype.** You can use publicly available brain MRI datasets, published research methods, simulated radiotherapy dose distributions and synthetic patient cases.
+
+In fact, I would separate your project into two stages:
+
+- **Prototype development:** Demonstrate that the proposed AI and radiotherapy optimisation workflow works using external datasets and simulated cases.
+- **ORCI research validation:** Eventually evaluate the prototype using ORCI data, if the institution provides the necessary datasets and approvals.
+
+These are different levels of research evidence. You can demonstrate the technical feasibility of the proposed system without proving its effectiveness in actual ORCI patients.
+
+There is also an important distinction: your idea is not completely unexplored. Researchers have already investigated diffusion MRI, ADC-derived tumour cellularity, biological target volumes and radiotherapy dose escalation. However, the combination of these techniques with AI-assisted low-ADC subregion segmentation presents an opportunity for a focused prototype.
+
+I will examine the existing research in terms of:
+
+1. What other researchers have actually done.
+2. Their methods and findings.
+3. Their limitations and what remains unresolved.
+4. What feedback can legitimately be drawn from their results.
+5. Which public datasets can support your prototype.
+6. How to construct a prototype that demonstrates both research objectives.
+7. Where your work could make a distinct contribution.
+
+One caution about the term *feedback*: published papers generally provide experimental results, discussion, limitations and recommendations, rather than user reviews. I will distinguish the researchers' reported conclusions from my own assessment of what those findings mean for your project.
+
+# **1. What has already been researched?**
+
+I reviewed the closest research I could identify, including work published between 2016 and December 2026.
+
+The most important discovery is that **researchers have already demonstrated that ADC-guided radiotherapy dose painting is technically possible.** Other researchers have also developed machine-learning methods to identify tumour infiltration and estimate tumour cellularity from MRI.
+
+However, these are not all the same research problem.
+
+Some studies investigate ADC-guided radiation boosts without AI. Others use AI to predict tumour infiltration but do not use low-ADC segmentation. Others investigate whether personalised radiation treatment improves patient outcomes.
+
+Understanding these distinctions is important when deciding what your prototype should contribute.
+
+## **2. Analysis of the most relevant published studies**
+
+### **Study 1: Orlandi et al. (2016) — ADC-guided dose painting**
+
+
+
+Directly relevant
+
+2016
+
+
+
+**Research title:** *Feasibility of voxel-based Dose Painting for recurrent Glioblastoma guided by ADC values of Diffusion-Weighted MR imaging.*
+
+[Read the research on PubMed](https://pubmed.ncbi.nlm.nih.gov/27989415/?utm_source=chatgpt.com)
+
+This is one of the earlier studies that directly investigated your central idea.
+
+**What did the researchers do?**
+
+They selected MRI and ADC data from five patients with recurrent glioblastoma.
+
+They investigated whether radiation doses could be distributed according to ADC values rather than assigning the same prescription throughout the tumour.
+
+Their approach was called:
+
+**Dose Painting by Numbers (DPBN).**
+
+The general principle was:
+
+- Extract ADC values from the tumour.
+- Use ADC information to identify different tumour regions.
+- Assign different radiation doses to different voxels.
+- Convert the voxel-level prescription into structures that a commercial radiotherapy planning system could handle.
+- Simulate the treatment and evaluate the resulting dose distribution.
+
+They investigated hypofractionated treatment plans using 25–50 Gy in five fractions. These were simulated retreatment plans, not additional prescriptions for your proposed conventional treatment scenario.
+
+**What were their results?**
+
+| Measurement                                            | Result            |
+| ------------------------------------------------------ | ----------------- |
+| Patients investigated                                  | 5                 |
+| Patients meeting their critical-organ dose constraints | 3                 |
+| Simulated dose range                                   | 25–50 Gy          |
+| Dose conformity                                        | 40.9–79.9%        |
+| Treatment delivery time                                | 38.3–63.6 minutes |
+| Dosimetric gamma results                               | 82.4–92.4%        |
+
+[image](https://www.google.com/s2/favicons?domain=https://pubmed.ncbi.nlm.nih.gov\&sz=32)
+
+PubMed
+
+**What was their feedback?**
+
+The authors demonstrated that ADC-guided voxel-based dose painting could be transformed into deliverable treatment plans.
+
+However, there were practical limitations:
+
+1. Two of the five patients could not safely receive the proposed retreatment without exceeding critical-organ dose constraints.
+2. Some plans had poor dose conformity.
+3. Delivery times were relatively long.
+4. Converting a complex voxel-based prescription into a deliverable radiation distribution was technically challenging.
+
+**My analysis:**
+
+This study establishes that the radiotherapy component of your idea is not merely theoretical.
+
+However, it also establishes that finding a suspicious tumour region does not mean that it can automatically receive additional radiation.
+
+Your prototype should therefore not simply identify a low-ADC region and colour it red to show that the dose has increased.
+
+It needs to investigate whether a physically achievable dose distribution can actually cover that region while maintaining normal tissue constraints.
+
+### **Study 2: Pang et al. (2023) — ADC-derived cellularity and tumour control probability**
+
+
+
+Closest match to your proposal
+
+2023
+
+
+
+**Research title:** *Isotoxic dose escalated radiotherapy for glioblastoma based on diffusion-weighted MRI and tumor control probability — an in-silico study.*
+
+[Read the full research paper](https://doi.org/10.1259/bjr.20220384?utm_source=chatgpt.com)
+
+This is probably the single most important paper for your research proposal.
+
+It combines almost exactly the central scientific ideas in your second objective.
+
+**What did they do?**
+
+They studied 10 patients with glioblastoma.
+
+Their process was:
+
+1. Obtain pretreatment DWI and ADC maps.
+2. Estimate tumour-cell density from ADC measurements using a previously published relationship.
+3. Use the estimated cellularity to construct voxel-level tumour control probability maps.
+4. Identify the tumour regions with the lowest predicted tumour control probability.
+5. Define those regions as Biological Target Volumes (BTVs).
+6. Increase radiation dose to those volumes using a Simultaneous Integrated Boost.
+7. Compare the predicted tumour control probability before and after dose escalation.
+
+An important detail is that they did not simply select low-ADC regions using a universal threshold.
+
+They first calculated the expected tumour control probability at voxel level and selected the lowest quartile of those values within each patient's GTV as the biological target.
+
+Their standard reference treatment was 60 Gy in 30 fractions.
+
+**What did they find?**
+
+## **Pang et al. (2023): reported model results**
+
+# **8.44%**
+
+Mean increase in calculated TCP
+
+# **10**
+
+Glioblastoma patients studied
+
+# **3.6–16.8 Gy**
+
+Additional boost dose across patients
+
+# **Within limits**
+
+Their selected OAR dose constraints
+
+The TCP improvement was a mathematical prediction, not an observed clinical improvement.
+
+Their calculated TCP increase ranged from 7.19% to 16.84%, with a mean of 8.44%. They reported that their selected organ-at-risk limits were maintained.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://oup.silverchair-cdn.com\&sz=32)
+
+oup.silverchair-cdn.com+1
+
+
+
+**What were their limitations?**
+
+The researchers recognised several important limitations:
+
+- Only 10 patients were studied.
+- ADC-derived cellularity is an estimate, not a direct histological measurement.
+- Their TCP results depend on the assumptions and parameters of the radiobiological model.
+- Physical dose gradients mean the boosted dose spreads beyond the exact BTV.
+- This wider dose distribution can increase exposure to surrounding normal structures.
+- More patients and further clinical investigation were necessary.
+
+They also used dose painting by contours, meaning a defined BTV received a uniform additional prescription, rather than assigning a completely individual dose to every voxel.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://oup.silverchair-cdn.com\&sz=32)
+
+oup.silverchair-cdn.com
+
+
+
+**My analysis:**
+
+This paper provides a strong methodological foundation for your second objective.
+
+You do not need to invent the entire mathematical framework.
+
+You can reproduce the general research pathway:
+
+\\[ ADC \rightarrow \text{Cellularity estimate} \rightarrow TCP \rightarrow BTV \rightarrow \text{Dose escalation} \\]
+
+However, there is a difference between their system and your proposed prototype.
+
+They used ADC-derived cellularity and radiobiological modelling to establish biological targets. Your proposed work would introduce AI-assisted segmentation into this process.
+
+That gives you an opportunity to investigate whether automated image segmentation makes identification and delineation of these targets more consistent and practical.
+
+### **Study 3: Chang et al. (2017) — MRI and histological tumour cellularity**
+
+
+
+Important biological validation
+
+2017
+
+
+
+**Research title:** *A Multiparametric Model for Mapping Cellularity in Glioblastoma Using Radiographically Localized Biopsies.*
+
+[Read the research paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7960397/?utm_source=chatgpt.com)
+
+This paper helps answer a fundamental question:
+
+**How do we know that MRI measurements actually represent tumour-cell density?**
+
+The investigators collected 91 spatially localised biopsy samples from 36 glioblastoma patients.
+
+They compared histological tumour-cell counts with MRI measurements from:
+
+- ADC.
+- T2-FLAIR.
+- T1 post-contrast subtraction.
+
+They found the following relationships:
+
+| MRI measurement                | Correlation with cellularity |
+| ------------------------------ | ---------------------------- |
+| ADC                            | -0.63                        |
+| T2-FLAIR                       | -0.61                        |
+| T1 post-contrast subtraction   | +0.69                        |
+| Combined multiparametric model | +0.74                        |
+
+[image](https://www.google.com/s2/favicons?domain=https://pmc.ncbi.nlm.nih.gov\&sz=32)
+
+PMC
+
+The negative ADC relationship means that lower ADC measurements tended to be associated with greater cellularity in their investigated samples.
+
+But something else is very important.
+
+The combined multiparametric model performed better than ADC alone.
+
+**What does this mean for your project?**
+
+It suggests that using only ADC may discard valuable information.
+
+For example, two tumour regions might have similar ADC measurements but different T1 contrast and FLAIR characteristics.
+
+A model incorporating several MRI sequences could potentially interpret their characteristics more effectively than an ADC-only classification.
+
+This motivates testing a multiparametric AI-assisted approach.
+
+However, the researchers also described the difficulties of accurately aligning histological biopsy locations with MRI regions.
+
+This is a difficult problem in medical imaging because the tissue may move or deform during surgery.
+
+My recommendation is to use this study to justify providing multiple MRI sequences to your prototype, where available, but retain ADC as the central biomarker for the proposed low-ADC target.
+
+### **Study 4: Nocera et al. (2025) — Independent validation of AI-derived cellularity maps**
+
+
+
+Critical validation evidence
+
+2025
+
+
+
+**Research title:** *Independent histological validation of MR-derived radio-pathomic maps of tumor cell density using image-guided biopsies in human brain tumors.*
+
+[Read the research paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12367939/?utm_source=chatgpt.com)
+
+This study is particularly useful because it investigates whether machine-learning-generated cellularity maps actually agree with histological tumour-cell measurements.
+
+The researchers evaluated machine-learning-generated Cellular Prediction Maps (CPMs) using image-guided biopsy samples.
+
+Their MRI inputs included:
+
+- T1.
+- T1 contrast-enhanced.
+- FLAIR.
+- ADC.
+
+They compared the AI-generated cellularity maps with histological cellularity and conventional ADC measurements.
+
+**What did they find?**
+
+The relationships were not equally reliable across all patients.
+
+For treatment-naïve tumours, the cellular prediction maps had a moderate correlation with histological cellularity:
+
+\\[ R^2=0.20 \\]
+
+\\[ \rho=0.41 \\]
+
+ADC also showed a statistically significant relationship:
+
+\\[ R^2=0.22 \\]
+
+\\[ \rho=-0.37 \\]
+
+However, when recurrent tumours were considered, neither ADC nor the cellular prediction maps demonstrated a statistically significant relationship with histological cellularity.
+
+Furthermore, their statistical comparison did not demonstrate that the AI prediction maps significantly outperformed ADC in the treatment-naïve subgroup.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://pmc.ncbi.nlm.nih.gov\&sz=32)
+
+PMC+1
+
+
+
+**What does this tell us?**
+
+This is one of the most important warnings for your project.
+
+AI does not automatically produce a more scientifically accurate estimate of tumour cellularity than a conventional ADC measurement.
+
+A sophisticated model may produce an impressive three-dimensional cellularity map, but the map still needs biological validation.
+
+It also suggests that treatment-naïve and recurrent tumours should not necessarily be treated as one interchangeable population.
+
+**My recommendation:**
+
+For your first prototype, focus on untreated or treatment-naïve glioma data where possible.
+
+Keep recurrent cases separate for subsequent testing.
+
+Most importantly, do not train an AI model to predict histological tumour-cell density unless you have actual cellularity reference labels.
+
+A public MRI dataset containing tumour outlines does not automatically contain histological cellularity ground truth.
+
+### **Study 5: Akbari et al. (2026) — Machine-learning-guided radiation dose escalation**
+
+
+
+Very important recent research
+
+2026
+
+
+
+**Research title:** *Personalized machine learning-guided radiation dose escalation in newly diagnosed glioblastoma: prospective pilot study.*
+
+[Read the paper in Nature Communications](https://www.nature.com/articles/s41467-026-72545-y?utm_source=chatgpt.com)
+
+This is one of the most important recent studies because it combines machine learning with personalised radiotherapy dose escalation.
+
+However, its imaging method differs from yours.
+
+The researchers used machine-learning maps of tumour infiltration and recurrence risk generated from multiparametric MRI.
+
+They did not simply use low-ADC segmentation as their biological target.
+
+**What did they do?**
+
+They enrolled 20 patients with newly diagnosed IDH-wildtype glioblastoma who had undergone gross total resection.
+
+They generated maps identifying regions at increased risk of tumour infiltration and used them to guide personalised radiation planning.
+
+The escalated treatment used a dose of 75 Gy in 30 fractions to the selected high-risk regions, with the other treatment volumes receiving their specified doses.
+
+They compared the results with a historical standard-treatment group of 68 matched patients.
+
+**Reported outcomes:**
+
+## **Machine-learning-guided dose escalation**
+
+Median progression-free survival
+
+# **24.4 months**
+
+Machine-learning-guided cohort
+
+Historical comparison
+
+# **11.6 months**
+
+Matched standard-treatment group
+
+Median overall survival
+
+# **35.4 months**
+
+Machine-learning-guided cohort
+
+Historical comparison
+
+# **17.7 months**
+
+Matched standard-treatment group
+
+# **47%**
+
+**Radiation necrosis in the machine-learning-guided cohort**
+
+Compared with 12% in the historical standard-treatment cohort.
+
+The authors reported promising survival comparisons, but also a substantial incidence of radiation necrosis.
+
+Some affected patients experienced clinically significant neurological symptoms, including cognitive decline, gait problems and visual deficits.
+
+The study was a small, single-centre prospective pilot with historical controls, not a randomised phase III efficacy trial. Its survival findings therefore require further confirmation.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.nature.com\&sz=32)
+
+Nature Communications+3
+
+
+
+**My analysis:**
+
+This paper gives your research a very important safety dimension.
+
+It demonstrates that AI-guided dose escalation is not automatically beneficial simply because the algorithm finds areas considered biologically high risk.
+
+A dose-escalation strategy can produce promising tumour-control findings while also creating substantial normal-tissue injury.
+
+Your prototype should therefore calculate more than tumour dose coverage.
+
+It should also investigate:
+
+- Normal brain dose.
+- Critical-organ dose.
+- Radiation dose spreading outside the target.
+- Whether the proposed boost can meet specified constraints.
+- Potential normal-tissue complication estimates, where an appropriate model is available.
+
+The 2026 study is a strong reason to make safety evaluation part of your prototype from the beginning.
+
+### **Study 6: Botti et al. (2026) — GLIORAD clinical dose-painting pipeline**
+
+
+
+Direct ADC dose-painting precedent
+
+2026
+
+
+
+**Research title:** *A Pipeline for MRI-Guided dose painting by number radiation Therapy: GLIORAD – a phase I-II clinical trial in recurrent glioblastoma.*
+
+[Read the research on PubMed](https://pubmed.ncbi.nlm.nih.gov/41903279/?utm_source=chatgpt.com)
+
+This is a particularly important recent publication because it moves beyond theoretical dose painting.
+
+The research investigated an ADC-guided dose-painting workflow in 12 patients with recurrent glioblastoma.
+
+They converted individual ADC map voxels into radiation prescriptions ranging from 30 to 50 Gy in five fractions.
+
+They also discretised the resulting dose maps into patient-specific dose levels to make the plans more deliverable.
+
+The researchers evaluated:
+
+- Dose distribution.
+- Plan quality.
+- Geometrical robustness.
+- Patient-specific quality assurance.
+- Agreement between calculated and measured doses.
+
+**Their reported results:**
+
+| Measurement                                           | Result     |
+| ----------------------------------------------------- | ---------- |
+| Patients                                              | 12         |
+| Median gamma pass rate                                | 98.55%     |
+| Gamma range                                           | 88.3–99.9% |
+| Plans robust to geometric uncertainties               | 11 of 12   |
+| Dose difference for 99% of the volume in robust cases | Within ±5% |
+
+All 12 plans were judged deliverable in their technical assessment.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://pubmed.ncbi.nlm.nih.gov\&sz=32)
+
+PubMed
+
+
+
+**What does this mean?**
+
+It is now difficult to claim that ADC-guided dose painting itself is a new concept.
+
+A clinical technical workflow has already been demonstrated.
+
+However, GLIORAD did not establish that using the technique improves overall survival or cures more patients.
+
+It also investigated recurrent glioblastoma and a hypofractionated reirradiation scenario, which is different from the conventional initial-treatment planning scenario in your proposal.
+
+**My analysis:**
+
+This paper should guide the design of your radiotherapy module.
+
+Your prototype should represent the process as a sequence:
+
+\\[ \text{ADC map} \rightarrow \text{Dose prescription map} \rightarrow \text{Dose optimisation} \rightarrow \text{Delivery assessment} \\]
+
+You can also introduce an AI-assisted target-definition stage before that process.
+
+### **Study 7: Abbasian et al. (2026) — Biological target volumes and tumour-spread mapping**
+
+Related recent research
+
+**Research title:** *Biological target volume and tumor spread map: A combined approach for advanced radiotherapy targeting in glioblastoma.*
+
+[Read the paper](https://doi.org/10.1002/mp.70762?utm_source=chatgpt.com)
+
+This study was accepted in October 2026.
+
+The researchers investigated how MRI-derived biological information could improve the definition of radiotherapy target volumes.
+
+They studied 10 patients with newly diagnosed glioblastoma.
+
+Their BTV definition incorporated:
+
+- Fractional Anisotropy (FA).
+- ADC.
+- Relative Cerebral Blood Volume (rCBV).
+
+They also created tumour-spread maps to estimate microscopic tumour infiltration along white-matter pathways.
+
+They compared standard GTV-to-CTV expansion with personalised target-volume strategies.
+
+**Reported findings:**
+
+- One personalised strategy spared approximately 59% of the standard CTV margin volume.
+- A second strategy combining biological targets and tumour-spread mapping spared approximately 49%.
+- Both personalised strategies maintained high coverage of recurrence volumes in their retrospective analysis.
+- Mean doses to organs at risk were lower in their personalised planning approaches.
+
+[image](https://www.google.com/s2/favicons?domain=https://pmc.ncbi.nlm.nih.gov\&sz=32)
+
+PubMed Central (PMC)+1
+
+**My analysis:**
+
+This study approaches the problem from a slightly different direction.
+
+Instead of primarily increasing the dose inside the tumour, the researchers investigated whether biological information could help define more personalised treatment volumes.
+
+It shows that there are two related opportunities:
+
+1. Identify biologically suspicious tumour regions and potentially increase dose to them.
+2. Better identify areas at risk of microscopic tumour spread and personalise the radiation target margins.
+
+Your current proposal is mainly about the first opportunity. I would not add the second to the prototype unless there is enough time and scope.
+
+## **3. One more important study: Did biologically guided boosting actually improve survival?**
+
+There is a difference between improving a simulated dose distribution and improving a patient's clinical outcome.
+
+The SPECTRO-GLIO phase III trial investigated a related approach using **magnetic resonance spectroscopy imaging (MRSI)** rather than ADC.
+
+It compared standard radiotherapy with an integrated radiation boost guided by metabolic abnormalities in glioblastoma.
+
+The trial involved approximately 180 patients.
+
+The reported results did not demonstrate a statistically significant improvement in overall survival or progression-free survival from the metabolically guided escalation strategy.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://pmc.ncbi.nlm.nih.gov\&sz=32)
+
+PubMed Central (PMC)+1
+
+
+
+This is not evidence that ADC-guided dose painting does not work. The imaging biomarker and treatment strategy were different.
+
+However, it establishes an important lesson:
+
+**A biologically guided boost can be technically deliverable and still fail to demonstrate a clinical survival benefit.**
+
+For your prototype, this means you should not define success as proving that the modified plan will cure more patients.
+
+Your appropriate research claim is technical and dosimetric feasibility, supported by explicitly qualified radiobiological predictions.
+
+# **4. What does the research collectively tell us?**
+
+Now we can synthesise the findings.
+
+| Research question                                   | What the literature indicates                                              |
+| --------------------------------------------------- | -------------------------------------------------------------------------- |
+| Can MRI identify tumour heterogeneity?              | Yes, but imaging biomarkers are imperfect.                                 |
+| Is ADC associated with tumour cellularity?          | Yes, particularly in some treatment-naïve tumour settings.                 |
+| Can AI generate tumour cellularity maps?            | Yes, but independent histological validation remains challenging.          |
+| Can ADC guide radiation dose painting?              | Yes, technically demonstrated.                                             |
+| Can an AI system identify high-risk tumour regions? | Yes, demonstrated in a separate machine-learning-guided planning approach. |
+| Can dose painting be delivered physically?          | Yes, demonstrated in selected clinical workflows.                          |
+| Does dose escalation guarantee better survival?     | No. Clinical benefit remains uncertain and toxicity is a major concern.    |
+
+The evidence supports the scientific direction, but it does not support treating low ADC as a perfect measure of cellularity or increasing radiation dose without additional safety analysis.
+
+## **5. The biggest scientific issue: what does your AI actually need to learn?**
+
+This is where I would make a substantial improvement to your original proposal.
+
+There are two different ways to build your AI component.
+
+### **Approach A: AI learns to segment low-ADC regions**
+
+The AI receives MRI data and produces a segmentation mask showing candidate low-ADC subregions.
+
+For example:
+
+[A Multiparametric MRI-Based Radiomics Analysis to Efficiently Classify Tumor Subregions of Glioblastoma: A Pilot Study in Machine Learning | MDPI](https://images.openai.com/static-rsc-4/ss0FC9ndTKCvmSqwQuFoN8Kv6CrSAg-97rX3yabYuAOgsKuDPVpFo8vgVGEJ2Sg9_dcMPkUUpDXH43FFUeR6C6KYi0eapke1aV2TkTm-xEX_C1ZgMTMkxIF16tOev1_BEyelaoMhEs2-aJ4WABZ5qzTJ8lUeP8NemR3fypUMMHU?purpose=inline)
+
+[mdpi.com](https://www.mdpi.com/2077-0383/10/9/2030?utm_source=chatgpt.com)
+
+The model learns from expert-reviewed image labels.
+
+This is a segmentation problem.
+
+Its output is:
+
+- Whole tumour mask.
+- Candidate low-ADC mask.
+- Three-dimensional boundaries.
+- Volume of the identified regions.
+
+This is a reasonable approach for your prototype.
+
+### **Approach B: AI predicts actual tumour-cell density**
+
+This is more ambitious.
+
+Instead of identifying voxels with low ADC, the AI attempts to estimate the number or density of tumour cells in each voxel using multiple MRI sequences.
+
+For example:
+
+[A Multiparametric Model for Mapping Cellularity in Glioblastoma Using Radiographically Localized Biopsies | American Journal of Neuroradiology](https://images.openai.com/static-rsc-4/u85kWUmOHvY2N94KDziPJqMr7EpDKUl7tO4UKIjkmHSAkpeSZLT5Q91tpf756r5lzN2SyJLVaM_4zaUUm7J4Y12GnH6ouwplo-kW2u9GTxY736mZ8_-rgMJbTJrC7lranvK0TBG_k6sUzP2MedJnpY53uZYkpau3YSecDfOF7Ic?purpose=inline)
+
+[ajnr.org](https://www.ajnr.org/content/38/5/890?utm_source=chatgpt.com)
+
+The output is no longer simply a segmentation mask.
+
+It becomes a quantitative cellularity prediction map.
+
+However, this requires histological reference data showing the actual tumour-cell density in spatially corresponding tissue samples.
+
+The Nocera study demonstrates why that is difficult: even multimodal machine-learning maps did not reliably predict histological cellularity across all tumour subgroups.
+
+### **Which approach should your team choose?**
+
+I recommend **Approach A for the first prototype**, with the possibility of extending towards Approach B in future work.
+
+There is another important point.
+
+If you take an ADC map, apply a threshold and identify every voxel below that threshold, that operation is conventional image processing. It is not AI.
+
+You should not label a simple thresholding operation as artificial intelligence.
+
+A more scientifically defensible architecture would be:
+
+1. AI segments the complete tumour from multiparametric MRI.
+2. Image processing extracts ADC values inside the tumour.
+3. An ADC-habitat algorithm identifies the relatively low-ADC region.
+4. Expert review confirms or corrects the candidate target.
+5. The candidate region is exported as a 3D biological target volume.
+
+You can then compare the AI-assisted workflow with simple manual or threshold-based segmentation.
+
+This comparison will help you demonstrate whether the AI actually adds value.
+
+# **6. What public datasets can you use instead of ORCI?**
+
+There are several relevant datasets on The Cancer Imaging Archive (TCIA).
+
+For your work, I would prioritise the following.
+
+## **Dataset 1: UCSF-PDGM**
+
+Best starting point for Objective 1
+
+[UCSF Diffuse Glioma MRI Dataset is Publicly Available to Aid Global Research | intelligent imaging](https://images.openai.com/static-rsc-4/ROfaRut9tmuyp_ysPAeO9ZGHMhGXTiU-jPuQk0FK3b3f_t4BPpjcGsz5Ow3UuB47IXDaXjffXweLNxet3aPEzaql3Zh6z6CL8v7D2kvnJuQ00aedCJPucaQfLm0VCTvyD4cpTgvK02CNIv6ieyS_-xOCPS5O_nA9cGmdN4cjEu8?purpose=inline)
+
+[intelligentimaging.ucsf.edu](https://intelligentimaging.ucsf.edu/news/ucsf-diffuse-glioma-mri-dataset-publicly-available-aid-global-research?utm_source=chatgpt.com)
+
+[Open UCSF-PDGM dataset](https://www.cancerimagingarchive.net/collection/ucsf-pdgm/?utm_source=chatgpt.com)
+
+This dataset contains approximately 495 patients with histopathologically confirmed diffuse gliomas.
+
+Its available imaging includes:
+
+- T1.
+- T1 contrast-enhanced.
+- T2.
+- FLAIR.
+- Diffusion imaging.
+- ADC-related quantitative data and conversion information.
+
+It includes tumour segmentation annotations and clinical/molecular information. The TCIA page also provides ADC conversion scale factors, which is important because ADC pixel intensities may differ across scanners and acquisitions.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.cancerimagingarchive.net\&sz=32)
+
+The Cancer Imaging Archive (TCIA)+1
+
+
+
+**Why I recommend it**
+
+It provides a substantial dataset for developing and testing the whole-tumour segmentation component.
+
+You can also explore the relationship between MRI appearance and ADC distribution.
+
+**Important limitations:**
+
+It does not provide the complete patient-specific radiotherapy planning information needed for your second objective.
+
+You should also confirm that each selected patient has all the MRI sequences you intend to use.
+
+## **Dataset 2: CFB-GBM**
+
+Best potential bridge between MRI and radiotherapy data
+
+[Publications | Todd Hollon](https://images.openai.com/static-rsc-4/5aH_xsWRx2D_2KwEE33tQ4NU2Xf7TxOLaoIFmbVRS3danWcK-eNUNTLnO-o8Gx-Sbg31FpVfsrEkwsEHQCkFvmeD0JGKkkqhLeKOIGWte2kNcU24Bf1lxE5OzbeyNNxtGV0VLVO6WtXy2u9GfDzDkxMJ8HM24PyifYKLyeLlo8E?purpose=inline)
+
+[mlins.org](https://mlins.org/publications/?utm_source=chatgpt.com)
+
+[Open CFB-GBM dataset](https://www.cancerimagingarchive.net/collection/cfb-gbm/?utm_source=chatgpt.com)
+
+This is especially interesting for your research.
+
+It contains 264 glioblastoma patients with pre-treatment MRI and additional radiotherapy-related data where available.
+
+The dataset includes:
+
+| Data type      | Available cases at baseline |
+| -------------- | --------------------------- |
+| ADC            | 129                         |
+| CT             | 195                         |
+| RTDOSE         | 194                         |
+| GTV masks      | 261                         |
+| Overall cohort | 264                         |
+
+The ADC maps were acquired with diffusion-weighted MRI. The collection also includes follow-up imaging and clinical information where available.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.cancerimagingarchive.net\&sz=32)
+
+The Cancer Imaging Archive (TCIA)+1
+
+
+
+**Why this dataset matters**
+
+It gives you a possible route from the first research objective to the second.
+
+You could select a patient whose data include:
+
+- ADC map.
+- GTV segmentation.
+- Planning CT.
+- RTDOSE.
+
+You could then identify a candidate low-ADC volume, overlay it on the existing dose distribution and investigate its relationship with the delivered radiation dose.
+
+However, there is an important limitation.
+
+The dataset's listed modalities do not include the complete original RTPLAN and RTSTRUCT package. It therefore does not automatically provide everything necessary to reproduce and re-optimise the original treatment plan with all clinical structures and constraints.
+
+Also, the numbers above are marginal modality counts. They do not tell us how many patients have all four modalities together.
+
+You must check patient-level overlap before selecting cases.
+
+## **Dataset 3: Burdenko Glioblastoma Progression**
+
+Best for testing the radiotherapy planning component
+
+[Checking your browser - reCAPTCHA](https://images.openai.com/static-rsc-4/G0lYgstLZiNuVPs0mtNilXDZj39cAOMQVRq0FbSod4nNYCxRGABjl-AvpnXWYMaiMGy4-9QSpiPjDQ-qnCQNAtc1R3jZU1B9ShSlBP7LvnZnjeOQ6dV10eiZKmyVQ099TzMvg1JKDQmyW-gEM6TBCYWkmPqudxY0H7kEwc-eY3w?purpose=inline)
+
+[pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC11795609/?utm_source=chatgpt.com)
+
+[Open Burdenko dataset](https://www.cancerimagingarchive.net/collection/burdenko-gbm-progression/?utm_source=chatgpt.com)
+
+This collection contains 180 primary glioblastoma patients.
+
+Its main advantage is that it includes actual radiotherapy planning data:
+
+- Planning CT.
+- MRI.
+- RTSTRUCT.
+- RTPLAN.
+- RTDOSE.
+- GTV, CTV and PTV structures.
+- Brainstem.
+- Optic chiasm.
+- Optic nerves.
+- Eyes and lenses.
+- Normal brain structures.
+
+[image](https://www.google.com/s2/favicons?domain=https://www.cancerimagingarchive.net\&sz=32)
+
+The Cancer Imaging Archive (TCIA)+1
+
+**Why this dataset is valuable**
+
+It allows you to test whether your planning software can:
+
+1. Import treatment planning information.
+2. Load existing dose distributions.
+3. Load tumour and normal-organ structures.
+4. Add a candidate biological target.
+5. Evaluate dose distribution and DVHs.
+
+However, it does not include DWI/ADC in its listed baseline radiotherapy planning sequences.
+
+Therefore, you cannot claim to have extracted actual ADC-defined tumour regions from these patients.
+
+For prototype testing, you could create a synthetic BTV inside the tumour and use it to test the dose-planning functions.
+
+That would demonstrate the radiotherapy module, but not validate ADC-guided target identification.
+
+This dataset also has a controlled-access policy, so it is not the simplest first download.
+
+## **Dataset 4: QIN-GBM Treatment Response**
+
+[Open QIN-GBM dataset](https://www.cancerimagingarchive.net/collection/qin-gbm-treatment-response/?utm_source=chatgpt.com)
+
+This dataset contains 54 patients with newly diagnosed glioblastoma.
+
+Its special value is that it includes two baseline MRI examinations, usually acquired 2–5 days apart, with diffusion imaging and other advanced MRI sequences. The dataset was specifically assembled to investigate test–retest reliability of imaging measurements such as ADC.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.cancerimagingarchive.net\&sz=32)
+
+The Cancer Imaging Archive (TCIA)
+
+
+
+**Why is this useful?**
+
+Suppose your algorithm identifies a low-ADC tumour region in the first scan.
+
+You then run the same process on the second scan.
+
+You can investigate whether the identified region remains relatively consistent.
+
+This is important because a segmentation method should not change dramatically just because the same patient was scanned again a few days later.
+
+This provides a useful measure of prototype robustness.
+
+# **7. My recommended public-data strategy**
+
+I would not attempt to find one public dataset that contains everything before you start developing the software.
+
+The available collections have different strengths.
+
+Instead, use a modular data strategy.
+
+## **Recommended dataset architecture**
+
+**UCSF-PDGM**
+
+Primary AI dataset
+
+Train and evaluate tumour segmentation and MRI processing.
+
+**CFB-GBM**
+
+MRI-to-dose integration test
+
+Investigate ADC, GTV, CT and existing RTDOSE where all are available in the same patient.
+
+**Burdenko-GBM**
+
+Radiotherapy planning test
+
+Test RTPLAN, RTSTRUCT, OAR constraints and simulated boost optimisation using a clearly labelled synthetic BTV.
+
+**QIN-GBM**
+
+Repeatability test
+
+Test whether ADC-based target identification is stable across repeat scans.
+
+One important methodological rule: do not combine one patient's ADC image with another patient's CT or radiotherapy plan and present them as if they belong to the same clinical case.
+
+You can use separate datasets to test different software modules, but only a genuinely matched patient dataset supports an integrated patient-specific analysis.
+
+**My priority would be UCSF-PDGM first, followed by CFB-GBM.** They give you the best starting point for the imaging and ADC components.
+
+# **8. How I would actually build your prototype**
+
+I would build a working research application rather than just an AI model in a notebook.
+
+The prototype should have two major modules that correspond to your two research objectives.
+
+## **Module A: AI-assisted MRI tumour and low-ADC identification**
+
+[The University of California San Diego Post-Treatment Glioblastoma (UCSD-PTGBM) annotated multimodal MRI Dataset | Scientific Data](https://images.openai.com/static-rsc-4/0dnrHoLLH1poHfYQreMi7xAdwZK9slz9s-NJYm_xd1uFOKvuMYLEjMAj349Rt0wEzaKpI7P9Mmu3O4el0D8lp4KW8OQ7sAwrmA4zN_xegqzvTALUFYm0TQvLBAP5KEaE_Jp_imgsSH9S9ZnB9gDY24Ywuc2NdCqwmsUxY6jAf6M?purpose=inline)
+
+[Neuropathology | Pathology](https://images.openai.com/static-rsc-4/EAfl-EZK080--xc873v1laQpA2XX3L6idF8Bo5iXeS4yfW4DztUhwzUCqFNnWGBJ2w01iPwoE-SB_d6Ash73TZfLhWSgjk3bnbWPUglDA1VB8n3u4DkWjn2qZBflF90bpQzrvecrNyrhKvE_AxpqyUr3qgSmLLGcc_SFADFbVns?purpose=inline)
+
+[Inobitec — Medical visualization software](https://images.openai.com/static-rsc-4/gJgnhpN3xxUhkKiGD6XcSjKly5cD6aWHMubFj0tCQlXonh8bDVeyf7sKSq9qi0ELvwssCArtgLOUKi1PJyW4Dw1NxeZGLnfyZPMon9wphpPl_nVIprVheVnoasumd5aPeclM9TkITCscBLXjWTosc19hlqn9Dc2YVmLZXxUvkzE?purpose=inline)
+
+15
+
+The user loads an MRI examination.
+
+The system processes the available images and produces an interactive three-dimensional segmentation.
+
+**Proposed internal workflow:**
+
+| Step | Operation                          | Output                        |
+| ---- | ---------------------------------- | ----------------------------- |
+| 1    | Load MRI and ADC data              | Image volumes                 |
+| 2    | Align MRI sequences                | Registered MRI                |
+| 3    | Normalise ADC using physical units | Quantitative ADC map          |
+| 4    | AI tumour segmentation             | Whole-tumour mask             |
+| 5    | Extract ADC values within tumour   | Intratumoral ADC distribution |
+| 6    | Identify low-ADC habitat           | Candidate BTV                 |
+| 7    | Generate 3D overlays               | Visual segmentation result    |
+| 8    | Calculate segmentation statistics  | Volume and accuracy metrics   |
+
+### **How should you identify low-ADC regions?**
+
+I recommend testing at least two approaches.
+
+**Method 1: Relative ADC threshold**
+
+Identify the lowest quartile of ADC values within the eligible tumour region.
+
+For each patient:
+
+\\[ ADC\_{\text{threshold}}=Q\_{25}(ADC\_{\text{tumour}}) \\]
+
+Then:
+
+\\[ BTV(x)= \begin{cases} 1,&ADC(x)\leq ADC\_{\text{threshold}}\\\ 0,&ADC(x)>ADC\_{\text{threshold}} \end{cases} \\]
+
+This identifies the most restricted-diffusion portion of the tumour relative to that patient's own ADC distribution.
+
+It is also consistent with the patient-specific lowest-quartile idea used in Pang et al., although their final target selection was based on TCP rather than a simple low-ADC quartile.
+
+**Method 2: ADC habitat segmentation**
+
+Use a clustering method such as K-means to separate the tumour into three ADC groups:
+
+**Illustrative tumour ADC habitats**
+
+**Low-ADC habitat**
+
+Candidate high-cellularity region
+
+**Intermediate-ADC habitat**
+
+**High-ADC habitat**
+
+Conceptual three-class representation. The class boundaries must be calculated from the actual patient's data.
+
+This produces more information than a simple binary distinction.
+
+You could compare the two methods using the same patient data and determine whether they produce substantially different biological target volumes.
+
+**Important:** The lowest quartile is a research starting point, not an established universal clinical threshold. Also, avoid including obvious necrosis, cystic tissue or other non-viable components in a boost target without appropriate clinical review.
+
+### **What should the user see?**
+
+The prototype interface should display:
+
+## **MRI analysis prototype — conceptual interface**
+
+[Glioblastoma multiforme MRI - wikidoc](https://images.openai.com/static-rsc-4/HVngpzDJ0gl-50epA7jRbu0JY5nu71uHsUAB12WHZFUXiVIS-lJI13xs-L6sRtZBSsnA_pRh059VDJaJ01L3uXdxKG-OsQDhlHby6cRN_6uyp1PRpV-7gevzdI6R9434X0qJyQ_NMOOm_dE9hwIzn8hyTgiDt2iQOxLZNQ99ygk?purpose=inline)
+
+Original MRI
+
+[The role of diffusion and perfusion weighted imaging in the differential diagnosis of cerebral tumors: a review and future perspectives | Cancer Imaging | Springer Nature Link](https://images.openai.com/static-rsc-4/b-pAc__9PtdSP8KIYGM7EICTVA7mlYgMk1K8OejxPyxlUqVA1w4Gva2yLZKpskTG4owSofhrcratu4u62ik5CgZTFia17d8aP9sxtsHCsVUTaEj-3Nm2TGhKmaXSIO99GvnQG3yJe-ywcGmv7wynKiSVkux6oS02MHdlFoUh4O4?purpose=inline)
+
+ADC map
+
+[Quantifying U-Net Uncertainty in Multi-Parametric MRI-based Glioma Segmentation by Spherical Image Projection - PMC](https://images.openai.com/static-rsc-4/r06agYML0cvj14Ml76yPzWtOvz8-k5_0JiH0J6RMK6S4mwgMWUTz2XFZ0nOGoBLaAER8FAsoldGwzmUBkWxHpYNgITFrYzqgY4SWHisNIQiT7z36dzhfNyP03ReA1GbPk54Ocmt5YQFidp_sB0D9SLw18X_VakRoMe2po3SQ1yg?purpose=inline)
+
+AI tumour segmentation
+
+[Radio-pathomic maps of glioblastoma identify phenotypes of non-enhancing tumor infiltration associated with bevacizumab treatment response | Journal of Neuro-Oncology | Springer Nature Link](https://images.openai.com/static-rsc-4/j5iguhEJlkSlqqjpVPho17Ozsh3OUEutlL_AVbARIuEO1Cez0wM3gf3q6E1n-hbBkbeSm22pKKL_Yd5JEgSQs4s3MXflJHHy8cK8vODNF7O_eNKoK2TdIzihafb_YTlx5EgOO0cEVJwOhj_O6O-UKY6e03DNU7RlJJDH5uyYKn0?purpose=inline)
+
+Candidate low-ADC BTV
+
+**Example output metrics**
+
+| Metric             | Display        |
+| ------------------ | -------------- |
+| Tumour volume      | Calculated cm³ |
+| Candidate BTV      | Calculated cm³ |
+| BTV / tumour ratio | Calculated %   |
+| Mean tumour ADC    | Calculated     |
+| Mean BTV ADC       | Calculated     |
+| Segmentation Dice  | Calculated     |
+
+These values should be generated from the actual images, not hardcoded.
+
+## **Module B: Simulated radiotherapy dose optimisation**
+
+[Dose-painting multicenter phase III trial in newly diagnosed glioblastoma: the SPECTRO-GLIO trial comparing arm A standard radiochemotherapy to arm B radiochemotherapy with simultaneous integrated boost guided by MR spectroscopic imaging | BMC Cancer | Springer Nature Link](https://images.openai.com/static-rsc-4/6r0ZaI-vUFvmPBKDwnmYITcQiLBwNESrmaKMDk7t8C6COv-JM0drqJIIn_LV3j28QoZd700-7DydI9jVkLXZTCHf-koqZ-MPhAsqcTEoI55S1tnbmJBaTvolhdjRz1YwwMXEx3UNeloAftjmr1MiuVkpluCbAd1VgzyWE3mPhM8?purpose=inline)
+
+[Efficacy of moderately hypofractionated simultaneous integrated boost intensity-modulated radiotherapy combined with temozolomide for the postoperative treatment of glioblastoma multiforme: a single-institution experience | Radiation Oncology | Springer Nature Link](https://images.openai.com/static-rsc-4/_QE96_9h2Wj9IAozzKUTKQvyoUtXc21EQgKceiOmeyn6KhmyfDn4i9rWcm9PZakddN5u6FJ2Odvj8Mukxy5lxo9SjrJn-3wIyRUfUN6VDW7NGsuu-0fzFDKo8ZGgcsxYsN2JtLcwhAHYuK0ZBZ-zlV9N-dMIcb21nVa7p7C9nHw?purpose=inline)
+
+[Radioterapia](https://images.openai.com/static-rsc-4/Kca4TWPsZ6lMdR4zNKXsj1bGKAvJnAkUpLjlL9SJRDhf7FhWvATLrBsJE1tUNnVvimQCgKYdiHYyPT0Bk9RzRjvfUoWZkTHizGSbvVf8oNjGNXH7tPHUQJiE1IazNI9wC6nMqO0wvkxdfJ8ZOTRZr0kDRSSG_R9zZooNOrupeLc?purpose=inline)
+
+13
+
+This module receives the BTV generated by Module A.
+
+Its job is to investigate whether the candidate low-ADC region can receive a higher planned radiation dose.
+
+I would implement two treatment-planning scenarios.
+
+**Plan A — Reference plan**
+
+[File:Glioblastoma radiation treatment plan.png - Wikimedia Commons](https://images.openai.com/static-rsc-4/hlVHwMtJ5fJCfvZhmg-LYES3c0Cbzqq2xaa9ZtHti79OCFuyKNHjn8F0Lgu-Z6J66jXHgfZL_VT6OEgaDg-kJzg4qSGyUDYW4fIKrIcR_iAQ526qwgeXt9MRf39h4yFZA59wKNhBAlQwiVKCj5thDUo1Wo36gO6mFhvm7HmBqlA?purpose=inline)
+
+[commons.wikimedia.org](https://commons.wikimedia.org/wiki/File%3AGlioblastoma_radiation_treatment_plan.png?utm_source=chatgpt.com)
+
+The conventional reference dose distribution.
+
+**Plan B — ADC-guided boost plan**
+
+[Dose-painting multicenter phase III trial in newly diagnosed glioblastoma: the SPECTRO-GLIO trial comparing arm A standard radiochemotherapy to arm B radiochemotherapy with simultaneous integrated boost guided by MR spectroscopic imaging | BMC Cancer | Springer Nature Link](https://images.openai.com/static-rsc-4/6r0ZaI-vUFvmPBKDwnmYITcQiLBwNESrmaKMDk7t8C6COv-JM0drqJIIn_LV3j28QoZd700-7DydI9jVkLXZTCHf-koqZ-MPhAsqcTEoI55S1tnbmJBaTvolhdjRz1YwwMXEx3UNeloAftjmr1MiuVkpluCbAd1VgzyWE3mPhM8?purpose=inline)
+
+[link.springer.com](https://link.springer.com/article/10.1186/s12885-019-5317-x?utm_source=chatgpt.com)
+
+The modified plan with an optimisation objective directed at the candidate BTV.
+
+The system should allow the researcher to configure an experimental boost prescription, rather than hardcode a particular dose as medically appropriate.
+
+It should then run the treatment-planning calculation and evaluate whether the requested coverage can be achieved under the selected constraints.
+
+### **What should you measure?**
+
+| Evaluation            | Important measurements                     |
+| --------------------- | ------------------------------------------ |
+| Whole target coverage | D98, D95, Dmean                            |
+| BTV coverage          | D98, D95, Dmean                            |
+| High-dose exposure    | D2, maximum dose                           |
+| Normal brain          | Mean dose and relevant Vx                  |
+| Critical structures   | Maximum and mean dose as appropriate       |
+| Plan quality          | Conformity and homogeneity                 |
+| Radiobiology          | Model-estimated TCP                        |
+| Safety                | NTCP, if an appropriate model is available |
+
+The prototype should display the DVH curves for Plan A and Plan B.
+
+It should also clearly show whether the proposed boost:
+
+- Improved BTV coverage.
+- Created an excessive dose outside the target.
+- Increased dose to nearby normal structures.
+- Failed one or more dose constraints.
+
+This will make the system a genuine radiotherapy-planning research prototype rather than a simple MRI visualisation application.
+
+### **What software should you use?**
+
+Two existing research tools are particularly relevant.
+
+**matRad**
+
+[matRad research toolkit](https://github.com/e0404/matRad?utm_source=chatgpt.com)
+
+It is an open-source research toolkit for radiation dose calculation and treatment optimisation. It supports photons, protons and carbon ions, and provides DICOM import, dose calculations, inverse planning and visualisation. Its original validation work compared its algorithms with clinically approved planning systems.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://pubmed.ncbi.nlm.nih.gov\&sz=32)
+
+PubMed
+
+
+
+**3D Slicer with SlicerRT**
+
+[SlicerRT project](https://github.com/SlicerRt/SlicerRT?utm_source=chatgpt.com)
+
+Useful for:
+
+- Viewing 3D medical images.
+- Importing and exporting DICOM-RT data.
+- Working with RT structures.
+- Displaying radiation dose distributions.
+- Comparing dose distributions.
+- Generating dose-volume histograms.
+- Visualising isodose lines.&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+  GitHub
+
+
+
+Neither software should be treated as a clinically commissioned treatment planning system merely because it can calculate and display doses. Your prototype is a research tool, not a system authorised to prescribe or deliver patient treatment.
+
+# **9. How to make your prototype scientifically different from the previous research**
+
+This is particularly important.
+
+By 2026, the underlying ADC-guided dose-painting concept has already been investigated in several studies.
+
+Therefore, your novelty cannot simply be:
+
+"We will use low ADC to increase the radiation dose."
+
+That has been done.
+
+I see five more defensible opportunities.
+
+## **Opportunity 1: Automate the entire identification process**
+
+Earlier dose-painting workflows demonstrate how to use ADC to guide dose distribution.
+
+Your prototype could introduce an integrated process in which a machine-learning model identifies the tumour and an automated habitat algorithm delineates the candidate low-ADC region.
+
+This would reduce dependence on manually identifying and drawing each region.
+
+## **Opportunity 2: Compare AI-assisted segmentation against ordinary ADC thresholding**
+
+This is an especially valuable research contribution.
+
+Build two methods:
+
+- Conventional ADC-threshold segmentation.
+- AI-assisted MRI segmentation.
+
+Evaluate their outputs against expert-reviewed reference masks.
+
+This answers a real question:
+
+**Does AI actually improve the identification of low-ADC regions compared with a simpler and more transparent method?**
+
+You might find that the AI performs better, performs similarly, or performs worse.
+
+Any of those results can be scientifically useful.
+
+## **Opportunity 3: Compare multiple biological target-definition methods**
+
+Use:
+
+- Lowest-quartile ADC.
+- K-means ADC habitats.
+- TCP-based BTV construction based on the Pang method.
+
+You can then investigate how the definition of the biological target changes the radiation distribution.
+
+This goes beyond just producing one low-ADC segmentation mask.
+
+## **Opportunity 4: Make the system explainable**
+
+The researcher should be able to understand:
+
+- Which MRI sequence contributed to the tumour segmentation.
+- Which voxels were classified as low ADC.
+- Why a particular region was selected as the BTV.
+- How much tumour volume was included.
+- What dose was assigned to the region.
+- Whether the resulting plan satisfied the selected constraints.
+
+A transparent system is particularly important in medical physics.
+
+## **Opportunity 5: Include uncertainty and safety analysis**
+
+The AI should not necessarily present every predicted region as equally reliable.
+
+You could display uncertain boundaries or regions that differ substantially between AI segmentation and the ADC threshold baseline.
+
+Likewise, the radiotherapy module should identify plans that achieve a boost but violate normal tissue constraints.
+
+This would be useful because the 2016, 2023 and 2026 studies all demonstrate that treatment feasibility and normal tissue exposure are significant challenges.
+
+# **10. The research gap I would use**
+
+After comparing these studies, I would formulate your research gap as follows:
+
+> Previous research has demonstrated the feasibility of ADC-guided biological target identification and radiotherapy dose painting in glioblastoma. Other studies have explored machine-learning-based prediction of tumour infiltration and cellularity from multiparametric MRI. However, there remains a need to investigate an integrated and reproducible prototype that combines automated tumour segmentation, low-ADC intratumoral habitat identification, biological target-volume generation and simulated radiotherapy dose optimisation within a unified workflow. Such a framework should evaluate segmentation performance, dosimetric feasibility, normal-tissue exposure and model-estimated tumour control probability before potential application to local clinical datasets.
+
+This is a more defensible gap than claiming that nobody has attempted ADC-guided dose optimisation.
+
+The most defensible contribution is the **integration and comparative evaluation of the AI-assisted segmentation and radiotherapy-planning workflow.**
+
+I cannot establish from this literature review that no other group anywhere has already built an equivalent combined system. You would need a formal systematic or scoping review before making a global first-of-its-kind claim.
+
+# **11. How I would adjust your title and objectives**
+
+Since your current priority is developing a prototype using public datasets, I would make the research scope explicit.
+
+### **Recommended title**
+
+**Development and In-Silico Evaluation of an AI-Assisted Low-ADC Tumour Subregion Segmentation and Radiotherapy Dose Optimisation Prototype for Glioblastoma.**
+
+You can identify ORCI as the intended future application site.
+
+This avoids implying that the prototype has already been developed or validated using ORCI patient records.
+
+### **Recommended objectives**
+
+**Objective 1**
+
+To develop and evaluate an AI-assisted method for segmenting brain tumours and identifying candidate low-ADC intratumoral subregions using publicly available multiparametric MRI datasets.
+
+**Objective 2**
+
+To evaluate the dosimetric and radiobiological feasibility of simulated ADC-guided radiotherapy dose escalation by comparing reference and modified treatment plans using dose-volume histogram and radiobiological parameters.
+
+These preserve your original two-objective structure while making the prototype scope clearer.
+
+# **12. Practical implementation plan**
+
+I would divide prototype development into four stages.
+
+## **Prototype development roadmap**
+
+1. **Stage 1 — Public data preparation**
+
+   Acquire UCSF-PDGM and CFB-GBM data. Inspect MRI sequences, ADC values, tumour annotations, image orientation and patient-level modality availability.
+
+   Deliverable: Prepared MRI cases
+2. **Stage 2 — AI and ADC segmentation**
+
+   Implement whole-tumour segmentation, ADC thresholding and habitat classification. Compare candidate BTV masks and evaluate segmentation performance.
+
+   Deliverable: AI-assisted 3D tumour and BTV maps
+3. **Stage 3 — Radiotherapy planning**
+
+   Import RT data where available, test BTV integration, construct reference and boosted plans, and calculate dose distributions and DVHs.
+
+   Deliverable: Conventional versus simulated boost results
+4. **Stage 4 — Integration and evaluation**
+
+   Connect the MRI and radiotherapy modules. Generate visual reports showing segmentation performance, dose coverage, normal tissue exposure and exploratory TCP.
+
+   Deliverable: Working research prototype
+
+The technical stack could be:
+
+| Component                           | Recommended tool                        |
+| ----------------------------------- | --------------------------------------- |
+| Programming                         | Python                                  |
+| AI                                  | PyTorch                                 |
+| Medical imaging AI                  | MONAI                                   |
+| Image processing                    | SimpleITK                               |
+| MRI visualisation                   | 3D Slicer                               |
+| AI segmentation                     | 3D U-Net / nnU-Net                      |
+| Radiotherapy calculations           | matRad                                  |
+| RT structures and DVH visualisation | SlicerRT                                |
+| Numerical modelling                 | NumPy / SciPy                           |
+| Research interface                  | react vite three js  |
+
+I would avoid developing your own radiotherapy dose-calculation engine from scratch. Use an established research framework and focus your development effort on the AI-to-BTV integration.
+
+### **What should the prototype demonstrate at the end?**
+
+It should be able to accept a public brain MRI examination and produce:
+
+1. Original MRI and ADC images.
+2. AI-generated tumour segmentation.
+3. Candidate low-ADC subregion segmentation.
+4. Three-dimensional biological target volume.
+5. Conventional reference dose distribution.
+6. Simulated ADC-guided boosted dose distribution.
+7. Dose-volume histogram comparison.
+8. Normal-tissue dose analysis.
+9. Exploratory TCP comparison with documented model assumptions.
+10. A final feasibility report.
+
+# **13. What you can and cannot claim after building the prototype**
+
+This distinction will be important when presenting the project to your supervisor or examination panel.
+
+| What you demonstrate                      | What you can claim                                   |
+| ----------------------------------------- | ---------------------------------------------------- |
+| AI segments public MRI datasets           | Technical segmentation feasibility                   |
+| AI identifies low-ADC regions             | Automated imaging-based target identification        |
+| Results agree with reference masks        | Segmentation agreement                               |
+| BTV is imported into a planning workflow  | Technical integration feasibility                    |
+| Boosted plans satisfy defined constraints | Dosimetric feasibility in the tested scenarios       |
+| TCP increases in a mathematical model     | Increased model-estimated tumour control probability |
+| No ORCI patients were studied             | No ORCI-specific clinical validation                 |
+
+Do not claim improved survival, reduced recurrence or better patient outcomes solely from the prototype.
+
+Those would require clinical outcome validation.
+
+# **14. My final assessment and recommendation**
+
+After reviewing the studies, I would make three decisions.
+
+**First: Narrow the initial prototype to glioblastoma rather than trying to support all brain tumour types.**
+
+Most of the direct ADC dose-painting research we have reviewed involves glioblastoma. Starting with one tumour type makes the image-processing assumptions, segmentation and radiobiological modelling more consistent.
+
+**Second: Make AI-assisted tumour segmentation and ADC habitat extraction the first major technical output.**
+
+Do not start by training an AI model to predict actual cancer-cell density. The available public MRI segmentation datasets do not automatically provide the histological labels required for that task.
+
+Use a model for tumour segmentation and a transparent, validated ADC-habitat extraction method for candidate high-cellularity regions.
+
+**Third: Make the radiotherapy module a genuine optimisation and evaluation component.**
+
+Do not stop after creating a coloured radiation boost overlay. The value of this research is in comparing two treatment strategies quantitatively and assessing whether the boost can be achieved while respecting normal-tissue constraints.
+
+## **The strongest prototype concept**
+
+# **AI + ADC + Dose Painting**
+
+**Input:** Publicly available glioblastoma MRI and ADC data.
+
+**AI component**
+
+Automatically segment the tumour and assist in identifying low-ADC tumour habitats.
+
+**Medical physics component**
+
+Convert the candidate low-ADC subregion into a biological target volume and simulate a radiation boost.
+
+**Evaluation component**
+
+Compare tumour coverage, dose distributions, normal brain exposure and model-estimated TCP.
+
+**Final research contribution**
+
+An integrated, reproducible prototype for investigating AI-assisted, diffusion-MRI-guided radiotherapy dose optimisation.
+
+## **The research papers I would prioritise for your literature review**
+
+I would start with these six, in this reading order:
+
+| Priority | Research                                                                                         | Why you need it                                                         |
+| -------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| 1        | [Pang et al., 2023](https://doi.org/10.1259/bjr.20220384?utm_source=chatgpt.com)                 | Your strongest foundation for ADC, cellularity, TCP and SIB.            |
+| 2        | [Botti et al., 2026](https://pubmed.ncbi.nlm.nih.gov/41903279/?utm_source=chatgpt.com)           | Current clinical technical example of ADC-guided dose painting.         |
+| 3        | [Nocera et al., 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12367939/?utm_source=chatgpt.com) | Explains the difficulty of validating AI cellularity maps.              |
+| 4        | [Akbari et al., 2026](https://www.nature.com/articles/s41467-026-72545-y?utm_source=chatgpt.com) | AI-guided dose escalation and the importance of toxicity.               |
+| 5        | [Chang et al., 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC7960397/?utm_source=chatgpt.com)   | Histological evidence connecting MRI characteristics with cell density. |
+| 6        | [Orlandi et al., 2016](https://pubmed.ncbi.nlm.nih.gov/27989415/?utm_source=chatgpt.com)         | Earlier technical evidence for ADC-based dose painting.                 |
+
+**Bottom line:** You have a credible research direction, and you can start without ORCI data. The research already exists in separate and partially overlapping forms, so the strongest contribution is not inventing ADC-guided radiotherapy. It is developing and evaluating an integrated AI-assisted workflow that connects MRI segmentation to biological target definition and simulated radiotherapy optimisation.
+
+That is the prototype I would build.
+
+
+
+
+
+
+https://github.com/e0404/matRad?utm_source=chatgpt.com
+
+
+https://github.com/SlicerRt/SlicerRT?utm_source=chatgpt.com
+
+
+# **1. What AI model should we actually build?**
+
+For your research, I recommend developing a **3D deep-learning MRI segmentation model based on the U-Net architecture, using nnU-Net as the starting framework, combined with an ADC-based tumour habitat identification algorithm.**
+
+I would call the proposed system:
+
+**AI-Assisted Low-ADC Tumour Subregion Segmentation Model (AI-LATS).**
+
+This is a working name for your research prototype, not an existing published model.
+
+The important point is that I would not build one enormous AI model that tries to do everything.
+
+I would develop a connected pipeline with two distinct computational components:
+
+## **Proposed AI model architecture**
+
+**MULTIPARAMETRIC BRAIN MRI**
+
+T1 · T1 contrast · T2 · FLAIR · ADC
+
+**IMAGE PREPROCESSING**
+
+Registration · Normalisation · Resampling · ADC calibration
+
+AI component
+
+**MODULE 1 — 3D nnU-Net**
+
+Automatically identifies and segments the whole tumour and its annotated anatomical subregions.
+
+**Output:** 3D whole-tumour segmentation.
+
+Image-analysis component
+
+**MODULE 2 — ADC HABITAT IDENTIFICATION**
+
+Examines ADC values inside the AI-generated tumour mask and identifies low-, intermediate- and high-ADC regions.
+
+**Output:** Candidate low-ADC biological target volume (BTV).
+
+**3D BIOLOGICAL TARGET GENERATION**
+
+Tumour mask + candidate low-ADC mask + spatial coordinates and volume.
+
+**RADIOTHERAPY DOSE OPTIMISATION**
+
+Export the candidate biological target to the radiotherapy-planning module.
+
+There is a reason I recommend this architecture instead of training a single neural network to identify high-cellularity tumour regions directly.
+
+It separates what AI can actually learn from what MRI physics already tells us.
+
+Let's examine that distinction.
+
+# **2. Which AI architecture: U-Net, 3D U-Net, nnU-Net or another model?**
+
+These are related, but not identical.
+
+## **A. U-Net**
+
+[Original U-Net architecture (from \[1\]). | Download Scientific Diagram](https://images.openai.com/static-rsc-4/cinbfqUmxYZYm-b_twunbcfEIULOJH9d5FgkfuAnMZpbBKOMOdptnhiwG652DPhl34xfBTSjeRtomSvBWvSnrRQdKM8CLbrcQguxSf1HZ3E74qAkfpe4bdoA60evvRRPAujdwW4C309GJXo0b2VpFoZf9v7slZ0UmX_jsaVR_OQ?purpose=inline)
+
+[researchgate.net](https://www.researchgate.net/figure/Original-U-Net-architecture-from-1_fig1_341699233?utm_source=chatgpt.com)
+
+U-Net is a convolutional neural network architecture developed for biomedical image segmentation.
+
+Its structure has two main sides:
+
+**Encoder:** Extracts information from the MRI images, progressively learning spatial features.
+
+**Decoder:** Reconstructs those features into a pixel-level or voxel-level segmentation.
+
+Skip connections transfer information between corresponding encoder and decoder stages.
+
+This allows the network to use both broader contextual information and finer anatomical details.
+
+## **B. 3D U-Net**
+
+This is particularly relevant to your research.
+
+A conventional 2D U-Net processes individual MRI slices.
+
+A 3D U-Net processes volumetric MRI data, meaning it considers spatial relationships between neighbouring slices.
+
+[Frontiers | XAI-MRI: an ensemble dual-modality approach for 3D brain tumor segmentation using magnetic resonance imaging](https://images.openai.com/static-rsc-4/EsoRTWOnwm_hwBLaNUeo1rhX7OD8r4jaqr9uCpuEb4IoqBxKxx0cQRMXojCZ1AqTbRCc8G2Vi0PL0J7KjEUZPaV5uduVyUuXhrGmTi2SThU5NNHkFc81Nc7nntFw0HwEG8JIOizOvqpzKNmunpC42duvJPUC6Zw2N0kIMVv1OJE?purpose=inline)
+
+[frontiersin.org](https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2025.1525240/full?utm_source=chatgpt.com)
+
+Consider a tumour that extends through 40 axial MRI slices.
+
+A 2D model analyses each slice separately unless additional mechanisms link them.
+
+A 3D model can learn the continuity of the tumour across all three spatial dimensions.
+
+This is important because your final output must identify a complete three-dimensional biological target volume, not disconnected two-dimensional regions.
+
+**My preference: 3D segmentation, provided the dataset size and GPU memory support it.**
+
+A 2.5D implementation is a reasonable alternative if hardware resources are limited.
+
+## **C. nnU-Net**
+
+My recommended starting point
+
+nnU-Net is a framework that automatically configures a segmentation pipeline according to the characteristics of the dataset.
+
+It can adapt:
+
+- Network configuration.
+- Image preprocessing.
+- Training parameters.
+- Data augmentation.
+- Post-processing.
+- Training and validation procedures.
+
+It was introduced by Isensee and colleagues and published in *Nature Methods* in 2021.
+
+The authors evaluated it on 23 public biomedical segmentation datasets and demonstrated strong performance against many specialised approaches.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.nature.com\&sz=32)
+
+Nature Methods+1
+
+
+
+[Read the original nnU-Net paper](https://www.nature.com/articles/s41592-020-01008-z?utm_source=chatgpt.com)
+
+[Open the official nnU-Net GitHub repository](https://github.com/MIC-DKFZ/nnUNet?utm_source=chatgpt.com)
+
+One clarification: nnU-Net is not a pretrained AI model that automatically knows how to recognise your specific low-ADC regions. It is a framework for training and configuring segmentation models using your training data.
+
+This distinction matters.
+
+| Architecture                   | Main capability                                       | Suitability                         |
+| ------------------------------ | ----------------------------------------------------- | ----------------------------------- |
+| 2D U-Net                       | Individual MRI slice segmentation                     | Good for initial experiments        |
+| 3D U-Net                       | Volumetric MRI segmentation                           | Very suitable                       |
+| 2.5D U-Net                     | Combines neighbouring MRI slices                      | Good hardware-efficient alternative |
+| nnU-Net                        | Automatically configures segmentation pipelines       | Best first baseline                 |
+| Transformer-based segmentation | Learns complex spatial and contextual representations | Possible later experiment           |
+
+I would not start by designing a novel transformer architecture.
+
+You have a medical physics research problem to solve, not an architecture competition.
+
+A properly validated 3D nnU-Net pipeline is a more defensible starting point.
+
+# **3. How should this model learn?**
+
+This is the most important part of the design.
+
+Your model needs examples of MRI images and corresponding reference segmentations.
+
+A neural network does not automatically know what a tumour is or which region contains low ADC. You have to provide training examples.
+
+I would divide the learning process into two tasks.
+
+## **Task 1: Whole-tumour segmentation**
+
+[Deep learning based brain tumor segmentation: a survey | Complex & Intelligent Systems | Springer Nature Link](https://images.openai.com/static-rsc-4/LqxrdsEQc2YLvqCX52ctbku-5BPEDdOkual4PCdcmYKEBHPTv4zcYfZxZK4GoHOmwGZWzQuNz-0G086Np_8cEtezXTXbh6vGgKkLhSYKyj2SNJBM45MQmAxNkMnaJEVAsiYlzgK0Va8RCDNdTyj9PwMpNup2jcMTsGu3hGBH0jM?purpose=inline)
+
+[link.springer.com](https://link.springer.com/article/10.1007/s40747-022-00815-5?utm_source=chatgpt.com)
+
+**Input to the model:**
+
+- T1 MRI.
+- T1 contrast-enhanced MRI.
+- T2 MRI.
+- FLAIR MRI.
+
+Where ADC is available and correctly registered, it can be introduced as an additional input channel in a dedicated experiment.
+
+**What does the model learn?**
+
+It learns to recognise tumour-related regions from the spatial patterns in the MRI images.
+
+**Training labels:**
+
+You use existing expert-reviewed tumour segmentation masks.
+
+For example, BraTS datasets provide annotations representing:
+
+| Class      | Meaning                                |
+| ---------- | -------------------------------------- |
+| NCR/NET    | Necrotic and non-enhancing tumour core |
+| ED         | Peritumoral oedema                     |
+| ET         | Enhancing tumour                       |
+| Background | Non-target tissue                      |
+
+From these, the whole tumour mask can be constructed.
+
+The model learns to produce a segmentation for an MRI examination it has not previously seen.
+
+This is a conventional supervised medical-image segmentation problem.
+
+## **Task 2: Low-ADC habitat identification**
+
+[A Multiparametric MRI-Based Radiomics Analysis to Efficiently Classify Tumor Subregions of Glioblastoma: A Pilot Study in Machine Learning | MDPI](https://images.openai.com/static-rsc-4/ss0FC9ndTKCvmSqwQuFoN8Kv6CrSAg-97rX3yabYuAOgsKuDPVpFo8vgVGEJ2Sg9_dcMPkUUpDXH43FFUeR6C6KYi0eapke1aV2TkTm-xEX_C1ZgMTMkxIF16tOev1_BEyelaoMhEs2-aJ4WABZ5qzTJ8lUeP8NemR3fypUMMHU?purpose=inline)
+
+[mdpi.com](https://www.mdpi.com/2077-0383/10/9/2030?utm_source=chatgpt.com)
+
+This task is different.
+
+After obtaining the whole-tumour mask, you extract the ADC values within that mask.
+
+Suppose a tumour contains 100,000 voxels.
+
+The system could calculate the ADC values of those voxels and separate them into three groups:
+
+| Habitat | Diffusion characteristics | Interpretation                      |
+| ------- | ------------------------- | ----------------------------------- |
+| H1      | Low ADC                   | Candidate higher-cellularity region |
+| H2      | Intermediate ADC          | Intermediate diffusion              |
+| H3      | High ADC                  | Relatively greater diffusion        |
+
+A useful first method is K-means clustering with three clusters.
+
+You could also compare it against lowest-quartile ADC segmentation.
+
+The output would look like a three-dimensional map.
+
+**Illustrative ADC habitat analysis**
+
+[Preoperative prediction of IDH genotypes and prognosis in adult-type diffuse gliomas: intratumor heterogeneity habitat analysis using dynamic contrast-enhanced MRI and diffusion-weighted imaging | Cancer Imaging | Springer Nature Link](https://images.openai.com/static-rsc-4/N1rx82TI-fw5Am65akNEgubQzG7UPVu0m6tUJ_ixESnW4gdt590XcjM8vBbOkcz6416MMZlrEQGtBygqn0exmfjoS2aqy4Y0J14tCU-XW4zhptJx7VjfBijIi3IC5qJy_guQAd9VmThTFlo3niyKhu4pgoqCp_qOI3dNEKcIW2Q?purpose=inline)
+
+[link.springer.com](https://link.springer.com/article/10.1186/s40644-025-00829-5?utm_source=chatgpt.com)
+
+**H1**
+
+Low ADC
+
+**H2**
+
+Intermediate
+
+**H3**
+
+High ADC
+
+Conceptual colour representation; actual classification depends on measured ADC values.
+
+### **But is K-means actually AI?**
+
+K-means is an unsupervised machine-learning algorithm.
+
+It groups data points according to their similarity, without requiring manually assigned class labels for every voxel.
+
+However, it is not a deep-learning segmentation network.
+
+That is why I recommend combining:
+
+- Supervised deep learning for whole-tumour segmentation.
+- Unsupervised machine learning for ADC habitat identification.
+
+This is a legitimate hybrid AI and image-analysis architecture.
+
+### **An important point about training a second neural network**
+
+You might be tempted to train a second U-Net specifically to identify low-ADC regions.
+
+That is possible, but you need reference low-ADC masks.
+
+There is a problem with most publicly available datasets: their tumour annotations generally identify anatomical or radiological tumour compartments, not expert-validated high-cellularity regions.
+
+You could generate pseudo-labels using ADC thresholding or K-means and train a second network to reproduce them.
+
+However, that would demonstrate that the neural network can learn an ADC-based segmentation rule. It would not independently establish that the resulting regions contain densely packed cancer cells.
+
+For the first prototype, I would not spend time training this second network.
+
+Build the tumour segmentation model first, then use a transparent ADC-based algorithm to produce the candidate BTV.
+
+This is more explainable and easier to validate.
+
+# **4. Is there already an AI model doing something similar?**
+
+Yes. There is particularly interesting work published in 2026.
+
+A January 2026 study titled:
+
+*Cellularity habitat-based MRI radiomics for non-invasive grading and IDH mutation prediction in adult-type diffuse glioma*
+
+[Read the research paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12947392/?utm_source=chatgpt.com)
+
+The researchers investigated 625 patients with adult-type diffuse glioma.
+
+Their approach was particularly relevant because they:
+
+1. Obtained ADC maps.
+2. Used K-means to identify three cellularity habitats.
+3. Extracted radiomic features from the different habitats.
+4. Combined conventional MRI information.
+5. Developed a multimodal deep-learning model called DMSFN.
+6. Predicted tumour grade and IDH mutation status.
+
+Their reported independent-test AUCs were:
+
+| Prediction                | Independent-test AUC |
+| ------------------------- | -------------------- |
+| Grade 2 versus grades 3–4 | 0.807                |
+| Grades 2–3 versus grade 4 | 0.824                |
+| IDH mutation prediction   | 0.818                |
+
+[image](https://www.google.com/s2/favicons?domain=https://pubmed.ncbi.nlm.nih.gov\&sz=32)
+
+PubMed+1
+
+**What is important about this research?**
+
+The researchers were using low-, intermediate- and high-ADC habitats as the basis for further AI analysis.
+
+However, they were predicting tumour characteristics, not generating radiotherapy biological target volumes and optimising radiation doses.
+
+This provides an interesting precedent for your habitat-identification component.
+
+It also means you should avoid claiming that combining ADC-based K-means with an AI model is itself a completely new scientific concept.
+
+Your more distinctive contribution should be integrating the segmentation output into the radiotherapy optimisation workflow.
+
+# **5. Which public data should train your model?**
+
+This is where I would change one part of our previous dataset strategy.
+
+You should not assume that every available brain tumour dataset has ADC maps.
+
+For example, standard BraTS glioma segmentation datasets generally provide four MRI modalities:
+
+- T1.
+- T1 contrast-enhanced.
+- T2.
+- FLAIR.
+
+Their ground-truth segmentations identify conventional tumour compartments. They do not directly provide low-ADC cellularity labels.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://challenges.synapse.org\&sz=32)
+
+challenges.synapse.org+1
+
+
+
+I would use two different datasets for two different training purposes.
+
+[Four MR sequence of BraTS dataset (FLAIR, T2, T1, T1ce) and tumor... | Download Scientific Diagram](https://images.openai.com/static-rsc-4/Ip28KTAE0ZW5lMXJVXMHJMBEf9rODMSjUGF5aMxBaGOtIVqglz9EJ99dk3kLQssPg1BNDV-3i4a-P7Mg9lq7HGijrPEH7V3afHXJvnQAQh5l1pg5_y1sx1Hu5e2L9dAX7DeyUvMlhSLa2QsemMeJWPxvOvWNNa-VZViT5IEXqNg?purpose=inline)
+
+**BraTS / UCSF-PDGM**
+
+Tumour segmentation
+
+Train and benchmark whole-tumour segmentation using existing expert annotations.
+
+[UCSF-PDGM dataset](https://www.cancerimagingarchive.net/collection/ucsf-pdgm/?utm_source=chatgpt.com)
+
+[神経膠芽腫(glioblastoma)のMRI画像診断のポイント！](https://images.openai.com/static-rsc-4/Ux7OqjnQ84VjnBwSNdlDhsHyKCtgrmQilWCpLUhl05yaS_rLjSyrQfEg6q-IRBj7rloRfAK3JS4xMouCwmlYZ4ybNVDJ_703KIc_uEcxMp4Ezd3CfQG_KhWeY0QzmZU1gvV_FqH03h-lv3UA4U-YwmGSQ9JRpheXQHu9pycQb4w?purpose=inline)
+
+**CFB-GBM**
+
+ADC habitat component
+
+Develop and evaluate ADC habitat extraction using cases with available ADC and tumour annotations.
+
+[CFB-GBM dataset](https://www.cancerimagingarchive.net/collection/cfb-gbm/?utm_source=chatgpt.com)
+
+UCSF-PDGM contains 495 subjects and includes diffusion-related data and ADC conversion information. CFB-GBM contains 264 patients, with baseline ADC available for 129.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.cancerimagingarchive.net\&sz=32)
+
+The Cancer Imaging Archive (TCIA)+1
+
+
+
+You should inspect the individual files and modality-availability tables before deciding on the training cohort.
+
+**One particularly important rule:** do not train with four MRI modalities and then test on five modalities without adapting and evaluating the model. The image inputs and preprocessing must be consistent.
+
+# **6. How do we evaluate whether the AI model is good?**
+
+This is essential for your research.
+
+You cannot simply show a tumour mask and conclude that the AI works.
+
+You need to compare the model's predictions with reference segmentations.
+
+I recommend the following evaluation framework.
+
+| Metric                      | What it tells you                                    | Application                       |
+| --------------------------- | ---------------------------------------------------- | --------------------------------- |
+| Dice Similarity Coefficient | How much the predicted region overlaps the reference | Whole-tumour and BTV segmentation |
+| IoU                         | Proportion of overlapping voxels                     | Segmentation comparison           |
+| Sensitivity                 | How much of the reference target was identified      | Avoiding missed regions           |
+| Specificity                 | How much non-target tissue was correctly excluded    | Avoiding false positives          |
+| HD95                        | How far the predicted boundaries differ              | Boundary accuracy                 |
+| Volume difference           | Difference in calculated tumour volumes              | Practical consistency             |
+
+For the low-ADC component, there is one qualification: you can calculate meaningful Dice and IoU scores only when you have a reference BTV mask.
+
+If your reference mask is automatically generated using K-means, comparison against it measures agreement with that algorithm, not biological accuracy.
+
+You should ideally obtain expert-reviewed candidate BTV masks for a smaller validation subset.
+
+## **7. What should the AI model architecture look like technically?**
+
+Here is how I would specify the first implementation.
+
+## **AI-LATS — Technical specification**
+
+Recommended prototype architecture
+
+| Component                   | Specification                                                     |
+| --------------------------- | ----------------------------------------------------------------- |
+| Model framework             | nnU-Net                                                           |
+| Neural architecture         | 3D U-Net                                                          |
+| Input                       | Registered multiparametric MRI                                    |
+| Initial MRI channels        | T1, T1ce, T2, FLAIR                                               |
+| Optional additional channel | Calibrated ADC                                                    |
+| Learning method             | Supervised deep learning                                          |
+| Segmentation classes        | Background, necrotic/non-enhancing core, oedema, enhancing tumour |
+| Secondary algorithm         | K-means ADC habitat clustering                                    |
+| Number of habitats          | 3                                                                 |
+| Primary output              | 3D tumour mask                                                    |
+| Secondary output            | Candidate low-ADC BTV                                             |
+| Evaluation                  | Dice, IoU, sensitivity, specificity, HD95                         |
+| Implementation              | Python and PyTorch                                                |
+| Visualisation               | 3D Slicer                                                         |
+
+I would use patient-level data splits, for example:
+
+- 70% training.
+- 15% validation.
+- 15% testing.
+
+These proportions are an initial design suggestion, not a requirement. The final split must account for dataset size and independent evaluation.
+
+Never distribute different slices from the same patient across training and testing. That would create data leakage.
+
+### **How powerful does the computer need to be?**
+
+For a prototype, a moderate NVIDIA GPU is helpful.
+
+A 3D U-Net consumes considerably more GPU memory than a 2D model because it processes volumetric data.
+
+You can begin with smaller training patches and use mixed-precision training to reduce memory requirements.
+
+You do not need to build a massive AI infrastructure.
+
+# **8. What I would not build**
+
+There are several approaches I would avoid initially.
+
+**I would not use a general-purpose vision-language model as your primary segmentation model.**
+
+A model designed to describe photographs is not necessarily suitable for quantitative medical MRI segmentation.
+
+**I would not train an AI model to predict cellularity without histological reference labels.**
+
+You can identify low-ADC habitats, but predicting actual cell density requires appropriate ground truth.
+
+**I would not develop a custom transformer model from scratch.**
+
+It introduces additional training complexity without guaranteeing better performance.
+
+**I would not make the AI determine the radiation boost dose autonomously.**
+
+The AI should provide the candidate BTV. A separate, supervised research-planning component should optimise and evaluate radiation distributions under predefined constraints.
+
+# **9. My final recommendation: what exactly should your team build?**
+
+I would settle on this architecture:
+
+# **AI-LATS**
+
+AI-Assisted Low-ADC Tumour Subregion Identification and Radiotherapy Planning Prototype
+
+[AI-assisted Segmentation Tool for Brain Tumor MR Image Analysis | Journal of Imaging Informatics in Medicine | Springer Nature Link](https://images.openai.com/static-rsc-4/SvhtUrON0aFC1hnHelpAuMB_FCbZ1VY_ukKZzwKRs9TD1JqBeRMXAF5N7JEraQebAztqNga3lY2wiZD43HwX14UjiMkSs6wtonbyaQiNGynbeHzEahkdUb6ILgHWXy-Wqr5FSIjSbsNtwlpjLUUsar7OA05Aj4frkTmUitGCBMI?purpose=inline)
+
+[link.springer.com](https://link.springer.com/article/10.1007/s10278-024-01187-7?utm_source=chatgpt.com)
+
+**Core model: 3D nnU-Net**
+
+Segments the complete brain tumour using multiparametric MRI.
+
+**Secondary model component: ADC habitat clustering**
+
+Identifies the candidate low-ADC region within the segmented tumour using K-means and relative ADC thresholding.
+
+**Radiotherapy component: matRad / SlicerRT**
+
+Uses the generated biological target to investigate dose painting and simulated boost plans.
+
+**Evaluation component**
+
+Compares segmentation accuracy, conventional versus modified DVHs, normal tissue exposure and model-estimated TCP.
+
+There are three implementation milestones I would use:
+
+| Milestone | What must work                                                                      |
+| --------- | ----------------------------------------------------------------------------------- |
+| M1        | Load MRI and automatically segment the tumour                                       |
+| M2        | Generate and visualise low-, medium- and high-ADC habitats in 3D                    |
+| M3        | Transfer the BTV into radiotherapy planning and compare reference and boosted plans |
+
+**The most important architectural decision:** Do not confuse tumour segmentation with biological subregion identification. The 3D nnU-Net identifies where the tumour is; the ADC analysis identifies which parts have relatively restricted diffusion. Together, they generate the candidate biological target that your radiotherapy module uses.
+
+This is the model architecture I would commit to for your initial prototype. It is technically achievable, grounded in existing research, and leaves room for a more advanced AI model when you obtain sufficiently reliable cellularity reference data.
+
+
+
+
+
+MONAI Core 1.6.2 and your brain tumour research
+I would use MONAI Core 1.6.2 as the primary development framework for your AI prototype.
+
+The MONAI platform you shared is directly relevant to the project. In fact, it gives us a more complete development environment than using PyTorch and individual medical-imaging libraries independently.
+
+However, one distinction is important:
+
+MONAI is not the AI model itself. It is the framework in which we can build, train, evaluate and package the AI model.
+
+Your proposed AI-LATS model can be implemented using MONAI Core 1.6.2.
+
+MONAI 1.6.2 was released on 18 November 2026. Its release includes improvements to 3D segmentation, surface-distance evaluation, neural-network architectures and its nnU-Net integration. 
+
+PyPI+1
+
+1. How MONAI fits into the proposed architecture
+Previously, we discussed:
+- 3D U-Net.
+- nnU-Net.
+- ADC habitat identification.
+- Radiotherapy dose optimisation.
+We do not need to abandon that architecture. We should implement it using the MONAI ecosystem.
+AI-LATS — Updated architecture
+MONAI Core 1.6.2
+MRI DATA INPUT
+
+T1 · T1ce · T2 · FLAIR · ADC
+
+MONAI IMAGE PROCESSING
+
+Loading, orientation, registration, resampling, normalisation and 3D transformations.
+
+MONAI Core
+AI MODULE — 3D SEGMENTATION
+
+nnU-Net V2 integration or MONAI-native DynUNet/SegResNet.
+
+Output: Whole-tumour segmentation.
+
+ADC HABITAT ANALYSIS
+
+Python, NumPy, SciPy and scikit-learn. K-means and relative ADC thresholding.
+
+Output: Candidate low-ADC BTV.
+
+3D BIOLOGICAL TARGET VOLUME
+
+Spatial mask, volume measurements and segmentation results.
+
+RADIOTHERAPY MODULE
+
+matRad / SlicerRT for simulated dose optimisation and evaluation.
+
+
+MONAI becomes the foundation of the image-processing and AI development stages.
+2. Which MONAI components should we use?
+The website lists several architectures and tools. They do not all serve the same purpose.
+
+Here is how I would select them for your research.
+MONAI component	What it does	Our use
+MONAI Core	Main medical-imaging AI framework	Use
+DynUNet	Configurable 2D/3D U-Net architecture	Use/evaluate
+SegResNet	3D residual segmentation architecture	Benchmark
+nnUNetV2Runner	Integrates nnU-Net V2 workflows	Use
+Auto3DSeg	Automated 3D segmentation pipeline	Optional
+SwinUNETR	Transformer-based 3D segmentation	Later experiment
+VISTA-3D	General-purpose interactive 3D segmentation	Not initial priority
+MAISI	Synthetic medical CT generation	Not needed
+MONAI Bundle	Packages models, configurations and weights	Use
+The MONAI documentation confirms that nnUNetV2Runner can orchestrate nnU-Net V2 dataset preparation, training, cross-validation and prediction. It requires the external nnunetv2 package. 
+
+MONAI 1.6.2 Documentation+1
+
+That means we can retain nnU-Net as our initial segmentation baseline while using MONAI as the wider development environment.
+3. What is actually new in MONAI 1.6.2 that matters to us?
+I examined its official release notes. Several updates are relevant to your project.
+MONAI 1.6.2 update	Importance to our research
+DynUNet native-resolution deep supervision	Useful for experimenting with multiscale 3D tumour segmentation.
+Per-component Surface Distance	Helps evaluate segmentation boundaries.
+Hausdorff percentile fixes	Improves confidence in boundary evaluation.
+ConvNeXt 1D, 2D and 3D networks	Provides additional architectures for future experiments.
+nnU-Net V2 runner fixes	Makes the integrated nnU-Net workflow more reliable.
+Improved DICOM image handling	Useful for medical-imaging data preparation.
+Improved security for model bundles	Relevant to reproducible model loading and distribution.
+These are documented in the official MONAI 1.6.2 changelog. 
+
+GitHub+1
+
+The most relevant improvements for our prototype are the segmentation-boundary metrics, DynUNet improvements and nnU-Net integration.
+
+We do not need to use every new feature.
+4. MONAI Core versus MONAI Label versus MONAI Deploy
+The three products on your supplied page have different purposes.
+
+
+MONAI Core
+Essential
+Develop and train our AI model, process MRI data, calculate segmentation metrics and generate predictions.
+
+
+
+
+MONAI Label
+Useful optional component
+Assist with expert annotation and correction of tumour segmentation masks through tools such as 3D Slicer.
+
+
+
+
+MONAI Deploy
+Future consideration
+Package and integrate trained models into larger medical-imaging workflows. Not needed for our initial research prototype.
+
+
+
+My recommendation is to use MONAI Core first and add MONAI Label if the team needs an annotation interface.
+
+You do not need to develop a clinical deployment pipeline for this project.
+5. The exact AI models I would compare
+Rather than selecting an architecture based on popularity, I would establish a small comparative experiment.
+Proposed model comparison
+Model A: nnU-Net V2
+Primary baseline
+
+pubs.thesciencein.org
+
+
+Self-configuring segmentation pipeline. This is the first model I would train and evaluate.
+
+Model B: MONAI SegResNet
+mdpi.com
+
+
+A residual-based segmentation network. Useful as an independent comparison.
+
+Model C: MONAI SwinUNETR
+blog.csdn.net
+
+
+An advanced transformer-based candidate for subsequent experimentation if data and GPU resources permit.
+
+
+Compare the models using the same patient-level training, validation and test partitions.
+
+The comparison should include Dice, HD95, sensitivity, inference time and memory usage.
+
+I would not train all three simultaneously at the beginning. First get Model A working, then introduce Model B.
+6. How I would organise the implementation
+I would organise the Python project around MONAI rather than creating separate unrelated scripts.
+ai-lats/
+│
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   ├── annotations/
+│   └── splits/
+│
+├── configs/
+│   ├── monai_3d.yaml
+│   ├── nnunet_config.yaml
+│   └── adc_habitat.yaml
+│
+├── src/
+│   ├── data/
+│   │   ├── loaders.py
+│   │   ├── preprocessing.py
+│   │   └── registration.py
+│   │
+│   ├── models/
+│   │   ├── nnunet_model.py
+│   │   ├── segresnet_model.py
+│   │   └── trainer.py
+│   │
+│   ├── adc/
+│   │   ├── calibration.py
+│   │   ├── thresholding.py
+│   │   └── habitat_clustering.py
+│   │
+│   ├── evaluation/
+│   │   ├── segmentation_metrics.py
+│   │   └── validation.py
+│   │
+│   ├── radiotherapy/
+│   │   ├── btv_export.py
+│   │   ├── dose_comparison.py
+│   │   └── tcp_model.py
+│   │
+│   └── visualization/
+│       └── viewer.py
+│
+├── experiments/
+├── models/
+├── notebooks/
+├── reports/
+├── requirements.txt
+└── main.py
+
+
+This keeps the AI, ADC analysis and medical physics calculations separate while allowing them to communicate.
+7. Installing MONAI 1.6.2
+The official installation guide specifies Python 3.10 or later. It also recommends installing the appropriate GPU-enabled PyTorch build before MONAI when using an NVIDIA GPU. 
+
+MONAI 1.6.2 Documentation
+
+For an initial environment, the sequence would be:
+# Create a virtual environment
+py -3.11 -m venv .venv
+
+# Activate it
+.venv\Scripts\Activate.ps1
+
+# Upgrade pip
+python -m pip install --upgrade pip
+
+
+Install the PyTorch version compatible with your GPU and CUDA driver using the official PyTorch installation selector.
+
+Then:
+# MONAI Core 1.6.2
+pip install monai==1.6.2
+
+# Medical imaging and analysis dependencies
+pip install nibabel pydicom SimpleITK scikit-learn scipy pandas matplotlib
+
+
+For the nnU-Net V2 integration:
+pip install "nnunetv2>=2.2"
+
+
+Verify the environment:
+import torchimport monaiprint("MONAI:", monai.__version__)print("PyTorch:", torch.__version__)print("CUDA available:", torch.cuda.is_available())if torch.cuda.is_available():    print("GPU:", torch.cuda.get_device_name(0))
+
+
+The exact CUDA and PyTorch versions should be selected after checking your computer's GPU.
+8. My final decision for your research
+I would now settle on the following technology choices:
+Research component	Final selection
+Primary AI framework	MONAI Core 1.6.2
+Primary segmentation model	nnU-Net V2 through MONAI's integration
+Comparative segmentation model	MONAI SegResNet
+Advanced future experiment	MONAI SwinUNETR
+MRI preprocessing	MONAI transforms + SimpleITK
+ADC habitat identification	K-means + ADC thresholding
+Annotation	3D Slicer + optional MONAI Label
+Segmentation evaluation	MONAI metrics
+Radiotherapy planning	matRad / SlicerRT
+Model packaging	MONAI Bundles
+One particularly important technical consideration: maintain an original quantitative ADC volume in physical units (mm²/s). You can create a normalised copy for neural-network input, but should not use that normalised copy when calculating ADC thresholds or biological target volumes.
+
+My conclusion: MONAI Core 1.6.2 is not merely an alternative to our earlier choice of nnU-Net. It provides an ecosystem in which we can use nnU-Net, develop MONAI-native models, evaluate their performance and package the final research model.
+
+I would make MONAI Core 1.6.2 the foundation of AI-LATS and retain nnU-Net V2 as the first segmentation model. This is the architecture I recommend moving forward with.
+
+
+
+
+Agreed. We will use **React + Vite + TypeScript for the web interface**, with MONAI Core 1.6.2 and Python handling the medical-imaging AI and computational work behind it.
+
+The application should function as an interactive medical research workstation, not just a dashboard displaying static AI results.
+
+A researcher should be able to load a brain MRI examination, run the AI segmentation, inspect the low-ADC regions in 2D and 3D, configure a simulated radiation boost, and compare conventional versus modified treatment plans.
+
+# **1. Overall system architecture**
+
+I recommend a frontend/backend architecture with four main layers.
+
+## **Recommended technology stack**
+
+| Layer                       | Technology                                     |
+| --------------------------- | ---------------------------------------------- |
+| Frontend                    | React + Vite + TypeScript                      |
+| Styling                     | Tailwind CSS                                   |
+| Medical image viewer        | Cornerstone3D                                  |
+| 3D scientific visualisation | VTK.js                                         |
+| Charts                      | Plotly.js                                      |
+| Backend API                 | Python + FastAPI                               |
+| AI framework                | MONAI Core 1.6.2                               |
+| Segmentation                | nnU-Net V2                                     |
+| ADC analysis                | NumPy + SciPy + scikit-learn                   |
+| Radiotherapy                | matRad / SlicerRT                              |
+| Job processing              | Python worker + Redis queue                    |
+| Prototype data storage      | Local files initially, PostgreSQL for metadata |
+
+## **2. The actual technology connection**
+
+**REACT + VITE WEB APPLICATION**
+
+User interaction, controls, medical image viewer, 3D displays and charts.
+
+REST API / job status
+
+**FASTAPI BACKEND**
+
+Case management, file handling, validation, experiment orchestration and results.
+
+**MONAI AI SERVICE**
+
+3D segmentation, inference and evaluation.
+
+**ADC ANALYSIS**
+
+ADC habitats, thresholds and BTV generation.
+
+**RADIOTHERAPY ENGINE**
+
+Dose calculation, optimisation and DVH.
+
+**DATA STORAGE**
+
+MRI volumes, segmentation masks, dose grids and experiment results.
+
+**RESULTS RETURN TO REACT**
+
+MRI overlays, 3D tumour models, dose distributions, DVH charts and reports.
+
+The AI and radiotherapy calculations should run on the Python backend, not inside React. React requests computational jobs and displays their results.
+
+For lengthy segmentation and dose-optimisation jobs, the backend should return a job ID immediately and let a worker perform the computation. The frontend can monitor progress through polling initially, then WebSockets if needed. This prevents the browser from waiting on long-running calculations.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://fastapi.tiangolo.com\&sz=32)
+
+FastAPI+1
+
+
+
+## **3. Important frontend libraries**
+
+### **Cornerstone3D — the MRI workstation**
+
+[Inobitec — Medical visualization software](https://images.openai.com/static-rsc-4/gJgnhpN3xxUhkKiGD6XcSjKly5cD6aWHMubFj0tCQlXonh8bDVeyf7sKSq9qi0ELvwssCArtgLOUKi1PJyW4Dw1NxeZGLnfyZPMon9wphpPl_nVIprVheVnoasumd5aPeclM9TkITCscBLXjWTosc19hlqn9Dc2YVmLZXxUvkzE?purpose=inline)
+
+[inobitec.com](https://inobitec.com/products/?utm_source=chatgpt.com)
+
+This should be your primary medical imaging viewer.
+
+It supports:
+
+- Axial, sagittal and coronal views.
+- Slice navigation.
+- Window and level adjustment.
+- Zoom and pan.
+- Multiple image overlays.
+- Segmentation masks.
+- 3D segmentation visualisation.
+
+It is particularly suitable because its official documentation includes examples for React and Vite.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.cornerstonejs.org\&sz=32)
+
+Cornerstone.js+2
+
+
+
+[Cornerstone3D documentation](https://www.cornerstonejs.org/docs/getting-started/overview/?utm_source=chatgpt.com)
+
+### **VTK.js — advanced 3D scientific visualisation**
+
+[AI expert wins big in medical imaging competition | Karolinska Institutet](https://images.openai.com/static-rsc-4/gl7zYXX4uR_456FCcvVbPv8BYqWMJcPQPLCqAv28kDc7tI66f0RsmV7QADFdpQK6a8qY3TBjEnmMi8ySGHYNdH9kSCExwb3VHZOVtC3J6B_scZgbG-W0D0IPS9cv6hQfCjE2Zhbxk_pqOL5c5rIpCf8X2Xy3AYLtdG-Y9xOxOss?purpose=inline)
+
+[news.ki.se](https://news.ki.se/ai-expert-wins-big-in-medical-imaging-competition?utm_source=chatgpt.com)
+
+Use this for more specialised visualisations, especially where you want to display:
+
+- Three-dimensional tumour geometry.
+- Low-ADC habitat surfaces.
+- Radiation dose volumes.
+- Isodose surfaces.
+- Spatial relationships between the tumour and surrounding structures.
+
+VTK.js is designed for scientific visualisation in web applications and supports scalar and volumetric data rendering.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://kitware.github.io\&sz=32)
+
+VTK.js+1
+
+
+
+[VTK.js documentation](https://kitware.github.io/vtk-js/docs/?utm_source=chatgpt.com)
+
+**My choice:** Cornerstone3D for the primary MRI workspace and VTK.js for specialised 3D dose and volume visualisation. They should complement one another rather than duplicate the same viewer.
+
+## **4. What the actual web application should look like**
+
+I recommend five main sections.
+
+# **AI-LATS**
+
+Research and simulation platform
+
+Prototype
+
+**01. Research overview**
+
+MRI cases
+
+# **--**
+
+AI analyses
+
+# **--**
+
+BTV volumes
+
+# **--**
+
+Plan comparisons
+
+# **--**
+
+**02. MRI and AI segmentation**
+
+[Interview | AI Research Insights](https://images.openai.com/static-rsc-4/w6sxo1RBkdUHWbz3Fa_pDRXyQ90XUBNmRJU4p-M5S5HqmODsz318zthWA9R1Y9ZO0DI5s6TgG83xCFBt68KTwrEUoU1bP86a7ncz0r13fBfOiGBCR1G2ttJiXHYGH8aQ27GFJM6LDAd1pf7aJuyOv32vWApaGTV8oL1dXf8xdvs?purpose=inline)
+
+[blog.visageimaging.com](https://blog.visageimaging.com/blog/ai-research-insights?utm_source=chatgpt.com)
+
+Load MRI examinations, view sequences, run MONAI segmentation and inspect tumour masks.
+
+**03. ADC habitat analysis**
+
+[A Multiparametric MRI-Based Radiomics Analysis to Efficiently Classify Tumor Subregions of Glioblastoma: A Pilot Study in Machine Learning | MDPI](https://images.openai.com/static-rsc-4/ss0FC9ndTKCvmSqwQuFoN8Kv6CrSAg-97rX3yabYuAOgsKuDPVpFo8vgVGEJ2Sg9_dcMPkUUpDXH43FFUeR6C6KYi0eapke1aV2TkTm-xEX_C1ZgMTMkxIF16tOev1_BEyelaoMhEs2-aJ4WABZ5qzTJ8lUeP8NemR3fypUMMHU?purpose=inline)
+
+[mdpi.com](https://www.mdpi.com/2077-0383/10/9/2030?utm_source=chatgpt.com)
+
+Inspect ADC distributions, habitat classification, BTV size and 3D location.
+
+**04. Radiotherapy simulation**
+
+[Examples | OHIF](https://images.openai.com/static-rsc-4/IrOF24r7FNW3oE5BdoCPIVuZUdSX91ya17ptMdnFg9Qq6VpmtalYSW-L0zpYKkuDzpiAYD3POVVqBOzkPK0k8S2pgXlQnI0Wqv_ru2srs_bbXkshIb7IED0Etqyg9y4kci5T11GRzl-Vwjnnbs3RPvSHYBE3mV4YeuZ4RWpWaIQ?purpose=inline)
+
+[ohif.org](https://ohif.org/examples/?utm_source=chatgpt.com)
+
+Configure experimental boost scenarios, inspect dose distributions and compare treatment plans.
+
+**05. Results and comparison**
+
+[An efficient approach to large-scale adaptive therapy | RaySearch Laboratories](https://images.openai.com/static-rsc-4/iGN2vWTMMT2x2tatSh__LREyveWtjElZ1MvezkxgOY0Rfdc2BTYI4I-XKLZyDv713_urQ1o5Zqx55P3Gy-lAVFE4pmLLGk3e8JvOit5TUZPGG3hXfBXAoJCjw5Ggxslhk-cX9vlL3D4D6BA0EKSDKp1lNkuezVhdZ5WBZnhZ7hY?purpose=inline)
+
+[raysearchlabs.com](https://www.raysearchlabs.com/media/publications/case-studies/an-efficient-approach-to-large-scale-adaptive-therapy/?utm_source=chatgpt.com)
+
+Compare DVHs, TCP estimates, segmentation metrics and normal-tissue constraints. Export research reports.
+
+This provides a logical research workflow: start with MRI, identify the target, simulate treatment and evaluate the results.
+
+# **5. How React communicates with the AI**
+
+I recommend using REST APIs initially.
+
+For example:
+
+| API endpoint                              | Purpose                          |
+| ----------------------------------------- | -------------------------------- |
+| `POST /api/v1/cases`                      | Upload or import a research case |
+| `GET /api/v1/cases`                       | List available cases             |
+| `GET /api/v1/cases/{id}/images`           | Retrieve image information       |
+| `POST /api/v1/cases/{id}/segmentation`    | Start MONAI inference            |
+| `POST /api/v1/cases/{id}/adc-analysis`    | Start ADC habitat analysis       |
+| `POST /api/v1/cases/{id}/dose-simulation` | Start radiotherapy simulation    |
+| `GET /api/v1/jobs/{id}`                   | Check computation progress       |
+| `GET /api/v1/results/{id}`                | Retrieve completed results       |
+| `GET /api/v1/results/{id}/dvh`            | Retrieve DVH data                |
+
+For example, when a researcher clicks **Run AI Segmentation**, React sends a request to FastAPI.
+
+FastAPI creates a job and returns:
+
+```
+{
+  "job_id": "seg_001",
+  "status": "queued"
+}
+```
+
+The Python worker loads the MRI, executes the MONAI model and saves the segmentation output.
+
+React monitors the job:
+
+```
+{
+  "job_id": "seg_001",
+  "status": "completed",
+  "progress": 100,
+  "result_id": "result_001"
+}
+```
+
+React then loads the segmentation mask and displays it over the original MRI.
+
+This same job-processing mechanism can be used for ADC analysis and radiotherapy optimisation.
+
+# **6. A critical decision about medical imaging data**
+
+We should preserve proper medical-imaging formats throughout the application.
+
+| Data                     | Recommended format                              |
+| ------------------------ | ----------------------------------------------- |
+| MRI volumes              | DICOM or NIfTI                                  |
+| ADC volumes              | NIfTI with physical ADC values                  |
+| Tumour segmentation      | NIfTI labelmap                                  |
+| Biological target volume | NIfTI labelmap                                  |
+| Radiotherapy dose        | DICOM RTDOSE or properly calibrated dose volume |
+| Radiotherapy structures  | DICOM RTSTRUCT                                  |
+| Segmentation metrics     | JSON                                            |
+| DVH results              | JSON or CSV                                     |
+
+All derived masks and dose grids must retain their spatial relationship to the original images: orientation, voxel spacing, dimensions and physical coordinates.
+
+For example, the low-ADC mask must occupy exactly the corresponding physical location in the MRI volume.
+
+A mask that looks correct as an isolated image but is spatially misaligned with the planning CT would be scientifically invalid.
+
+Cornerstone3D supports medical-image volume rendering and segmentation overlays, including DICOM-based workflows.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.cornerstonejs.org\&sz=32)
+
+Cornerstone.js+1
+
+
+
+# **7. Proposed project structure**
+
+I would organise the complete repository like this:
+
+```
+ai-lats/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── layout/
+│   │   │   ├── mri-viewer/
+│   │   │   ├── segmentation/
+│   │   │   ├── adc-habitat/
+│   │   │   ├── radiotherapy/
+│   │   │   └── charts/
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── Dashboard.tsx
+│   │   │   ├── Cases.tsx
+│   │   │   ├── MRIAnalysis.tsx
+│   │   │   ├── ADCAnalysis.tsx
+│   │   │   ├── DoseSimulation.tsx
+│   │   │   └── Results.tsx
+│   │   │
+│   │   ├── services/
+│   │   │   ├── api.ts
+│   │   │   ├── cases.ts
+│   │   │   ├── segmentation.ts
+│   │   │   └── radiotherapy.ts
+│   │   │
+│   │   ├── hooks/
+│   │   ├── stores/
+│   │   ├── types/
+│   │   └── App.tsx
+│   │
+│   └── package.json
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── cases/
+│   │   ├── imaging/
+│   │   ├── ai/
+│   │   ├── adc/
+│   │   ├── radiotherapy/
+│   │   ├── evaluation/
+│   │   ├── jobs/
+│   │   └── storage/
+│   │
+│   ├── workers/
+│   ├── models/
+│   ├── configs/
+│   └── main.py
+│
+├── datasets/
+├── experiments/
+├── outputs/
+├── documentation/
+│
+└── README.md
+```
+
+One technical distinction for the radiotherapy component: matRad is a MATLAB-based research treatment-planning system, while SlicerRT is an extension of 3D Slicer. They are not interchangeable Python packages. We should integrate the selected planning engine through a dedicated adapter or external execution process, rather than attempting to run its calculations directly inside the React application.
+
+# **8. How I recommend developing the application**
+
+Do not develop all five sections simultaneously.
+
+1. **First: Build the React + Vite interface and MRI viewer.**
+
+   Load a public MRI case. Display axial, sagittal and coronal views. Support slice navigation and MRI sequence switching.
+
+   First deliverable
+2. **Second: Integrate MONAI.**
+
+   Connect the Python backend to the trained segmentation model. Run inference and show the tumour mask directly on the MRI.
+3. **Third: Add ADC habitat analysis.**
+
+   Display low-, intermediate- and high-ADC regions and the generated 3D BTV.
+4. **Fourth: Add radiotherapy simulation.**
+
+   Import suitable planning data, establish the reference plan, introduce the experimental boost and calculate the resulting dose distribution.
+5. **Fifth: Add research comparison and reporting.**
+
+   Display segmentation accuracy, DVH curves, target coverage, normal tissue exposure and TCP estimates.
+
+There is one limitation we must preserve: an actual radiotherapy dose calculation requires suitable planning CT information, tissue-density modelling, beam specifications and other planning inputs. A colourful 3D dose overlay generated from an ADC image alone is not a valid radiotherapy simulation.
+
+## **9. Final technology decisions**
+
+# **AI-LATS Research Platform**
+
+Proposed architecture
+
+# **React**
+
+Web interface
+
+# **Vite**
+
+Frontend tooling
+
+# **Python**
+
+Backend computation
+
+# **MONAI**
+
+Medical AI framework 1.6.2
+
+# **nnU-Net**
+
+Primary segmentation model
+
+# **VTK.js**
+
+3D scientific visualisation
+
+**Core functionality**
+
+MRI visualisation → AI segmentation → ADC habitat identification → 3D BTV → radiotherapy dose optimisation → DVH and TCP comparison.
+
+Research prototype for computational investigation. Not a clinically commissioned treatment planning or decision-making system.
+
+**My recommendation:** Build React + Vite as a complete research workstation, not a generic administration dashboard. The MRI viewer should be the central workspace, and each subsequent module should operate on the same selected research case and its spatially registered data.
+
+The next implementation milestone should be the **React + Vite frontend shell, FastAPI backend and working Cornerstone3D MRI viewer**, using one public glioblastoma MRI examination before introducing the AI model.
+
+
+
+
+Alignment analysis: The two AI-LATS research PDFs
+I have reviewed both documents, including their chapter structures, scientific explanations, research objectives, AI architecture, public-dataset strategy, web application architecture and radiotherapy-planning methodology.
+
+The two documents are largely aligned scientifically, but they need a few important adjustments to become one consistent research specification.
+
+They should not be treated as two competing research proposals. They serve different purposes:
+PDF 1: AI-LATS Research & Prototype Handbook
+Technical master document
+
+150 pages
+Explains the scientific foundation, literature, datasets, AI architecture, MONAI, web application, radiotherapy integration, evaluation and implementation.
+
+Open 150-page handbook
+
+PDF 2: ORCI AI Brain Tumour Research Project Brief
+Research concept document
+
+26 pages
+Explains the research title, problem, justification, aim, objectives, methodology, expected results and research-defence argument.
+
+Open 26-page project brief
+
+
+My recommendation is:
+
+The 26-page document should explain what the research is. The 150-page document should explain how to implement and scientifically evaluate it.
+
+The brief should follow the decisions made in the handbook, while the handbook provides the technical depth behind the brief.
+1. First, what is already aligned?
+There is substantial agreement between the two PDFs.
+Research component	26-page brief	150-page handbook	Alignment
+Research problem	Tumour heterogeneity and unused ADC information	Same scientific problem	Aligned
+Biological basis	Cellularity and tumour heterogeneity	More detailed biological explanation	Aligned
+MRI	DWI and ADC	DWI, ADC, T1, T1ce, T2 and FLAIR	Aligned
+Research aim	AI identification and simulated optimisation	Same aim translated into prototype workflow	Aligned
+Objective 1	AI-assisted tumour and low-ADC segmentation	MONAI segmentation plus ADC habitat identification	Clarify terminology
+Objective 2	Conventional versus dose-painted plans	Reference versus BTV-boost planning	Aligned
+DVH	Target and normal-tissue evaluation	Detailed DVH implementation	Aligned
+TCP/NTCP	Radiobiological evaluation	LQ, Poisson TCP, NTCP and uncertainty	Aligned
+Public datasets	External data permitted	Detailed dataset selection strategy	Aligned
+Ethics	Clinical data permissions	Public data first, ORCI validation later	Clarify stages
+Software	Python, PyTorch, MONAI, nnU-Net	MONAI Core 1.6.2, nnU-Net V2 and other libraries	Update version
+Web application	A web interface can be added	React + Vite + TypeScript	Update brief
+MRI viewer	General image visualisation	Cornerstone3D and VTK.js	Expand brief
+Radiotherapy software	matRad and SlicerRT	Separates their different roles	Clarify roles
+The scientific flow is already consistent:
+\[
+\boxed{
+MRI \rightarrow AI \rightarrow ADC \rightarrow BTV
+\rightarrow Radiotherapy \rightarrow DVH/TCP
+}
+\]
+
+This is the fundamental structure that both documents should preserve.
+
+However, there are six areas that need particular attention.
+2. The six areas that need alignment
+Issue 1: The project title and the actual study setting
+This is the most important difference in the documents.
+
+The 26-page brief uses:
+
+Assessment of AI-Assisted Identification of High-Cellularity Brain Tumour Regions and Radiotherapy Dose Optimization Using MRI at ORCI.
+
+The 150-page handbook uses:
+
+AI-Assisted Low-ADC Tumour Subregion Identification and Radiotherapy Dose Optimisation Research Prototype.
+
+These titles describe related but slightly different scopes.
+
+The first sounds like a study conducted using ORCI data.
+
+The second describes a prototype developed using public datasets, with ORCI as an intended future application site.
+
+You previously clarified that we are developing the prototype first, and the data do not have to come from ORCI.
+
+Therefore, the handbook's development strategy is the correct one for the current stage.
+My recommended solution
+Use two related identities:
+
+Academic research title:
+
+Development and In-Silico Evaluation of an AI-Assisted Low-ADC Tumour Subregion Segmentation and Radiotherapy Dose Optimisation Prototype for Glioblastoma.
+
+Prototype name:
+
+AI-LATS — AI-Assisted Low-ADC Tumour Subregion Identification and Radiotherapy Simulation Platform.
+
+ORCI should be identified as the intended local application and future validation environment, not the source of the current public-dataset results.
+
+There is one qualification: if your supervisor has already approved the original ORCI title, retain it until the title is formally changed. In that case, state explicitly in the methodology that the initial prototype uses public datasets and that ORCI patient-data validation is a later phase.
+Issue 2: What exactly does the AI model do?
+Both documents discuss AI-assisted identification of low-ADC tumour regions.
+
+However, the 150-page handbook provides the more precise technical explanation.
+
+This distinction must be preserved.
+
+There are two different computational operations.
+Operation A — AI tumour segmentation
+link.springer.com
+
+
+MONAI Core 1.6.2 with nnU-Net V2 segments the whole tumour using appropriate expert-labelled MRI training data.
+
+Operation B — ADC habitat identification
+pmc.ncbi.nlm.nih.gov
+
+
+ADC thresholding and K-means analyse the voxels inside the tumour mask to identify candidate low-ADC regions.
+
+The distinction is important because standard public tumour annotations do not automatically identify histologically validated high-cellularity subregions.
+
+Therefore, we should not claim that the neural network independently learns to recognise high-cellularity cells.
+
+The correct workflow is:
+1. AI identifies and segments the tumour.
+2. ADC analysis identifies low-ADC habitats within the tumour.
+3. The system creates a candidate Biological Target Volume.
+4. A qualified reviewer can inspect the result.
+Recommended wording for Objective 1:
+To develop and evaluate an AI-assisted method for segmenting whole-tumour volumes and identifying candidate low-ADC intratumoral subregions from publicly available multiparametric brain MRI datasets.
+
+This accurately reflects the actual architecture.
+Issue 3: Public datasets versus ORCI patient data
+The brief is not entirely wrong here. Its Chapter 12 already permits public datasets for prototype development.
+
+However, the 150-page handbook makes the distinction much clearer.
+
+We should formally adopt a two-stage strategy.
+Stage 1 — Prototype development
+Current project stage
+Use publicly available research datasets.
+
+Develop the AI model, test MRI segmentation, generate ADC habitats, integrate the web application and perform research simulations.
+Stage 2 — ORCI validation
+Future research stage
+Use ORCI patient datasets, subject to approval.
+
+Assess compatibility with ORCI imaging protocols, local patient populations, radiotherapy planning systems and institutional workflows.
+
+This avoids making the project dependent on obtaining ORCI patient data before you can demonstrate the prototype.
+How the datasets fit together
+The handbook recommends several collections, and the brief should adopt the same selection strategy.
+Dataset	Main purpose	Limitation
+UCSF-PDGM	Primary MRI tumour segmentation development	Check availability and quality of ADC for each case
+BraTS	Benchmark whole-tumour segmentation	Standard collections do not automatically provide ADC or cellularity labels
+CFB-GBM	Investigate matched ADC, CT and radiotherapy-data integration	Required modalities may not coexist in every patient
+Burdenko GBM Progression	Test DICOM-RT and radiotherapy workflow	Listed baseline imaging does not provide the ADC needed for an ADC-guided case
+QIN-GBM Treatment Response	Investigate ADC repeatability	Not the primary dataset for radiotherapy optimisation
+The relevant dataset pages are:
+
+UCSF-PDGM · CFB-GBM · Burdenko · QIN-GBM.
+
+There is one crucial requirement.
+
+We must never combine one patient's ADC map with another patient's CT or radiotherapy plan and present them as a patient-specific simulation.
+
+Build a patient-level modality availability matrix.
+
+For example:
+Case	MRI	ADC	CT	RT structures	Dose
+Case A	Yes	Yes	Yes	Yes	Yes
+Case B	Yes	Yes	No	No	No
+Case C	Yes	No	Yes	Yes	Yes
+Case A could potentially support the complete workflow, subject to all remaining compatibility and planning requirements. Case B could support AI and ADC analysis. Case C could support a separate planning-system test, but not actual ADC-guided target generation.
+
+This is a major methodological requirement in both documents.
+What about the 20–40 patients mentioned in the brief?
+That figure appears as an initial estimate in the original notes.
+
+It should not be presented as a confirmed sample size or a statistically justified number.
+
+For prototype development, define the cohort from actual public dataset availability, and justify the patient-level training, validation and test design.
+Issue 4: The software architecture must be identical in both PDFs
+The handbook has a much more developed architecture than the brief.
+
+The brief's Chapter 16 is relatively generic. It identifies Python, PyTorch, MONAI, U-Net/nnU-Net, SimpleITK, 3D Slicer, matRad and SlicerRT.
+
+The handbook establishes the newer platform design.
+
+This is the architecture we should treat as authoritative:
+Unified AI-LATS technology architecture
+FRONTEND — React + Vite + TypeScript
+
+Research interface, MRI viewer, segmentation overlays, simulation configuration and results.
+
+Tailwind CSS · Cornerstone3D · VTK.js · Plotly.js
+
+BACKEND — Python + FastAPI
+
+API, validation, case management, job orchestration and experiment records.
+
+AI SERVICE
+
+MONAI Core 1.6.2, PyTorch, nnU-Net V2.
+
+ADC ENGINE
+
+NumPy, SciPy, scikit-learn, thresholding and K-means.
+
+RT ENGINE
+
+matRad research calculation and optimisation adapter.
+
+DATA & JOBS
+
+PostgreSQL metadata, local image storage and Redis-backed job coordination.
+
+
+SCIENTIFIC RESULTS
+
+Registered MRI masks, 3D BTV, dose distributions, DVHs, TCP/NTCP and research reports.
+
+
+What each document must say
+Component	Unified decision
+Frontend	React + Vite + TypeScript
+UI styling	Tailwind CSS
+MRI viewer	Cornerstone3D
+3D rendering	VTK.js
+Charts	Plotly.js
+Backend	FastAPI
+AI framework	MONAI Core 1.6.2
+Main AI model	nnU-Net V2
+Comparative model	MONAI SegResNet
+MRI processing	SimpleITK, NiBabel, MONAI transforms
+ADC analysis	NumPy, SciPy and scikit-learn
+Background jobs	Python workers, Redis coordination
+Metadata	PostgreSQL
+Radiotherapy	matRad
+RT visualisation and analysis	3D Slicer and SlicerRT
+The MONAI version should be pinned to 1.6.2 as the selected development baseline, with the compatible PyTorch and nnU-Net V2 versions recorded in the experiment configuration.
+A correction concerning matRad and SlicerRT
+Both documents mention these tools, but the handbook correctly separates their responsibilities.
+- matRad: A MATLAB-based research radiotherapy planning and optimisation engine.
+- SlicerRT: A 3D Slicer extension for radiotherapy structure and dose import, visualisation and analysis, including DVH workflows.
+They are not two equivalent treatment-planning engines.
+
+The actual dose calculation requires suitable CT and tissue-density information, beam specifications, machine modelling and verified planning parameters.
+
+Therefore, the application must not generate an artificial coloured dose map from an ADC image and call it a calculated radiotherapy plan.
+Issue 5: The radiotherapy examples must be standardised
+The 26-page brief contains an illustrative example:
+Parameter	Conventional	Boosted
+Prescription	60 Gy	60 Gy main target
+BTV boost	None	66, 70 or 72 Gy
+Fractions	30	30
+It also includes illustrative DVH and TCP numbers, including a TCP change from 48% to 62%.
+
+These are examples from the source notes, not measured research findings.
+
+The handbook gives a more complete explanation of how the actual research planning should be performed.
+
+I recommend the following rules:
+
+Plan A — Reference plan: Use the actual reference plan from a compatible patient dataset, or a fully specified research reference scenario.
+
+Plan B — Boost plan: Preserve the main treatment prescription and introduce an experimental boost objective for the candidate BTV.
+
+Evaluation: Calculate the resulting dose distributions, DVHs and relevant normal-tissue exposure using an appropriately configured and verified planning engine.
+
+The same patient anatomy and compatible structures must be used for both plans.
+The three things to compare
+Tumour
+
+Target coverage and BTV dose
+
+Normal tissue
+
+Brain and OAR exposure
+
+Radiobiology
+
+Model-estimated TCP/NTCP
+
+
+
+Do not hardcode 66 Gy, 70 Gy or 72 Gy as a clinically recommended boost. They may be explored as research scenarios only when justified and supervised.
+
+Similarly, the normal-tissue limits should come from the selected clinical context and an appropriate protocol, not from generic example numbers.
+Issue 6: Expected results and claims must be identical
+The two documents should use the same evidence standard.
+Deliverable	What the prototype should demonstrate
+AI tumour segmentation	Comparison against appropriate expert anatomical masks
+Low-ADC habitat identification	Reproducible ADC-based target generation
+BTV generation	Three-dimensional spatially registered labelmap
+Segmentation evaluation	Dice, IoU, sensitivity, specificity and HD95
+Conventional plan	Verified reference dose distribution
+Dose-painted plan	Simulated BTV boost distribution
+DVH	Comparison of target and normal-tissue doses
+TCP	Model-estimated tumour control probability
+NTCP	Optional, where an appropriate model and parameters are justified
+Research report	Results, limitations, uncertainties and feasibility
+There is one particularly important correction.
+
+A Dice score against a public anatomical tumour mask validates agreement with that anatomical reference.
+
+It does not prove that the AI has correctly identified high-cellularity regions.
+
+Similarly, agreement between K-means and a threshold-based ADC mask demonstrates algorithmic agreement, not histological truth.
+
+Both PDFs should preserve that distinction.
+3. How the chapters of the two PDFs should relate
+The best way to use the documents is to make the 26-page brief a condensed version of the research logic developed in the 150-page handbook.
+
+Here is the chapter correspondence I recommend.
+26-page project brief	Corresponding handbook chapters
+Chapters 1–2: Research identity and tumour biology	Chapters 1–2
+Chapter 3: DWI and ADC	Chapters 3–5
+Chapters 4–5: Research problem and objectives	Chapters 1 and 9
+Chapter 6: AI segmentation	Chapters 12–16 and 18
+Chapter 7: ADC habitats and BTV	Chapter 17
+Chapter 8: Radiotherapy planning	Chapters 6–7 and 23
+Chapter 9: DVH	Chapter 24
+Chapter 10: TCP and NTCP	Chapters 8 and 24
+Chapter 11: Methodology	Chapters 9, 11–13 and 25
+Chapter 12: Data and ethics	Chapters 11 and 27
+Chapter 13: Expected results	Chapters 18, 24–26
+Chapter 14: Numerical examples	Chapters 7–8 and 24
+Chapter 15: Limitations	Chapters 5, 8 and 27
+Chapter 16: Software	Chapters 15 and 19–23
+Chapter 17: Research defence	Chapters 1 and 27
+This makes the two documents complementary.
+
+For example, when explaining your AI methodology in the shorter brief, you should be able to refer to Chapters 14–18 of the handbook for the detailed implementation.
+4. The unified research definition I recommend
+I would now standardise the research around the following definition.
+Recommended unified research specification
+AI-LATS
+AI-Assisted Low-ADC Tumour Subregion Identification and Radiotherapy Dose Optimisation
+
+Research type: Retrospective computational and in-silico prototype development.
+
+Initial application: Glioblastoma MRI and radiotherapy research.
+
+Current data source: Publicly available, appropriately licensed research datasets.
+
+Future application: Local validation at Ocean Road Cancer Institute (ORCI), subject to institutional approval.
+
+Research problem
+
+Anatomical imaging does not fully describe intratumoral biological heterogeneity. Low-ADC regions may provide additional information about tumour cellularity, but this information is not routinely translated into a reproducible biological target for radiotherapy-planning research. The project investigates whether AI-assisted segmentation and ADC habitat analysis can identify candidate subregions and whether those regions can be incorporated into a simulated dose-optimisation workflow.
+
+Aim
+
+To develop and evaluate an AI-assisted method for identifying candidate low-ADC tumour subregions and investigate the dosimetric and radiobiological feasibility of simulated radiotherapy dose escalation targeting those regions.
+
+Objective 1
+
+To develop and evaluate a MONAI-based AI-assisted method for segmenting brain tumours and identifying candidate low-ADC intratumoral subregions from publicly available multiparametric MRI datasets.
+
+Objective 2
+
+To compare conventional reference radiotherapy plans with simulated ADC-guided dose-escalation plans using dose-volume histogram parameters, normal-tissue dose constraints and model-estimated radiobiological parameters.
+
+This preserves your original two-objective research design but incorporates the newer prototype architecture.
+5. The unified technical workflow
+Both PDFs should use exactly the following research workflow.
+Final AI-LATS research workflow
+01. PUBLIC DATASETS
+
+UCSF-PDGM, BraTS, CFB-GBM and other suitable collections.
+
+02. MRI PREPROCESSING
+
+DICOM/NIfTI, registration, image orientation, ADC calibration and normalisation.
+
+03. MONAI AI SEGMENTATION
+
+MONAI Core 1.6.2 + nnU-Net V2. Whole-tumour segmentation.
+
+04. ADC HABITAT ANALYSIS
+
+Relative ADC thresholding + K-means clustering.
+
+05. BIOLOGICAL TARGET VOLUME
+
+Generate and review candidate 3D low-ADC BTV.
+
+06. RADIOTHERAPY SIMULATION
+
+Reference plan versus experimental BTV-boost plan using suitable matched planning data.
+
+07. DOSIMETRIC AND RADIOBIOLOGICAL EVALUATION
+
+DVH, D95, D98, Dmean, OAR dose, TCP and justified NTCP.
+
+08. AI-LATS WEB APPLICATION
+
+React + Vite + TypeScript, FastAPI, Cornerstone3D, VTK.js and Plotly.js.
+
+FINAL RESEARCH OUTPUT
+
+Feasibility, segmentation performance, dose comparison and model-based radiobiological results.
+
+
+The website is the platform that connects and displays the work. It is not a separate research objective that competes with the medical physics objectives.
+6. What should remain outside the current project?
+To prevent the documents from becoming unnecessarily complicated, I recommend keeping these items as future work:
+Feature	Current decision
+ORCI patient-data validation	Future stage
+Histopathological cellularity prediction	Future stage
+Prospective patient treatment	Excluded
+Autonomous radiation prescription	Excluded
+Clinical deployment of AI-LATS	Excluded
+Advanced SwinUNETR experiments	Optional future comparison
+Voxel-by-voxel dose painting	Future extension after contour-based SIB
+Clinical survival prediction	Not an output of this prototype
+There is also an important scientific correction to preserve throughout both documents:
+
+Low ADC may be associated with increased cellularity, but it does not prove high cellularity or radioresistance. The project evaluates a candidate imaging-based biological target, not confirmed resistant cancer cells.
+
+Likewise, an increase in simulated TCP does not establish improved survival.
+7. What I would change in each PDF
+This is the actual reconciliation plan.
+26-page brief — required updates
+Needs revision
+1. Update the title or explicitly explain the public-data prototype and future ORCI application.
+2. Specify glioblastoma as the initial integrated research population, subject to dataset availability.
+3. Clarify that nnU-Net segments the tumour, while ADC analysis identifies candidate habitats.
+4. Specify MONAI Core 1.6.2 and nnU-Net V2.
+5. Replace the generic web-interface section with the actual React + Vite + TypeScript and FastAPI architecture.
+6. Add Cornerstone3D, VTK.js and Plotly.js.
+7. Clarify the respective roles of matRad and SlicerRT.
+8. Make public-dataset development the current stage and ORCI validation the future stage.
+9. Keep illustrative dose values and TCP numbers explicitly separate from actual results.
+150-page handbook — required updates
+Mostly aligned
+1. Retain its detailed MONAI and frontend architecture.
+2. Retain its public-dataset strategy.
+3. Retain its detailed image-geometry and registration requirements.
+4. Retain the separate AI and ADC-analysis modules.
+5. Retain its radiotherapy-engine distinction.
+6. Ensure its final research title and scope match the revised brief.
+7. Keep the same research aim and two objectives throughout.
+
+The 150-page handbook does not need fundamental restructuring. It already incorporates most of the newer technical decisions.
+
+The main work is to bring the shorter brief up to the same level of specificity and ensure both documents use exactly the same research language.
+8. Final verdict
+My assessment
+Scientific direction: Strong and consistent.
+
+Research objectives: Compatible.
+
+AI architecture: Compatible after clarifying the division between AI segmentation and ADC habitat extraction.
+
+Data strategy: Compatible once public data is formally established as the first development stage.
+
+Web architecture: The handbook has the more complete and current design.
+
+Radiotherapy methodology: Consistent, provided the planning inputs and software responsibilities are carefully defined.
+
+Research claims: Both documents should consistently retain the research-only and clinical-validation limitations.
+
+The decision I recommend we settle on
+Use the 150-page handbook as the master technical specification and the 26-page document as the academic research summary.
+
+The two should share:
+- One project identity: AI-LATS.
+- One research title.
+- One aim.
+- Two objectives.
+- One patient-population strategy.
+- One public-data development strategy.
+- One AI architecture.
+- One web application architecture.
+- One radiotherapy workflow.
+- One set of evaluation measures.
+- One set of scientific limitations.
+Most importantly, do not let the software implementation become disconnected from the original medical physics research.
+
+The purpose of React, Vite, MONAI, nnU-Net, Cornerstone3D and VTK.js is to create a usable platform through which the two research objectives can be investigated.
+
+The final contribution remains:
+Developing an integrated AI-assisted medical-imaging and radiotherapy research prototype that identifies candidate low-ADC tumour subregions and investigates whether ADC-guided dose escalation can improve simulated tumour dose coverage while respecting normal-tissue constraints.
+
+That should be the consistent message in both PDFs, your implementation, your methodology chapter and your final research defence.
+
+Next step: Produce a revised, harmonised pair of PDFs, preserving the 26-page brief as the concise academic document and the 150-page handbook as its detailed technical companion.
