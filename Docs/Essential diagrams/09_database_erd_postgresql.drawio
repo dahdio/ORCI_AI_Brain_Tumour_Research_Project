@@ -1,0 +1,137 @@
+<mxfile host="app.diagrams.net" modified="2026-12-16T20:45:00.000Z" agent="AI-LATS Phase 2" version="24.7.17" type="device">
+  <diagram id="diag-09-erd" name="09 PostgreSQL 19 Database ERD">
+    <mxGraphModel dx="1850" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1850" pageHeight="1220" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title" value="&lt;b style=&quot;font-size:20px&quot;&gt;Diagram 09 — AI-LATS PostgreSQL 19 Entity-Relationship Diagram (ERD)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#444444&quot;&gt;Crow's-Foot Notation · 22 Authoritative Tables · Global vs. Case-Scoped Composite Foreign Keys (case_id, artifact_id) · Transactional Outbox · Zero Binaries in DB&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontFamily=Helvetica;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1790" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- ROW 1: COHORT HIERARCHY (Blue) + ARTIFACT HUB (Grey) + JOBS/OUTBOX (Grey) -->
+        <mxCell id="t_datasets" value="&lt;b&gt;DATASETS&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)&lt;br&gt;UK name, version, doi&lt;br&gt;access_tier (CHECK)&lt;br&gt;license_id, policy_version&lt;br&gt;cloud_export_allowed (CHECK)&lt;br&gt;allowed_compute_locations&lt;br&gt;redistribution_allowed&lt;br&gt;approval_reference&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="30" y="110" width="215" height="165" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_subjects" value="&lt;b&gt;SUBJECTS&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)&lt;br&gt;FK dataset_id&lt;br&gt;UK (dataset_id, external_subject_id)&lt;br&gt;age_years, sex&lt;br&gt;diagnosis, who_grade&lt;br&gt;idh_status&lt;br&gt;metadata_jsonb&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="290" y="110" width="235" height="165" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_cases" value="&lt;b&gt;CASES (Subject + Timepoint)&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)&lt;br&gt;FK subject_id&lt;br&gt;UK case_code&lt;br&gt;UK (subject_id, timepoint_label)&lt;br&gt;treatment_status, inclusion_status&lt;br&gt;segmentation_ready · adc_ready&lt;br&gt;dose_inspection_ready · rt_reopt_ready&lt;br&gt;clinical_plan_reconstruction_ready&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2.5;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="575" y="110" width="265" height="165" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_artifacts" value="&lt;b&gt;ARTIFACTS (Immutable Hub)&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)&lt;br&gt;scope ('case' | 'global') CHECK&lt;br&gt;FK case_id (NULL iff global)&lt;br&gt;&lt;b&gt;UK (case_id, id)&lt;/b&gt; [Composite Target]&lt;br&gt;storage_provider, storage_key&lt;br&gt;external_file_id, sha256 (64)&lt;br&gt;is_immutable (Trigger Guard)&lt;br&gt;FK created_by_job_id&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=2.5;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="910" y="110" width="265" height="175" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_lineage" value="&lt;b&gt;ARTIFACT_LINEAGE&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)&lt;br&gt;FK parent_artifact_id&lt;br&gt;FK child_artifact_id&lt;br&gt;FK case_id (nullable)&lt;br&gt;relationship_type&lt;br&gt;transform_metadata_jsonb&lt;br&gt;CHECK parent &lt;&gt; child&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=2;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="110" width="210" height="165" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_jobs" value="&lt;b&gt;JOBS (Durable Truth)&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)&lt;br&gt;FK case_id, experiment_id&lt;br&gt;job_type, execution_mode&lt;br&gt;status, stage, progress_pct&lt;br&gt;UK idempotency_key&lt;br&gt;attempt_number, max_attempts&lt;br&gt;worker_id, lease_expires_at&lt;br&gt;manifest_sha256, config_hash&lt;br&gt;compute_environment_jsonb&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=2;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1475" y="110" width="200" height="185" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_outbox" value="&lt;b&gt;JOB_OUTBOX&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)&lt;br&gt;FK job_id&lt;br&gt;stream_name&lt;br&gt;payload_jsonb&lt;br&gt;status (pending|dispatched)&lt;br&gt;redis_message_id&lt;br&gt;dispatch_attempts&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=2;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="110" width="120" height="165" as="geometry" />
+        </mxCell>
+
+        <!-- ROW 2: IMAGING (Blue) + AI SEGMENTATION (Green) -->
+        <mxCell id="t_series" value="&lt;b&gt;IMAGING_SERIES&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)&lt;br&gt;FK case_id&lt;br&gt;modality (T1/T1ce/T2/FLAIR/ADC/CT/RT...)&lt;br&gt;source_format (nifti|dicom|dicom_rt)&lt;br&gt;series_uid, qc_status&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="30" y="340" width="240" height="125" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_imgfiles" value="&lt;b&gt;IMAGE_FILES&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)&lt;br&gt;FK case_id, series_id&lt;br&gt;&lt;b&gt;CFK (case_id, artifact_id)&lt;/b&gt;&lt;br&gt;shape, spacing_mm, orientation&lt;br&gt;affine_4x4_jsonb, physical_units&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="30" y="495" width="240" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_adccal" value="&lt;b&gt;ADC_CALIBRATIONS&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id&lt;br&gt;&lt;b&gt;CFK (case_id, raw_adc_artifact_id)&lt;/b&gt;&lt;br&gt;&lt;b&gt;CFK (case_id, calibrated_adc_artifact_id)&lt;/b&gt;&lt;br&gt;FK scale_source_artifact_id (global)&lt;br&gt;scale_factor, adc_unit ('mm2/s')&lt;br&gt;calibration_status, finite_voxel_fraction&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="30" y="655" width="265" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_models" value="&lt;b&gt;MODEL_VERSIONS&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)&lt;br&gt;UK (name, version)&lt;br&gt;architecture (nnunet_v2|segresnet)&lt;br&gt;FK checkpoint_artifact_id (global)&lt;br&gt;checkpoint_sha256, git_commit&lt;br&gt;channel_order, label_dictionary&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="335" y="340" width="240" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_segs" value="&lt;b&gt;SEGMENTATIONS&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id&lt;br&gt;&lt;b&gt;CFK (case_id, artifact_id)&lt;/b&gt;&lt;br&gt;source_type (ref|ai|expert)&lt;br&gt;FK parent_segmentation_id&lt;br&gt;review_status, version_number&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="335" y="515" width="240" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_segruns" value="&lt;b&gt;SEGMENTATION_RUNS&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id&lt;br&gt;FK model_version_id, job_id&lt;br&gt;FK output_segmentation_id&lt;br&gt;metrics_jsonb, qc_status&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="335" y="680" width="240" height="115" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_segin" value="&lt;b&gt;SEGMENTATION_RUN_INPUTS&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK (segmentation_run_id, artifact_id)&lt;br&gt;&lt;b&gt;CFK (case_id, artifact_id)&lt;/b&gt;&lt;br&gt;channel_index, modality&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="335" y="825" width="240" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ROW 2 CENTER: ADC HABITATS (Green) & BTV (Amber) -->
+        <mxCell id="t_adcanal" value="&lt;b&gt;ADC_ANALYSES&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id, job_id&lt;br&gt;FK segmentation_id&lt;br&gt;&lt;b&gt;CFK (case_id, calibrated_adc_artifact_id)&lt;/b&gt;&lt;br&gt;domain_mask_type (WT|TC|ET|nec_excl)&lt;br&gt;method (percentile_threshold|kmeans)&lt;br&gt;parameters_jsonb, summary_stats_jsonb&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="625" y="340" width="265" height="155" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_hab" value="&lt;b&gt;HABITAT_RESULTS&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id&lt;br&gt;FK adc_analysis_id&lt;br&gt;habitat_class (low|inter|high_adc)&lt;br&gt;&lt;b&gt;CFK (case_id, mask_artifact_id)&lt;/b&gt;&lt;br&gt;voxel_count, volume_cm3&lt;br&gt;mean/median/iqr_adc_mm2s&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="625" y="530" width="265" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_btv" value="&lt;b&gt;BTV_RESULTS&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id&lt;br&gt;FK adc_analysis_id, source_segmentation_id&lt;br&gt;&lt;b&gt;CFK (case_id, pre_filter_artifact_id)&lt;/b&gt;&lt;br&gt;&lt;b&gt;CFK (case_id, post_filter_artifact_id)&lt;/b&gt;&lt;br&gt;pre/post_filter_volume_cm3&lt;br&gt;containment_passed, evidence_label&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=2;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="625" y="710" width="265" height="155" as="geometry" />
+        </mxCell>
+
+        <!-- ROW 2 RIGHT: RADIOTHERAPY (Amber) -->
+        <mxCell id="t_rtstudy" value="&lt;b&gt;RT_STUDIES&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id&lt;br&gt;track (e04a_matched|e04b_synth|tg119)&lt;br&gt;&lt;b&gt;CFK (case_id, planning_ct_artifact_id)&lt;/b&gt;&lt;br&gt;&lt;b&gt;CFK (case_id, rtstruct_artifact_id)&lt;/b&gt;&lt;br&gt;&lt;b&gt;CFK (case_id, clinical_rtdose_artifact_id)&lt;/b&gt;&lt;br&gt;eligibility_status&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=2;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="945" y="340" width="275" height="155" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_rtplans" value="&lt;b&gt;RT_PLANS&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id, rt_study_id&lt;br&gt;FK job_id, btv_result_id&lt;br&gt;plan_type (clinical|plan_a|plan_b)&lt;br&gt;engine_name, engine_version&lt;br&gt;prescription_gy, boost_gy, fractions&lt;br&gt;feasibility_status, is_stale&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=2;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="945" y="530" width="275" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_dose" value="&lt;b&gt;DOSE_RESULTS&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id, rt_plan_id&lt;br&gt;&lt;b&gt;CFK (case_id, dose_grid_artifact_id)&lt;/b&gt;&lt;br&gt;dvh_jsonb, target_metrics_jsonb&lt;br&gt;oar_constraints_status_jsonb&lt;br&gt;tcp_estimates_jsonb, ntcp_estimates_jsonb&lt;br&gt;slicerrt_cross_checked&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=2;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="945" y="715" width="275" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- ROW 2 FAR RIGHT: EXPERIMENTS & EVALUATION (Purple) -->
+        <mxCell id="t_exp" value="&lt;b&gt;EXPERIMENTS&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)&lt;br&gt;code (E01|E02|E03|E04a|E04b|PILOT)&lt;br&gt;name, status&lt;br&gt;FK dataset_id&lt;br&gt;split_manifest_sha256&lt;br&gt;config_jsonb, git_commit&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=2;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1285" y="340" width="250" height="155" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_eval" value="&lt;b&gt;EVALUATION_RESULTS&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)&lt;br&gt;FK experiment_id&lt;br&gt;FK case_id (nullable for cohort)&lt;br&gt;metric_group&lt;br&gt;reference_standard (CHECK)&lt;br&gt;metrics_jsonb&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=2;fontFamily=Helvetica;align=left;spacingLeft=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1285" y="545" width="250" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- Integrity & Governance Callout Box (Red) -->
+        <mxCell id="guard_box" value="&lt;b&gt;Database-Enforced Scientific &amp; Security Invariants (PostgreSQL 19)&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10.5px&quot;&gt;1. &lt;b&gt;Cross-Case Contamination Impossible:&lt;/b&gt; All 13 case-scoped artifact links use composite FK &lt;code&gt;(case_id, artifact_id) → artifacts(case_id, id)&lt;/code&gt;.&lt;br&gt;2. &lt;b&gt;Artifact Immutability Trigger:&lt;/b&gt; &lt;code&gt;trg_artifacts_immutable&lt;/code&gt; rejects any UPDATE to &lt;code&gt;sha256&lt;/code&gt;, &lt;code&gt;storage_key&lt;/code&gt;, &lt;code&gt;external_file_id&lt;/code&gt;, &lt;code&gt;case_id&lt;/code&gt;, or &lt;code&gt;scope&lt;/code&gt;.&lt;br&gt;3. &lt;b&gt;Cloud-Export Governance Check:&lt;/b&gt; &lt;code&gt;ck_datasets_no_cloud_export_restricted&lt;/code&gt; blocks &lt;code&gt;institutional_restricted&lt;/code&gt; datasets from cloud export.&lt;br&gt;4. &lt;b&gt;Global vs. Case Scope:&lt;/b&gt; Model checkpoints &amp; scale tables use &lt;code&gt;scope='global', case_id IS NULL&lt;/code&gt;; imaging &amp; masks require &lt;code&gt;scope='case', case_id IS NOT NULL&lt;/code&gt;.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=2;fontFamily=Helvetica;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="965" width="1790" height="125" as="geometry" />
+        </mxCell>
+
+        <!-- Legend Bar -->
+        <mxCell id="leg" value="&lt;b&gt;Notation:&lt;/b&gt;  PK = Primary Key · FK = Foreign Key · UK = Unique Constraint · &lt;b&gt;CFK&lt;/b&gt; = Composite FK (case_id, artifact_id) · Crow's-foot arrows show 1-to-many / 0-to-many cardinality." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontFamily=Helvetica;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1115" width="1790" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- Crow's-Foot Relationships -->
+        <mxCell id="r_ds_sub" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.8;strokeColor=#334155;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=9;" edge="1" parent="1" source="t_datasets" target="t_subjects"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_sub_case" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.8;strokeColor=#334155;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=9;" edge="1" parent="1" source="t_subjects" target="t_cases"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_case_art" value="0..1 : N" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.8;strokeColor=#334155;startArrow=ERzeroToOne;endArrow=ERzeroToMany;fontSize=9;" edge="1" parent="1" source="t_cases" target="t_artifacts"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_art_lin" value="parent/child" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;strokeColor=#666666;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=9;" edge="1" parent="1" source="t_artifacts" target="t_lineage"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_job_outbox" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.8;strokeColor=#334155;startArrow=ERmandOne;endArrow=ERzeroToMany;fontSize=9;" edge="1" parent="1" source="t_jobs" target="t_outbox"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="r_ser_img" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;strokeColor=#6C8EBF;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="t_series" target="t_imgfiles"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_mod_segrun" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;strokeColor=#82B366;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="t_models" target="t_segruns"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="315" y="412" /><mxPoint x="315" y="737" /></Array></mxGeometry></mxCell>
+        <mxCell id="r_seg_segrun" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;strokeColor=#82B366;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="t_segs" target="t_segruns"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_segrun_in" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;strokeColor=#82B366;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="t_segruns" target="t_segin"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_seg_adc" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;strokeColor=#82B366;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="t_segs" target="t_adcanal"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_adc_hab" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;strokeColor=#82B366;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="t_adcanal" target="t_hab"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_adc_btv" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;strokeColor=#D6B656;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="t_adcanal" target="t_btv"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="605" y="417" /><mxPoint x="605" y="787" /></Array></mxGeometry></mxCell>
+        <mxCell id="r_btv_plan" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;strokeColor=#D6B656;startArrow=ERzeroToOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="t_btv" target="t_rtplans"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_rts_plan" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;strokeColor=#D6B656;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="t_rtstudy" target="t_rtplans"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_plan_dose" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;strokeColor=#D6B656;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="t_rtplans" target="t_dose"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r_exp_eval" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;strokeColor=#9673A6;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" parent="1" source="t_exp" target="t_eval"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

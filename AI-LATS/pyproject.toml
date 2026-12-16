@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ailats"
+version = "0.2.0"
+description = "AI-LATS: AI-Assisted Low-ADC Tumour Subregion Identification and Radiotherapy Dose Optimisation Research Prototype"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+    "sqlalchemy>=2.0.35",
+    "psycopg[binary]>=3.2.0",
+    "alembic>=1.13.3",
+    "redis>=5.1.0",
+    "numpy>=2.0.0",
+    "google-api-python-client>=2.149.0",
+    "google-auth>=2.35.0",
+    "google-auth-oauthlib>=1.2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "httpx>=0.27.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["packages/python", "services/api", "services/worker"]
+include = ["ailats_core*", "api_app*", "worker_app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["packages/python", "services/api", "services/worker"]

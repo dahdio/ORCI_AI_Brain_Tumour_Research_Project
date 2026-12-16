@@ -1,0 +1,240 @@
+/*
+ * AUTO-GENERATED from FastAPI OpenAPI 3.1 specification (AI-LATS v0.2.0).
+ * Do NOT edit manually — regenerate with scripts/phase2/export_openapi_types.py
+ */
+
+export interface ArtifactCreate {
+  scope?: "case" | "global";
+  case_id?: string | null;
+  artifact_type: string;
+  purpose?: "scientific_source" | "derived_output" | "display_derivative" | "model_checkpoint" | "manifest" | "report";
+  storage_provider?: "google_drive" | "local_cache" | "colab_staging";
+  storage_key: string;
+  external_file_id?: string | null;
+  sha256: string;
+  size_bytes?: number;
+  mime_type?: string;
+  metadata_jsonb?: Record<string, unknown>;
+}
+
+export interface ArtifactRead {
+  scope?: "case" | "global";
+  case_id?: string | null;
+  artifact_type: string;
+  purpose?: "scientific_source" | "derived_output" | "display_derivative" | "model_checkpoint" | "manifest" | "report";
+  storage_provider?: "google_drive" | "local_cache" | "colab_staging";
+  storage_key: string;
+  external_file_id?: string | null;
+  sha256: string;
+  size_bytes?: number;
+  mime_type?: string;
+  metadata_jsonb?: Record<string, unknown>;
+  id: string;
+  is_immutable: boolean;
+  created_by_job_id?: string | null;
+  created_at: string;
+}
+
+export interface CaseCreate {
+  subject_id: string;
+  case_code: string;
+  timepoint_label?: string;
+  treatment_status?: "treatment_naive" | "post_op" | "recurrent" | "post_treatment" | "unknown";
+  cohort_inclusion_status?: "pending" | "included" | "excluded";
+  exclusion_reason_code?: string | null;
+  segmentation_ready?: boolean;
+  adc_ready?: boolean;
+  dose_inspection_ready?: boolean;
+  rt_reopt_ready?: boolean;
+  clinical_plan_reconstruction_ready?: boolean;
+  metadata_jsonb?: Record<string, unknown>;
+}
+
+export interface CaseRead {
+  subject_id: string;
+  case_code: string;
+  timepoint_label?: string;
+  treatment_status?: "treatment_naive" | "post_op" | "recurrent" | "post_treatment" | "unknown";
+  cohort_inclusion_status?: "pending" | "included" | "excluded";
+  exclusion_reason_code?: string | null;
+  segmentation_ready?: boolean;
+  adc_ready?: boolean;
+  dose_inspection_ready?: boolean;
+  rt_reopt_ready?: boolean;
+  clinical_plan_reconstruction_ready?: boolean;
+  metadata_jsonb?: Record<string, unknown>;
+  id: string;
+  created_at: string;
+}
+
+export interface DatasetCreate {
+  name: string;
+  version: string;
+  doi?: string | null;
+  access_tier?: "public_open" | "public_controlled" | "institutional_restricted";
+  license_id: string;
+  usage_policy_url?: string | null;
+  policy_version?: string;
+  cloud_export_allowed?: boolean;
+  allowed_compute_locations?: Array<string>;
+  redistribution_allowed?: boolean;
+  approval_reference?: string | null;
+  metadata_jsonb?: Record<string, unknown>;
+}
+
+export interface DatasetRead {
+  name: string;
+  version: string;
+  doi?: string | null;
+  access_tier?: "public_open" | "public_controlled" | "institutional_restricted";
+  license_id: string;
+  usage_policy_url?: string | null;
+  policy_version?: string;
+  cloud_export_allowed?: boolean;
+  allowed_compute_locations?: Array<string>;
+  redistribution_allowed?: boolean;
+  approval_reference?: string | null;
+  metadata_jsonb?: Record<string, unknown>;
+  id: string;
+  created_at: string;
+}
+
+export interface HTTPValidationError {
+  detail?: Array<ValidationError>;
+}
+
+export interface HealthResponse {
+  status: "ok" | "degraded";
+  postgres: string;
+  memurai: string;
+  research_disclaimer?: string;
+}
+
+export interface JobCreate {
+  case_id?: string | null;
+  experiment_id?: string | null;
+  job_type: string;
+  execution_mode?: "local_redis" | "colab_batch";
+  idempotency_key?: string | null;
+  max_attempts?: number;
+  params_jsonb?: Record<string, unknown>;
+}
+
+export interface JobManifestPayload {
+  manifest_schema_version?: string;
+  job_id: string;
+  case_id?: string | null;
+  job_type: string;
+  idempotency_key: string;
+  attempt_number: number;
+  config_hash: string;
+  dataset_access_policy: Record<string, unknown>;
+  parent_artifact_ids?: Array<string>;
+  inputs?: Array<ManifestArtifactRef>;
+  params?: Record<string, unknown>;
+  exported_at_utc: string;
+  hmac_key_id: string;
+  hmac_signature: string;
+}
+
+export interface JobRead {
+  id: string;
+  case_id?: string | null;
+  experiment_id?: string | null;
+  job_type: string;
+  execution_mode: "local_redis" | "colab_batch";
+  status: "queued" | "awaiting_external_runner" | "running" | "completed" | "failed" | "cancelled";
+  stage?: string | null;
+  progress_pct?: number | null;
+  idempotency_key: string;
+  attempt_number: number;
+  max_attempts: number;
+  worker_id?: string | null;
+  lease_expires_at?: string | null;
+  heartbeat_at?: string | null;
+  manifest_schema_version?: string | null;
+  manifest_sha256?: string | null;
+  config_hash?: string | null;
+  params_jsonb: Record<string, unknown>;
+  compute_environment_jsonb: Record<string, unknown>;
+  result_summary_jsonb: Record<string, unknown>;
+  error_code?: string | null;
+  error_detail?: string | null;
+  created_at: string;
+  started_at?: string | null;
+  completed_at?: string | null;
+}
+
+export interface ManifestArtifactRef {
+  artifact_id?: string | null;
+  artifact_type: string;
+  purpose?: "scientific_source" | "derived_output" | "display_derivative" | "model_checkpoint" | "manifest" | "report";
+  scope?: "case" | "global";
+  storage_provider?: "google_drive" | "local_cache" | "colab_staging";
+  storage_key: string;
+  external_file_id?: string | null;
+  sha256: string;
+  size_bytes?: number;
+  mime_type?: string;
+  relationship_type?: string;
+  metadata_jsonb?: Record<string, unknown>;
+}
+
+export interface ResultImportResponse {
+  job_id: string;
+  status: "queued" | "awaiting_external_runner" | "running" | "completed" | "failed" | "cancelled";
+  idempotent_replay?: boolean;
+  registered_artifact_ids?: Array<string>;
+  lineage_edges_created?: number;
+}
+
+export interface ResultManifestImport {
+  manifest_schema_version?: string;
+  job_id: string;
+  idempotency_key: string;
+  attempt_number: number;
+  status?: "completed" | "failed";
+  config_hash: string;
+  parent_artifact_ids?: Array<string>;
+  input_sha256_map?: Record<string, unknown>;
+  outputs?: Array<ManifestArtifactRef>;
+  compute_environment?: Record<string, unknown>;
+  result_summary?: Record<string, unknown>;
+  error_code?: string | null;
+  error_detail?: string | null;
+  completed_at_utc: string;
+  hmac_key_id: string;
+  hmac_signature: string;
+}
+
+export interface SubjectCreate {
+  dataset_id: string;
+  external_subject_id: string;
+  age_years?: number | null;
+  sex?: string | null;
+  diagnosis?: string | null;
+  who_grade?: string | null;
+  idh_status?: string | null;
+  metadata_jsonb?: Record<string, unknown>;
+}
+
+export interface SubjectRead {
+  dataset_id: string;
+  external_subject_id: string;
+  age_years?: number | null;
+  sex?: string | null;
+  diagnosis?: string | null;
+  who_grade?: string | null;
+  idh_status?: string | null;
+  metadata_jsonb?: Record<string, unknown>;
+  id: string;
+  created_at: string;
+}
+
+export interface ValidationError {
+  loc: Array<string | number>;
+  msg: string;
+  type: string;
+  input?: unknown;
+  ctx?: Record<string, unknown>;
+}
