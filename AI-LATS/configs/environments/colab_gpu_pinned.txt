@@ -1,0 +1,15 @@
+# =============================================================================
+# AI-LATS Phase 1 — Pinned Colab GPU Environment Baseline
+# Verified live on Google Colab GPU (Tesla T4, 14.56 GiB VRAM, Python 3.13.18)
+# Preinstalled Colab PyTorch baseline: torch==2.14.1+cu130 (CUDA 13.0)
+# Verified date: 2026-12-16
+# =============================================================================
+
+monai==1.6.2
+nnunetv2==2.8.1
+nibabel==5.5.0
+SimpleITK==2.5.8
+pydicom
+scikit-learn
+scipy
+pandas
