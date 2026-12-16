@@ -1,0 +1,175 @@
+<mxfile host="app.diagrams.net" modified="2026-12-16T21:10:00.000Z" agent="AI-LATS Phase 3 Builder" version="24.7.17" type="device">
+  <diagram id="diag03-imaging-preproc" name="03 - Imaging Acquisition &amp; Preprocessing Workflow">
+    <mxGraphModel dx="1500" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title" value="Diagram 03 — AI-LATS Medical Imaging Data Acquisition, Source Adapters, Geometry QC &amp; Dual-ADC Calibration Workflow&#xa;Research Prototype / In-Silico Simulation — Strict Physical Coordinate Verification, Per-Exam ADC Calibration &amp; Zero-Fill Prohibition" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#1E293B;fontColor=#F8FAFC;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1590" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Legend Bar -->
+        <mxCell id="leg_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="88" width="1590" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1" value="Imaging &amp; Adapters" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="94" width="150" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2" value="ADC Calibration / AI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#166534;fontColor=#14532D;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="94" width="150" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3" value="Decision / Dual Split" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B45309;fontColor=#78350F;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="94" width="150" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="leg4" value="Cohort / Manifests" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="94" width="150" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="leg5" value="Storage / Postgres 19" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#475569;fontColor=#1E293B;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="730" y="94" width="150" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="leg6" value="QC Rejection / Error" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B91C1C;fontColor=#7F1D1D;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="900" y="94" width="150" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_note" value="Rule: Never zero-fill missing channels • Never linear-interpolate discrete masks • Never double-scale ADC" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#334155;fontSize=11;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="94" width="540" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 1: TCIA Acquisition & Governance -->
+        <mxCell id="s1_tcia" value="1. TCIA Collection Selection &amp; Governance&#xa;• UCSF-PDGM v5 (DOI: 10.7937/tcia.bdgf-8v37, public_open)&#xa;• CFB-GBM v4 (DOI: 10.7937/v9pn-2f72, public_open)&#xa;• Burdenko-GBM (public_controlled, E04b synthetic only)&#xa;• Stage-2 ORCI (institutional_restricted — Cloud Export Blocked)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="145" width="380" height="105" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2_cohort" value="2. Cohort Filter &amp; Modality Matrix Gate&#xa;• UCSF-PDGM v5: 501 rows → -6 _FU → 495 T0 → 368 Adult GBM&#xa;  (WHO 2021 IDH-wt strictly; excludes 28 Grade 4 IDH-mut)&#xa;• CFB-GBM v4: 264 patients parsed BEFORE bulk download&#xa;  → 194 dose_inspection_ready | 93 matched T0 E04a base&#xa;  → rt_reopt_ready=False until OAR contours verified" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="460" y="145" width="420" height="105" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2_meta" value="Official Versioned Tables (SHA-256 Frozen)&#xa;• UCSF-PDGM-metadata_v5.csv&#xa;• UCSF-PDGM_ADC_scale_factors.csv (Nov 9, 2026)&#xa;  [1e-6: 186 | 1.0: 147 | 1e6: 34 | 1e-7: 1]&#xa;• CFB-GBM v4 MRI / CT / TX / Clinical TSVs" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#F5F5F5;strokeColor=#475569;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="920" y="145" width="350" height="105" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2_excl" value="Cohort Exclusion Log (CLAIM Audit)&#xa;• FOLLOWUP_SCAN (6)&#xa;• NON_GBM_DIAGNOSIS (127)&#xa;• PEDIATRIC_UNDER_18 (0)&#xa;• CFB-GBM Ineligible (171)&#xa;Persisted in Postgres cases table" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B91C1C;fontColor=#7F1D1D;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="145" width="300" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 3: Separate Source-Format Adapters -->
+        <mxCell id="grp_adapt" value="3. Separate Source-Format Adapters (pipelines/adapters/)" style="swimlane;startSize=28;fillColor=#EFF6FF;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=12;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="285" width="840" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ad_nifti" value="Branch A — NIfTI-Direct Adapter&#xa;(UCSF-PDGM v5, CFB-GBM v4)&#xa;• Reads supplied .nii.gz directly via nibabel&#xa;• Never assumes raw DICOM or runs dcm2niix&#xa;• Maps T1, T1ce, T2, FLAIR, ADC, MASK&#xa;• Flags missing channels (never zero-fills)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_adapt">
+          <mxGeometry x="18" y="38" width="390" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="ad_dicom" value="Branch B — DICOM &amp; DICOM-RT Adapter&#xa;(Burdenko, DICOM cohorts, Stage-2 ORCI)&#xa;• pydicom scans SeriesInstanceUID &amp; FrameOfReferenceUID&#xa;• Inspects RTSTRUCT ROIs, RTDOSE scaling &amp; RTPLAN&#xa;• Runs versioned dcm2niix &amp; records exact CLI command&#xa;• Outputs NIfTI + conversion provenance JSON" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_adapt">
+          <mxGeometry x="430" y="38" width="392" height="88" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 4: Geometry Verification & Registration -->
+        <mxCell id="s4_geom" value="4. Physical Geometry QC &amp; Intra-Subject Co-Registration&#xa;• Verify 3D shape, voxel spacing (mm), RAS/LPS aff2axcodes &amp; 4×4 affine matrix&#xa;• SimpleITK rigid registration / resampling onto reference T1ce physical space:&#xa;  - Continuous intensities (MRI/ADC/CT): sitkLinear / sitkBSpline ONLY&#xa;  - Discrete masks (Tumour/Brain/BTV/OAR): sitkNearestNeighbor ONLY&#xa;• Reference mask integrity check: finite, integer-only, allowed labels {0,1,2,4}, non-empty" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="540" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- Decision Diamond -->
+        <mxCell id="dec_qc" value="Are required modalities,&#xa;reference mask, 3D affine&#xa;geometry &amp; ADC scale&#xa;compatible?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B45309;fontColor=#78350F;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="635" y="455" width="245" height="125" as="geometry" />
+        </mxCell>
+
+        <!-- Red QC Rejection Branch -->
+        <mxCell id="qc_reject" value="QC REJECTION / EXCLUSION BRANCH (NO TRAINING / NO E03)&#xa;Structured exclusion codes logged in PostgreSQL cases &amp; imaging_series:&#xa;• MISSING_REQUIRED_CHANNEL (never zero-fill absent MRI)&#xa;• AFFINE_MISMATCH (orientation / spacing / 4×4 affine violation)&#xa;• MASK_LABEL_CORRUPTION / EMPTY_MASK&#xa;• MISSING_ADC_SCALE / DOUBLE_CALIBRATION_BLOCKED&#xa;• NON_FINITE_ADC (&lt;99% finite) / IMPLAUSIBLE_ADC_RANGE&#xa;Raw artifacts retained with qc_status='failed' for audit reproducibility." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B91C1C;fontColor=#7F1D1D;fontSize=11;align=left;spacingLeft=10;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="960" y="450" width="650" height="135" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 5: Dual-ADC Calibration Split -->
+        <mxCell id="grp_adc" value="5. Dual-ADC Calibration &amp; Physical-Unit Verification (Strictly Applied Once)" style="swimlane;startSize=28;fillColor=#F0FDF4;strokeColor=#166534;fontColor=#14532D;fontSize=12;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="625" width="900" height="205" as="geometry" />
+        </mxCell>
+
+        <mxCell id="adc_scale" value="Per-Exam Scale Application (Applied Once)&#xa;• Lookup official ADC_scale_factor (1e-7, 1e-6, 1.0, 1e6)&#xa;• Guard NIfTI descrip marker to block double-scaling&#xa;• Verify finite voxels ≥ 99% &amp; parenchyma median&#xa;  within [0.0002, 0.0040] mm²/s" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B45309;fontColor=#78350F;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_adc">
+          <mxGeometry x="20" y="45" width="320" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="adc_phys" value="Track 1 — Immutable Physical ADC&#xa;adc_calibrated_mm2s.nii.gz (Float32, mm²/s)&#xa;• Tagged AI-LATS:adc_calibrated_mm2s&#xa;• Stored as immutable artifact + adc_calibrations row&#xa;• SOLE input to E03 ADC Habitat Analysis&#xa;  (Q25 thresholding &amp; K-means clustering)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#166534;fontColor=#14532D;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="grp_adc">
+          <mxGeometry x="385" y="38" width="490" height="76" as="geometry" />
+        </mxCell>
+
+        <mxCell id="adc_norm" value="Track 2 — Separate Normalized ML Copy&#xa;adc_ml_normalized.nii.gz (Z-Score Normalized)&#xa;• Tagged AI-LATS:adc_ml_normalized_zscore&#xa;• Strictly separated; NEVER used for physical ADC thresholds or E03" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_adc">
+          <mxGeometry x="385" y="124" width="490" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- Asymmetric Phantom Box -->
+        <mxCell id="phantom_box" value="Asymmetric 3D Geometric Phantom&#xa;(Phase 4 Orientation Verification)&#xa;• 128×128×96, 1mm iso, RAS affine&#xa;• Distinct +X/+Y/+Z sphere &amp; -X/-Y/-Z bar&#xa;• Multi-label mask {1,2,4} + raw ADC (1e-6)&#xa;• Verifies zero L/R flip in Cornerstone3D MPR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="980" y="625" width="300" height="125" as="geometry" />
+        </mxCell>
+
+        <!-- Empirical Storage Sizing Box -->
+        <mxCell id="sizing_box" value="Empirical Pilot Storage Sizing&#xa;• 10 Stratified UCSF-PDGM Pilot Cases&#xa;• Measures raw, processed, dual-ADC MB/case&#xa;• Forecasts full 368-case GBM + 93 E04a&#xa;  Drive (5 TB) &amp; Colab /content/work/ budget" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#475569;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="625" width="300" height="125" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 6: Persistent Provenance & Manifest Output -->
+        <mxCell id="s6_db" value="6. Persistent Provenance, Immutable Archive &amp; Frozen Dataset Manifest&#xa;• PostgreSQL 19: datasets, subjects, cases (5 readiness flags), imaging_series, image_files, adc_calibrations, segmentations, artifacts (composite case FKs), artifact_lineage&#xa;• Google Drive (/AI-LATS/datasets/ &amp; /processed/): immutable SHA-256 verified files • Bounded local Windows cache (F:\ailats_data\)&#xa;• Outputs ready for Phase 4 Cornerstone3D Workstation, Phase 5 E01/E02 Segmentation (nnU-Net V2 / SegResNet), and Phase 6 E03 ADC Habitat Analysis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#475569;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="870" width="1570" height="82" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s1_tcia" target="s2_cohort">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#475569;strokeWidth=1.5;dashed=1;endArrow=classic;" edge="1" parent="1" source="s2_meta" target="s2_cohort">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Excluded" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B91C1C;strokeWidth=2;endArrow=classic;fontColor=#B91C1C;fontSize=10;fontStyle=1;" edge="1" parent="1" source="s2_cohort" target="s2_excl">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="670" y="132" />
+              <mxPoint x="1460" y="132" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="Eligible Cases" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=2;endArrow=classic;fontColor=#1E40AF;fontSize=10;fontStyle=1;" edge="1" parent="1" source="s2_cohort" target="grp_adapt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="grp_adapt" target="s4_geom">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B45309;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s4_geom" target="dec_qc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="NO (Fail QC)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B91C1C;strokeWidth=2.5;endArrow=classic;fontColor=#B91C1C;fontSize=11;fontStyle=1;" edge="1" parent="1" source="dec_qc" target="qc_reject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="YES (Geometry Verified)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=2.5;endArrow=classic;fontColor=#166534;fontSize=11;fontStyle=1;" edge="1" parent="1" source="dec_qc" target="grp_adc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="758" y="600" />
+              <mxPoint x="490" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="Physical mm²/s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=2;endArrow=classic;fontColor=#166534;fontSize=10;fontStyle=1;" edge="1" parent="grp_adc" source="adc_scale" target="adc_phys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="Z-Score Copy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=1.5;dashed=1;endArrow=classic;fontColor=#1E40AF;fontSize=10;" edge="1" parent="grp_adc" source="adc_scale" target="adc_norm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#475569;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="grp_adc" target="s6_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#6B21A8;strokeWidth=1.5;dashed=1;endArrow=classic;" edge="1" parent="1" source="phantom_box" target="s6_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#475569;strokeWidth=1.5;dashed=1;endArrow=classic;" edge="1" parent="1" source="sizing_box" target="s6_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="Fail Scale/Range" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B91C1C;strokeWidth=1.5;dashed=1;endArrow=classic;fontColor=#B91C1C;fontSize=10;" edge="1" parent="1" source="grp_adc" target="qc_reject">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="950" y="610" />
+              <mxPoint x="1150" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

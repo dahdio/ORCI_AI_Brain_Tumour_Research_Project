@@ -69,8 +69,8 @@ ORCI_AI_Brain_Tumour_Research_Project/
 | :---: | :--- | :---: | :--- |
 | **Phase 1** | Environment Audit, Scientific Protocol Lock, ADRs (`001`–`005`), Colab CPU/GPU Verification & Diagrams `01`, `02`, `11` | **Completed** | [`phase1_verification_report.md`](AI-LATS/docs/phase1/phase1_verification_report.md) |
 | **Phase 2** | PostgreSQL 19 Schema (22 tables), Composite FKs, Transactional Outbox, Memurai Worker, FastAPI API, Colab Manifest Bridge & Diagrams `09`, `10` | **Completed** | [`phase2_verification_report.md`](AI-LATS/docs/phase2/phase2_verification_report.md) (`11/11` live tests passed) |
-| **Phase 3** | Data Governance, TCIA Ingestion (UCSF-PDGM / CFB-GBM), Geometry QC, Dual-ADC Calibration & Diagram `03` | Upcoming | — |
-| **Phase 4** | AI Tumour Segmentation — E01 (nnU-Net V2) & E02 (MONAI SegResNet) & Diagram `04` | Planned | — |
+| **Phase 3** | Data Governance, TCIA Ingestion (UCSF-PDGM v5 / CFB-GBM v4), Geometry QC, Dual-ADC Calibration, Phantom & Diagram `03` | **Completed** | [`phase3_verification_report.md`](AI-LATS/docs/phase3/phase3_verification_report.md) (`22/22` live tests passed) |
+| **Phase 4** | React Workstation, Drive Artifact Retrieval & Cornerstone3D MPR Viewer (Diagram `12`) | Upcoming | — |
 | **Phase 5** | Calibrated ADC Habitat Identification — E03 (Q25 vs. K-means) & Diagram `05` | Planned | — |
 | **Phase 6** | Candidate Imaging-Derived BTV Generation & Spatial Validation & Diagram `06` | Planned | — |
 | **Phase 7** | In-Silico Radiotherapy Simulation — E04 (Octave + `matRad v3.2.3`), DVH & TCP & Diagrams `07`, `08` | Planned | — |
@@ -89,6 +89,7 @@ ORCI_AI_Brain_Tumour_Research_Project/
 - **Editable Draw.io Diagrams (`Docs/Essential diagrams/`):**
   - [`01_research_conceptual_framework.drawio`](Docs/Essential%20diagrams/01_research_conceptual_framework.drawio)
   - [`02_system_architecture.drawio`](Docs/Essential%20diagrams/02_system_architecture.drawio)
+  - [`03_imaging_acquisition_preprocessing.drawio`](Docs/Essential%20diagrams/03_imaging_acquisition_preprocessing.drawio)
   - [`09_database_erd_postgresql.drawio`](Docs/Essential%20diagrams/09_database_erd_postgresql.drawio)
   - [`10_background_job_sequence.drawio`](Docs/Essential%20diagrams/10_background_job_sequence.drawio)
   - [`11_experimental_design_validation.drawio`](Docs/Essential%20diagrams/11_experimental_design_validation.drawio)

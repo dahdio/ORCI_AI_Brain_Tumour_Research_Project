@@ -1,0 +1,172 @@
+[
+  {
+    "case_code": "UCSF-PDGM-0004",
+    "qc_passed": true,
+    "segmentation_ready": true,
+    "adc_ready": false,
+    "has_adc_file": false,
+    "adc_scale_factor": 1.0,
+    "reference_orientation": "LPS",
+    "mask_labels_found": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "exclusion_reason_code": null,
+    "adc_qc_summary": null
+  },
+  {
+    "case_code": "UCSF-PDGM-0005",
+    "qc_passed": true,
+    "segmentation_ready": true,
+    "adc_ready": false,
+    "has_adc_file": false,
+    "adc_scale_factor": 1.0,
+    "reference_orientation": "LPS",
+    "mask_labels_found": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "exclusion_reason_code": null,
+    "adc_qc_summary": null
+  },
+  {
+    "case_code": "UCSF-PDGM-0007",
+    "qc_passed": true,
+    "segmentation_ready": true,
+    "adc_ready": false,
+    "has_adc_file": false,
+    "adc_scale_factor": 1.0,
+    "reference_orientation": "LPS",
+    "mask_labels_found": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "exclusion_reason_code": null,
+    "adc_qc_summary": null
+  },
+  {
+    "case_code": "UCSF-PDGM-0008",
+    "qc_passed": true,
+    "segmentation_ready": true,
+    "adc_ready": false,
+    "has_adc_file": false,
+    "adc_scale_factor": 1.0,
+    "reference_orientation": "LPS",
+    "mask_labels_found": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "exclusion_reason_code": null,
+    "adc_qc_summary": null
+  },
+  {
+    "case_code": "UCSF-PDGM-0106",
+    "qc_passed": true,
+    "segmentation_ready": true,
+    "adc_ready": false,
+    "has_adc_file": false,
+    "adc_scale_factor": 1e-06,
+    "reference_orientation": "LPS",
+    "mask_labels_found": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "exclusion_reason_code": null,
+    "adc_qc_summary": null
+  },
+  {
+    "case_code": "UCSF-PDGM-0152",
+    "qc_passed": true,
+    "segmentation_ready": true,
+    "adc_ready": false,
+    "has_adc_file": false,
+    "adc_scale_factor": 1e-06,
+    "reference_orientation": "LPS",
+    "mask_labels_found": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "exclusion_reason_code": null,
+    "adc_qc_summary": null
+  },
+  {
+    "case_code": "UCSF-PDGM-0154",
+    "qc_passed": true,
+    "segmentation_ready": true,
+    "adc_ready": false,
+    "has_adc_file": false,
+    "adc_scale_factor": 1e-06,
+    "reference_orientation": "LPS",
+    "mask_labels_found": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "exclusion_reason_code": null,
+    "adc_qc_summary": null
+  },
+  {
+    "case_code": "UCSF-PDGM-0155",
+    "qc_passed": true,
+    "segmentation_ready": true,
+    "adc_ready": false,
+    "has_adc_file": false,
+    "adc_scale_factor": 1e-06,
+    "reference_orientation": "LPS",
+    "mask_labels_found": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "exclusion_reason_code": null,
+    "adc_qc_summary": null
+  },
+  {
+    "case_code": "UCSF-PDGM-0176",
+    "qc_passed": true,
+    "segmentation_ready": true,
+    "adc_ready": false,
+    "has_adc_file": false,
+    "adc_scale_factor": 1000000.0,
+    "reference_orientation": "LPS",
+    "mask_labels_found": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "exclusion_reason_code": null,
+    "adc_qc_summary": null
+  },
+  {
+    "case_code": "UCSF-PDGM-0178",
+    "qc_passed": true,
+    "segmentation_ready": true,
+    "adc_ready": false,
+    "has_adc_file": false,
+    "adc_scale_factor": 1000000.0,
+    "reference_orientation": "LPS",
+    "mask_labels_found": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "exclusion_reason_code": null,
+    "adc_qc_summary": null
+  }
+]

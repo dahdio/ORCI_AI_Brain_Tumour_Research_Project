@@ -1,0 +1,117 @@
+{
+  "pilot_case_count": 10,
+  "full_gbm_cohort_size": 368,
+  "e04a_cfb_cohort_size": 93,
+  "measured_per_case_mb": {
+    "raw_supplied_nifti_mb": 11.298,
+    "processed_registered_mb": 11.298,
+    "calibrated_adc_mm2s_mb": 0.0,
+    "normalized_adc_ml_mb": 0.0,
+    "est_nnunet_preprocessed_blosc2_mb": 19.072,
+    "est_predictions_habitats_btv_mb": 6.0,
+    "total_per_case_mb": 47.669,
+    "total_per_case_gb": 0.0466
+  },
+  "full_cohort_drive_forecast_gb": {
+    "ucsf_pdgm_raw_gb": 4.06,
+    "ucsf_pdgm_processed_gb": 4.06,
+    "ucsf_pdgm_dual_adc_gb": 0.0,
+    "nnunet_preprocessed_gb": 6.85,
+    "predictions_habitats_btv_gb": 2.16,
+    "model_checkpoints_5fold_plus_segresnet_gb": 3.85,
+    "cfb_gbm_e04a_rt_simulation_gb": 16.35,
+    "total_projected_google_drive_gb": 37.33,
+    "google_drive_5tb_utilization_pct": 0.729
+  },
+  "colab_vm_staging_forecast": {
+    "peak_training_workspace_gb": 12.91,
+    "recommended_min_colab_content_free_gb": 19.37,
+    "fits_standard_colab_t4_l4_disk_112gb": true
+  },
+  "local_windows_f_drive_budget": {
+    "pilot_10_cases_local_cache_mb": 225.96,
+    "recommended_local_cache_cap_gb": 10.0
+  },
+  "per_case_measurements": [
+    {
+      "case_code": "UCSF-PDGM-0004",
+      "raw_bytes": 11559726,
+      "processed_bytes": 11559726,
+      "calibrated_adc_bytes": 0,
+      "normalized_adc_bytes": 0,
+      "n_voxels": 8928000
+    },
+    {
+      "case_code": "UCSF-PDGM-0005",
+      "raw_bytes": 10747479,
+      "processed_bytes": 10747479,
+      "calibrated_adc_bytes": 0,
+      "normalized_adc_bytes": 0,
+      "n_voxels": 8928000
+    },
+    {
+      "case_code": "UCSF-PDGM-0007",
+      "raw_bytes": 13829747,
+      "processed_bytes": 13829747,
+      "calibrated_adc_bytes": 0,
+      "normalized_adc_bytes": 0,
+      "n_voxels": 8928000
+    },
+    {
+      "case_code": "UCSF-PDGM-0008",
+      "raw_bytes": 11398634,
+      "processed_bytes": 11398634,
+      "calibrated_adc_bytes": 0,
+      "normalized_adc_bytes": 0,
+      "n_voxels": 8928000
+    },
+    {
+      "case_code": "UCSF-PDGM-0106",
+      "raw_bytes": 11642722,
+      "processed_bytes": 11642722,
+      "calibrated_adc_bytes": 0,
+      "normalized_adc_bytes": 0,
+      "n_voxels": 8928000
+    },
+    {
+      "case_code": "UCSF-PDGM-0152",
+      "raw_bytes": 11346434,
+      "processed_bytes": 11346434,
+      "calibrated_adc_bytes": 0,
+      "normalized_adc_bytes": 0,
+      "n_voxels": 8928000
+    },
+    {
+      "case_code": "UCSF-PDGM-0154",
+      "raw_bytes": 11372371,
+      "processed_bytes": 11372371,
+      "calibrated_adc_bytes": 0,
+      "normalized_adc_bytes": 0,
+      "n_voxels": 8928000
+    },
+    {
+      "case_code": "UCSF-PDGM-0155",
+      "raw_bytes": 11812072,
+      "processed_bytes": 11812072,
+      "calibrated_adc_bytes": 0,
+      "normalized_adc_bytes": 0,
+      "n_voxels": 8928000
+    },
+    {
+      "case_code": "UCSF-PDGM-0176",
+      "raw_bytes": 13197456,
+      "processed_bytes": 13197456,
+      "calibrated_adc_bytes": 0,
+      "normalized_adc_bytes": 0,
+      "n_voxels": 8928000
+    },
+    {
+      "case_code": "UCSF-PDGM-0178",
+      "raw_bytes": 11563808,
+      "processed_bytes": 11563808,
+      "calibrated_adc_bytes": 0,
+      "normalized_adc_bytes": 0,
+      "n_voxels": 8928000
+    }
+  ]
+}

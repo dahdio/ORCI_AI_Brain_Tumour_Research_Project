@@ -1,0 +1,34 @@
+{
+  "dataset": "CFB-GBM",
+  "version": "v4",
+  "doi": "10.7937/v9pn-2f72",
+  "counts": {
+    "total_patients": 264,
+    "t0_t1gd": 264,
+    "t0_flair": 255,
+    "t0_adc": 129,
+    "t0_ct": 195,
+    "t0_gtv": 261,
+    "t0_gtv_human": 191,
+    "t0_gtv_generated": 70,
+    "t0_rtdose": 194,
+    "t0_rtstruct_oars": 0,
+    "t0_rtplan": 0,
+    "t0_mri_t1gd_flair_adc": 122,
+    "dose_inspection_ready": 194,
+    "matched_e04a_base_with_flair": 93,
+    "matched_e04a_base_human_gtv": 93,
+    "matched_e04a_base_no_flair_req": 97,
+    "rt_reopt_ready_at_intake": 0,
+    "clinical_plan_reconstruction_ready": 0,
+    "ineligible_for_e04a": 171
+  },
+  "governance_note": "CFB-GBM v4 ships skull-stripped MR/CT/GTV/RTDOSE NIfTI volumes without DICOM RTSTRUCT OAR contours or RTPLAN beam definitions. Therefore rt_reopt_ready remains False until OAR contours (brainstem, chiasm, optic nerves, normal brain) are supplied/segmented in CT space and MRI-to-CT geometry is verified.",
+  "source_checksums": {
+    "CFB-GBM_clinical_data_v03_20260619.tsv": "4dc0b833e264b87c8559a2bf392e4929b5d56dc4b444f563b9fa05ec5d5ab5ab",
+    "CFB-GBM_treatment_data_v02_20260129.tsv": "5e1bde3a3c10cc5001968f02401a83700f8494ab1ca23850467d007d6ec904a3",
+    "CFB-GBM_mri_availability_v02_20260129.tsv": "74c40a04a5e0f328232e639e080dda8fbcc0d0297771d11eef3dab5e8abed389",
+    "CFB-GBM_ct_availability_v02_20260129.tsv": "6d757e9041ca41eba3911b9e364e69f130a0a9fce126f719daea7e202ddd89c7",
+    "CFB-GBM_treatment_imaging_availability_v03_20260619.tsv": "33d5b6e185cc9582af98285d1d199aa48ccd1a97e0c6e83e0defbd7f2dd515d8"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "dataset": "UCSF-PDGM",
+  "version": "v5",
+  "doi": "10.7937/tcia.bdgf-8v37",
+  "metadata_sha256": "afc1c23a0eb0597b56e603741e72f2308b4860281187cd3808e05b7a0116fd78",
+  "adc_scale_table_sha256": "647e52e432d2c3af2b98e169ee186080824db7edd16b3068a95c0643c0b96947",
+  "counts": {
+    "total_metadata_rows": 501,
+    "excluded_followup_scan": 6,
+    "baseline_unique_subjects": 495,
+    "excluded_non_gbm_diagnosis": 127,
+    "excluded_pediatric_under_18": 0,
+    "excluded_missing_adc_scale": 0,
+    "included_adult_gbm_t0": 368,
+    "included_treatment_naive": 313,
+    "included_biopsy_prior": 55
+  },
+  "included_by_adc_scale_factor": {
+    "1": 147,
+    "1e-06": 186,
+    "1e+06": 34,
+    "1e-07": 1
+  },
+  "pilot_case_ids": [
+    "UCSF-PDGM-0004",
+    "UCSF-PDGM-0005",
+    "UCSF-PDGM-0007",
+    "UCSF-PDGM-0008",
+    "UCSF-PDGM-0106",
+    "UCSF-PDGM-0152",
+    "UCSF-PDGM-0154",
+    "UCSF-PDGM-0155",
+    "UCSF-PDGM-0176",
+    "UCSF-PDGM-0178"
+  ]
+}
