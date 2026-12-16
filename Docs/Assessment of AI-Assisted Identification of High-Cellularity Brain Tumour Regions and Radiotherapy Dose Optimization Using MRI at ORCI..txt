@@ -1835,3 +1835,612 @@ API process + worker process
 My strongest recommendation is to make **data integrity, spatial geometry, provenance and reproducibility first-class components of AI-LATS**, rather than treating them as supporting utilities. Those concerns connect every stage of this research: MRI segmentation, ADC habitat analysis, candidate BTV creation and radiotherapy simulation.
 
 The first implementation milestone should be a complete, small workflow using one compatible TCIA case: import the case, inspect its MRI and reference mask, run segmentation, perform ADC analysis and display the results in the React workstation. Only after that workflow is reliable should the project expand into radiotherapy integration.
+
+
+
+For AI-LATS, I recommend creating a **set of 10–12 diagrams in draw\.io (diagrams.net)**. They should explain the research methodology, AI processing, imaging workflow, radiotherapy simulation and software architecture.
+
+Do not try to put the entire project into one diagram. A single large diagram would become difficult to read and would mix scientific methodology with software implementation.
+
+# **1. Essential diagrams to create**
+
+These are the diagrams I would prioritise. They each explain a different part of the project.
+
+## **Diagram 1 — AI-LATS overall research conceptual framework**
+
+
+
+Essential
+
+Research methodology
+
+
+
+**Purpose:** Explain the complete research concept, from MRI data acquisition to the final comparison of radiotherapy plans.
+
+Suggested layout:
+
+**MRI datasets**
+
+UCSF-PDGM · CFB-GBM · T1 · T1Gd · T2-FLAIR · ADC
+
+**Image preprocessing and quality control**
+
+Conversion · Registration · Calibration · Geometry checks
+
+**AI-assisted tumour segmentation**
+
+nnU-Net V2 · MONAI · Predicted tumour mask
+
+**ADC habitat analysis**
+
+Q25 thresholding · K-means clustering
+
+**Candidate low-ADC region / BTV**
+
+Habitat mapping · Volume measurement · Spatial validation
+
+**Radiotherapy research simulation**
+
+Conventional plan vs ADC-guided plan
+
+**Research evaluation**
+
+Segmentation metrics · DVH · Dose constraints · Model-estimated TCP
+
+Use this as the primary conceptual framework figure in the research proposal or methodology chapter.
+
+## **Diagram 2 — Overall AI-LATS system architecture**
+
+
+
+Essential
+
+Software engineering
+
+
+
+**Purpose:** Explain how the different software technologies communicate.
+
+Organise it into five horizontal layers:
+
+| Layer                 | Components to draw                                     |
+| --------------------- | ------------------------------------------------------ |
+| Presentation          | React, Vite, TypeScript, Tailwind CSS                  |
+| Visualisation         | Cornerstone3D, VTK.js, Plotly.js                       |
+| Backend               | FastAPI, API endpoints, validation, orchestration      |
+| Scientific processing | MONAI, nnU-Net V2, ADC processing, BTV, matRad adapter |
+| Infrastructure        | PostgreSQL, Redis, local file storage                  |
+
+Show the relationships:
+
+- React communicates with FastAPI through HTTP APIs.
+- FastAPI stores metadata in PostgreSQL.
+- FastAPI submits computation jobs through Redis-backed queueing.
+- Python workers execute AI, imaging and radiotherapy tasks.
+- Workers read imaging files and save generated artefacts.
+- React retrieves results from the backend and displays them.
+
+Important: draw the worker as a separate process from the API, but show that both use shared Python packages.
+
+## **Diagram 3 — Medical imaging data acquisition and preprocessing workflow**
+
+
+
+Essential
+
+Imaging methodology
+
+
+
+**Purpose:** Explain how the raw TCIA imaging data becomes suitable for analysis.
+
+Suggested workflow:
+
+[MRI-based mild cognitive impairment and Alzheimer's disease classification using an algorithm of combination of variational autoencoder and other machine learning classifiers - Subhrangshu Bit, Pritam Dey, Arnab Maji, , for the Alzheimer’s Disease Neuroimaging Initiative, for the Alzheimer’s Disease Neuroimaging Initiative, Tapan K Khan, 2024](https://images.openai.com/static-rsc-4/_yTwX_p3c8uIXAyTBprjjjdehMECq6g8UHodKVGpDGr0c751HKHnCy6zA5SOXj7IjBw0z5PtoNasSf5KHO3dF9SLGPzxdH004pXcjmbHbPSTsFR5eZKeNTYw2_BOPPcBvSBj4QqqaQQhQJUW_0cj2He1rEoDYiAAuw__k6K4PbQ?purpose=inline)
+
+[journals.sagepub.com](https://journals.sagepub.com/doi/10.1177/25424823241290694?utm_source=chatgpt.com)
+
+Include:
+
+1. TCIA dataset selection.
+2. Subject and examination identification.
+3. MRI and ADC series retrieval.
+4. DICOM inspection and conversion to NIfTI where required.
+5. Orientation and voxel-spacing checks.
+6. Image registration.
+7. ADC calibration and physical-unit verification.
+8. Reference mask alignment.
+9. Quality-control checks.
+10. Dataset manifest generation.
+
+Show a decision diamond: **Are the required modalities, reference mask and geometry compatible?**
+
+A rejected case should go to a quality-control/error branch rather than proceeding to model training.
+
+## **Diagram 4 — AI tumour segmentation architecture and workflow**
+
+
+
+Essential
+
+Artificial intelligence
+
+
+
+**Purpose:** Explain how the system uses MRI to generate a tumour segmentation.
+
+Suggested layout:
+
+Draw these stages:
+
+```
+MRI input sequences
+       |
+       v
+Preprocessing
+       |
+       v
+Channel preparation
+       |
+       v
+nnU-Net V2
+       |
+       v
+Tumour prediction
+       |
+       v
+Postprocessing
+       |
+       v
+Predicted tumour mask
+       |
+       v
+Evaluation against reference mask
+       |
+       v
+Dice / IoU / HD95 / Sensitivity
+```
+
+Show the reference tumour mask entering the evaluation stage separately from the model prediction.
+
+You can also add a secondary comparison branch:
+
+`Same training and test split → MONAI SegResNet → Compare results`
+
+This demonstrates that SegResNet is a comparison model, not part of the initial nnU-Net prediction chain.
+
+## **Diagram 5 — ADC habitat identification workflow**
+
+
+
+Essential
+
+Quantitative imaging
+
+
+
+**Purpose:** Explain how candidate low-ADC regions are identified inside the whole-tumour segmentation.
+
+This diagram is particularly important because it represents one of the distinguishing scientific parts of AI-LATS.
+
+Include:
+
+```
+Original calibrated ADC volume
+             |
+             +
+             |
+Predicted whole-tumour mask
+             |
+             v
+Extract ADC voxels inside tumour
+             |
+             v
+ADC distribution analysis
+             |
+             +------------------------+
+             |                        |
+             v                        v
+       Q25 thresholding          K-means clustering
+             |                        |
+             v                        v
+       Low ADC mask             ADC habitat classes
+             |                        |
+             +------------+-----------+
+                          |
+                          v
+                 Compare the methods
+                          |
+                          v
+              Candidate low-ADC regions
+                          |
+                          v
+              Volume and spatial analysis
+```
+
+Make it clear in the diagram that Q25 and K-means are two alternative quantitative habitat-identification approaches.
+
+Do not label the resulting region as confirmed high-cellularity tissue. Use **candidate low-ADC region**.
+
+## **Diagram 6 — Candidate BTV generation and validation**
+
+
+
+Essential
+
+Research methodology
+
+
+
+**Purpose:** Show how the ADC habitat becomes a candidate biological target volume.
+
+The diagram should show:
+
+- Whole-tumour segmentation mask.
+- Candidate low-ADC mask.
+- Spatial alignment.
+- Intersection or other explicitly defined BTV derivation rule.
+- Removal of inappropriate components, if specified by the methodology.
+- Final candidate BTV.
+- BTV volume calculation.
+- Spatial validation.
+
+A useful mathematical label for the simplest intersection-based definition is:
+
+\\[ BTV = Tumour\ Mask \cap LowADC\ Mask \\]
+
+Include a validation branch to check that the candidate BTV is within the intended whole-tumour region.
+
+Do not show BTV as a pathology-confirmed biological target. It is an imaging-derived candidate target for this research.
+
+## **Diagram 7 — Radiotherapy simulation workflow**
+
+
+
+Essential
+
+Medical physics
+
+
+
+**Purpose:** Explain how the candidate BTV is incorporated into a research radiotherapy planning comparison.
+
+I recommend a two-branch diagram:
+
+**Compatible planning inputs**
+
+Planning CT · Structures · Geometry · Beam/machine parameters
+
+**Conventional plan**
+
+Reference
+
+Standard anatomical target definition
+
+**ADC-guided plan**
+
+Research
+
+Anatomical target plus candidate BTV strategy
+
+**Research dose calculation and optimisation**
+
+matRad integration
+
+**Plan comparison**
+
+Dose distribution · DVH · Constraints · Model-estimated TCP
+
+Important: planning CT, suitable structures and beam/machine inputs must be available and compatible. An ADC volume alone cannot provide the physical information required for radiotherapy dose calculation.
+
+Also label this as **in-silico research simulation**, not clinical treatment delivery.
+
+## **Diagram 8 — DVH and radiobiological evaluation framework**
+
+
+
+Essential
+
+Evaluation
+
+
+
+**Purpose:** Explain how you evaluate the radiotherapy planning strategies.
+
+Use two branches:
+
+| Conventional plan   | ADC-guided plan     |
+| ------------------- | ------------------- |
+| Dose distribution   | Dose distribution   |
+| Target coverage     | Target coverage     |
+| Organ-at-risk dose  | Organ-at-risk dose  |
+| DVH metrics         | DVH metrics         |
+| Model-estimated TCP | Model-estimated TCP |
+
+Then connect the branches to a final comparative evaluation.
+
+Include:
+
+- PTV and target coverage metrics.
+- Relevant organ-at-risk dose metrics.
+- Dose-volume histogram curves.
+- Dose-volume constraint compliance.
+- TCP only with justified radiobiological parameters.
+- NTCP only where an appropriate model and inputs are available.
+
+A separate DVH graph should be used for actual research results. The draw\.io diagram should explain the evaluation process, not substitute for numerical plots.
+
+# **2. Additional diagrams for the technical documentation**
+
+These are valuable, particularly when explaining how the software is built and how research records are managed.
+
+## **Diagram 9 — Database entity-relationship diagram (ERD)**
+
+Software documentation
+
+Show the main entities and their relationships.
+
+[OPTIMAM Mammography Image Database: A Large-Scale Resource of Mammography Images and Clinical Data - PMC](https://images.openai.com/static-rsc-4/QZqloBHilqfvwTZl1hJ8xjdip46gKswNbD_m5MHNFZOpayqnKXsVp647v7-LaNd2u9506sTyomB0bJN-oGkZm4K53MId_6XNWW5T2HZPh34SkmMX5SXFmJmzDvID09d0bBy32UVCnnawq4qscSF0Osn1abn6w9pkACUNvfJ2EJ8?purpose=inline)
+
+[pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8082293/?utm_source=chatgpt.com)
+
+Suggested entities:
+
+```
+DATASET
+   |
+   └── SUBJECT
+          |
+          └── CASE
+                |
+                ├── IMAGING_SERIES
+                │       |
+                │       └── IMAGE_FILES
+                │
+                ├── SEGMENTATION_RUNS
+                │
+                ├── ADC_ANALYSES
+                │       |
+                │       └── HABITAT_RESULTS
+                │
+                ├── BTV_RESULTS
+                │
+                └── RT_STUDIES
+                        |
+                        └── RT_PLANS
+                                |
+                                └── DOSE_RESULTS
+
+EXPERIMENTS
+   |
+   └── EVALUATION_RESULTS
+
+JOBS
+   |
+   └── ARTIFACTS
+```
+
+Use standard crow's-foot notation for cardinality. Define the relationships properly when implementing the database schema.
+
+This diagram should make the subject-to-examination relationship explicit, so data from different subjects or examinations cannot accidentally be combined.
+
+## **Diagram 10 — Background job execution sequence diagram**
+
+Software engineering
+
+**Purpose:** Explain communication between React, FastAPI, PostgreSQL, Redis and the Python worker.
+
+Use a UML sequence diagram with these lifelines:
+
+1. User.
+2. React frontend.
+3. FastAPI.
+4. PostgreSQL.
+5. Redis queue.
+6. Python worker.
+7. File storage.
+
+Example sequence:
+
+```
+User       React       FastAPI       PostgreSQL      Redis       Worker
+ |           |            |              |             |           |
+ |--Run----->|            |              |             |           |
+ |           |--POST----->|              |             |           |
+ |           |            |--Create job->|             |           |
+ |           |            |--Enqueue------------------>|           |
+ |           |<--Job ID---|              |             |           |
+ |           |            |              |             |<--Fetch---|
+ |           |            |              |             |           |
+ |           |            |              |<--Update job status-----|
+ |           |            |              |             |           |
+ |           |            |              |<--Save artifact metadata-|
+ |           |--Poll job->|              |             |           |
+ |           |<--Results--|              |             |           |
+ |<--Display-|            |              |             |           |
+```
+
+This is useful for the implementation chapter because it explains why you use background processing rather than carrying out large model operations directly inside an API request.
+
+## **Diagram 11 — Research experimental design and validation**
+
+Academic documentation
+
+**Purpose:** Show the structure of the four planned experiments and their evaluation.
+
+Draw four parallel experiment lanes:
+
+- E01: nnU-Net V2 tumour segmentation.
+- E02: SegResNet comparison.
+- E03: ADC Q25 versus K-means habitat analysis.
+- E04: Radiotherapy integration and plan comparison.
+
+Show common dependencies, training/validation/test splits where relevant, and the particular outputs evaluated by each experiment.
+
+The diagram should also show that E04 is restricted to cases with compatible planning inputs. Do not imply all TCIA cases can undergo radiotherapy re-optimisation.
+
+## **Diagram 12 — Frontend application navigation / module map**
+
+Optional
+
+**Purpose:** Show the application structure to a developer or supervisor.
+
+```
+AI-LATS Research Workstation
+          |
+          ├── Dashboard
+          |
+          ├── Research Cases
+          |      └── Case Details
+          |
+          ├── MRI Viewer
+          |
+          ├── Tumour Segmentation
+          |
+          ├── ADC Habitat Analysis
+          |
+          ├── Candidate BTV
+          |
+          ├── Radiotherapy Simulation
+          |
+          ├── Results Comparison
+          |
+          ├── Experiments
+          |
+          └── Reports
+```
+
+This is an application navigation diagram, not a scientific workflow.
+
+# **3. Which diagrams belong in which thesis chapter?**
+
+You should avoid presenting all 12 diagrams in one chapter. Place each where it supports the explanation.
+
+| Thesis/document section                    | Recommended figures                                                                                  |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Introduction / research concept            | 1. Overall research conceptual framework                                                             |
+| Literature review / methodology background | 5. ADC habitat concept, if explaining the analysis approach                                          |
+| System analysis and design                 | 2. System architecture, 9. Database ERD, 12. Application map                                         |
+| Research methodology                       | 3. Imaging preprocessing, 4. Tumour segmentation, 5. ADC habitat, 6. BTV generation                  |
+| Radiotherapy methodology                   | 7. Radiotherapy simulation, 8. DVH and radiobiological evaluation                                    |
+| Software implementation                    | 10. Background job sequence                                                                          |
+| Experimental design                        | 11. Research experimental design                                                                     |
+| Results                                    | Actual MRI overlays, segmentation examples, ADC maps, 3D BTV views, dose distributions and DVH plots |
+
+# **4. Recommended order for creating diagrams in draw\.io**
+
+I would create them in this order because each one builds on the previous one.
+
+## **Priority list**
+
+Recommended diagram production order
+
+0 of 12 completed
+
+0%
+
+**1. Research conceptual framework**
+
+Shows the complete scientific idea.
+
+**2. Overall system architecture**
+
+Shows how the technologies work together.
+
+**3. Imaging acquisition and preprocessing**
+
+Explains the source data and preparation.
+
+**4. Tumour segmentation workflow**
+
+Explains the nnU-Net V2 process.
+
+**5. ADC habitat identification**
+
+Explains the main quantitative analysis.
+
+**6. Candidate BTV generation**
+
+Connects ADC analysis to the RT research.
+
+**7. Radiotherapy simulation workflow**
+
+Explains the two planning strategies.
+
+**8. DVH and radiobiological evaluation**
+
+Explains comparison and evaluation.
+
+**9. Database ERD**
+
+Documents how research records are stored.
+
+**10. Background job sequence**
+
+Explains API and worker communication.
+
+**11. Experimental design**
+
+Documents the four experiments.
+
+**12. Frontend navigation map**
+
+Shows how users access the system.
+
+# **5. Draw\.io design recommendations**
+
+For this project, use a scientific and technical illustration style rather than decorative infographics.
+
+[4 Types of research studies | Scientific Research and Methodology](https://images.openai.com/static-rsc-4/p45tXmEBUCbicVPKvza0vY-gWnPzptiJitctBP3N-UfjjtuCv8aMAvhYhK9zMZGBZ7dJrXEkyty7IKO9XEYtQeKmL0Cd7JGp4rfuUx5cP4GTVZ1MzmY__iRNqKKqSLWvmeazG1ErDF1yvUlh5vtiZqmxZA-2A_gPw4lm9El6DRE?purpose=inline)
+
+**Workflow diagrams**
+
+Rounded rectangles, decision diamonds and directional arrows.
+
+**System architecture**
+
+Layered containers, component boundaries and labelled connectors.
+
+**Sequence diagrams**
+
+Lifelines, request arrows, return arrows and activation bars.
+
+**Scientific visual examples**
+
+Real MRI images, masks, ADC maps and dose outputs, clearly labelled.
+
+My suggested colour convention:
+
+| Colour | Meaning                                     |
+| ------ | ------------------------------------------- |
+| Blue   | Imaging data and preprocessing              |
+| Green  | AI segmentation and ADC analysis            |
+| Amber  | Candidate BTV and radiotherapy simulation   |
+| Purple | Evaluation and research results             |
+| Grey   | Storage, databases and infrastructure       |
+| Red    | Errors, rejected cases or failed validation |
+
+Keep the background white, use consistent font sizes, and label every arrow with the data or action it represents. Use A4 landscape or A3 landscape for the larger technical diagrams. Export to SVG or high-resolution PNG for documents, and retain the editable `.drawio` source files.
+
+## **6. One more distinction: diagrams versus actual research illustrations**
+
+Not everything should be drawn in draw\.io. Some figures will be more convincing when generated directly by the working application or scientific tools.
+
+| Figure                                  | Best production method                    |
+| --------------------------------------- | ----------------------------------------- |
+| Overall research framework              | draw\.io                                  |
+| System architecture                     | draw\.io                                  |
+| Dataset preprocessing flowchart         | draw\.io                                  |
+| AI model workflow                       | draw\.io                                  |
+| ADC habitat workflow                    | draw\.io                                  |
+| Database ERD                            | draw\.io                                  |
+| Sequence diagram                        | draw\.io                                  |
+| Actual MRI axial/sagittal/coronal views | Cornerstone3D                             |
+| Tumour mask over MRI                    | Cornerstone3D                             |
+| 3D tumour and BTV rendering             | VTK.js                                    |
+| ADC histogram                           | Plotly.js                                 |
+| Actual DVH graph                        | Plotly.js or radiotherapy analysis output |
+| Dose distribution overlays              | SlicerRT / appropriate RT visualisation   |
+
+**My recommendation:** create the eight essential diagrams first, then add the ERD, sequence diagram and experimental design figure. The most important scientific figures are the conceptual framework, image preprocessing, tumour segmentation, ADC habitat identification, BTV generation and radiotherapy simulation workflow. Those six diagrams explain the main research contribution from input MRI to the proposed dose-optimisation evaluation.
