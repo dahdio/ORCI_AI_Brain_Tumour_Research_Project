@@ -1,0 +1,88 @@
+# =============================================================================
+# AI-LATS Repository .gitignore
+# Rule: NEVER commit raw/processed medical imaging, model checkpoints, or secrets
+# =============================================================================
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*client_secret*.json
+*token*.json
+
+# Medical Imaging, Radiotherapy Binaries & Large Scientific Data
+*.nii
+*.nii.gz
+*.dcm
+*.ima
+*.mha
+*.mhd
+*.nrrd
+*.raw
+*.zraw
+*.mat
+*.npz
+*.npy
+*.b2nd
+*.pkl
+*.h5
+*.hdf5
+*.vtp
+*.vtk
+*.vti
+*.stl
+*.obj
+
+# Model Weights & Checkpoints
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+checkpoints/
+nnUNet_raw/
+nnUNet_preprocessed/
+nnUNet_results/
+
+# Local Data / Cache / Archives
+data/
+ailats_data/
+ailats_cache/
+*.tar
+*.tar.gz
+*.zip
+*.7z
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+node_modules/
+apps/web/dist/
+.pnpm-store/
+*.local
+.vite/
+
+# Notebooks Checkpoints
+.ipynb_checkpoints/
+
+# Logs & OS Artifacts
+*.log
+logs/
+.DS_Store
+Thumbs.db
+desktop.ini

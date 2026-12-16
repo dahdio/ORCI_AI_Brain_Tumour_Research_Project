@@ -1,0 +1,147 @@
+<mxfile host="app.diagrams.net" modified="2026-12-16T19:46:00.000Z" agent="AI-LATS Phase 1" version="24.7.17" type="device">
+  <diagram id="diag-02-architecture" name="02 Overall System Architecture">
+    <mxGraphModel dx="1654" dy="1080" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1100" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title" value="&lt;b style=&quot;font-size:20px&quot;&gt;Diagram 02 — Overall AI-LATS System Architecture (Rev 2.1.1)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#444444&quot;&gt;Five Architectural Layers Across Local Windows 11 Pro Workstation (Zero VMs), Google Drive 5 TB Archive, and Ephemeral Google Colab Batch Compute&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontFamily=Helvetica;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1594" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- ZONE 1: LOCAL WINDOWS 11 PRO CONTAINER -->
+        <mxCell id="z_win" value="&lt;b style=&quot;font-size:13px&quot;&gt;LOCAL WINDOWS 11 PRO WORKSTATION (i5-10210U · 16 GB RAM · Intel UHD · Zero Docker/WSL2/VMs)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="30" y="105" width="970" height="875" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 1: Presentation -->
+        <mxCell id="l1" value="&lt;b&gt;Layer 1 — Presentation&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;React · Vite · TypeScript · Tailwind CSS&lt;br&gt;Case Context · Readiness Badges · Research-Only Banner · Experiments &amp; Reports&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="60" y="150" width="910" height="78" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 2: Visualisation -->
+        <mxCell id="l2_cs" value="&lt;b&gt;Cornerstone3D&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Axial/Sagittal/Coronal MPR&lt;br&gt;Physical Linked Crosshairs&lt;br&gt;Mask &amp; BTV Overlays&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="60" y="255" width="285" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="l2_vtk" value="&lt;b&gt;VTK.js&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;3D Tumour &amp; BTV Surfaces&lt;br&gt;3D Isodose Volumes&lt;br&gt;Separate Display Meshes&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="372" y="255" width="285" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="l2_plotly" value="&lt;b&gt;Plotly.js&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;ADC Histograms (Q25/K-Means)&lt;br&gt;Paired Cumulative DVHs&lt;br&gt;TCP Sensitivity Bands &amp; CSV&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="685" y="255" width="285" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 3: Backend API (Process A) -->
+        <mxCell id="l3_api" value="&lt;b&gt;Layer 3 — FastAPI Backend (Process A: services/api/)&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• REST /api/v1 Endpoints · Pydantic v2 Contracts · OpenAPI → TypeScript&lt;br&gt;• Authenticated Artifact Retrieval Service (Local Cache → Drive API → HTTP Range)&lt;br&gt;• Colab Job Manifest Exporter &amp; Signed Idempotent Result Importer&lt;br&gt;• Governance Guard (Hard-Blocks institutional_restricted Cloud Export)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=2;fontFamily=Helvetica;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="395" width="470" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 4a: Local Worker (Process B) -->
+        <mxCell id="l4_worker" value="&lt;b&gt;Layer 4a — Local Python Worker (Process B: services/worker/)&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Custom redis-py Streams Consumer (XREADGROUP / XACK / XAUTOCLAIM)&lt;br&gt;• PostgreSQL Outbox Dispatcher · Job Leases &amp; Heartbeats&lt;br&gt;• Lightweight Tasks: Geometry QC, Small ADC/BTV, DVH/TCP, Reports&lt;br&gt;• No Heavy 3D GPU Training (Delegated to Colab Batch Runner)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=2;fontFamily=Helvetica;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="555" y="395" width="415" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- Shared Python Package -->
+        <mxCell id="shared_core" value="&lt;b&gt;Shared Python Core Package (packages/python/ailats_core/)&lt;/b&gt; — Domain Models · Geometry Assertions · SHA-256 Provenance · Storage Client · DB Repositories" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#475569;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="575" width="910" height="46" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 5: Local Infrastructure -->
+        <mxCell id="l5_pg" value="&lt;b&gt;Native PostgreSQL 19.0&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PGDATA: C:\Program Files\PostgreSQL\19\data&lt;br&gt;Authoritative Metadata · Transactional Outbox&lt;br&gt;Composite (case_id, artifact_id) FKs · JSONB&lt;br&gt;&lt;i&gt;Zero Medical Binaries Stored in DB&lt;/i&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="60" y="675" width="305" height="125" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l5_memurai" value="&lt;b&gt;Native Memurai Developer 4.3.2&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;localhost:6379 (Redis 7.2.4 API)&lt;br&gt;Redis Streams Dispatch &amp; Temp Cache Only&lt;br&gt;&lt;i&gt;Dev/Test Only (10-Day Uptime Limit);&lt;br&gt;Stage-2 Linux Swaps to Redis 7+&lt;/i&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="385" y="675" width="280" height="125" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l5_fcache" value="&lt;b&gt;Local Working &amp; Viewing Cache (F:\)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;F:\ailats_data\ (68.6 GB Free on F:\)&lt;br&gt;Active Pilot Cases (Bounded Budget)&lt;br&gt;LRU Viewing Cache for Cornerstone3D&lt;br&gt;SHA-256 Verified Against PostgreSQL&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="685" y="675" width="285" height="125" as="geometry" />
+        </mxCell>
+
+        <!-- External Desktop Inspection Tool -->
+        <mxCell id="slicer" value="&lt;b&gt;3D Slicer + SlicerRT (Independent Desktop QA)&lt;/b&gt; — Independent DICOM-RT Structure Alignment, Dose Overlay &amp; DVH Cross-Verification" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="845" width="910" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- Safety Note inside Windows Zone -->
+        <mxCell id="win_note" value="&lt;b&gt;Security &amp; Ethics Rule:&lt;/b&gt; OAuth tokens &amp; manifest HMAC/signing secrets live in Windows local secrets / Colab Secrets — never in Git or Drive folders." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontFamily=Helvetica;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="910" width="910" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- ZONE 2: GOOGLE DRIVE 5 TB ARCHIVE -->
+        <mxCell id="z_drive" value="&lt;b style=&quot;font-size:13px&quot;&gt;PERSISTENT CLOUD ARCHIVE — GOOGLE DRIVE (5 TB)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="105" width="564" height="335" as="geometry" />
+        </mxCell>
+        <mxCell id="drv_datasets" value="&lt;b&gt;/AI-LATS/datasets/&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;UCSF-PDGM (NIfTI + ADC Scales)&lt;br&gt;CFB-GBM v4 · Burdenko (if DUA allows)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1085" y="150" width="245" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="drv_nnunet" value="&lt;b&gt;/AI-LATS/nnunet/ &amp; checkpoints/&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Partitioned .tar Batches&lt;br&gt;Pinned Model Weights (.safetensors/.pth)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1355" y="150" width="245" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="drv_outputs" value="&lt;b&gt;/AI-LATS/predictions/ · adc/ · btv/ · rt/&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Immutable Derived Masks, Calibrated ADC,&lt;br&gt;BTVs, matRad Dose Grids &amp; Reports&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1085" y="245" width="245" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="drv_manifests" value="&lt;b&gt;/AI-LATS/manifests/ (Exchange)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Signed job_manifest.json (Outbox)&lt;br&gt;Signed result_manifest.json (Inbox)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1355" y="245" width="245" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="drv_note" value="&lt;i&gt;Application-level immutability: referenced by external_file_id + SHA-256. Never run random-I/O training directly over mounted Drive.&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#999999;fontFamily=Helvetica;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1085" y="345" width="515" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ZONE 3: GOOGLE COLAB BATCH RUNNER -->
+        <mxCell id="z_colab" value="&lt;b style=&quot;font-size:13px&quot;&gt;EPHEMERAL BATCH COMPUTE — GOOGLE COLAB (Google AI Pro)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555&quot;&gt;Disconnected Batch Runner (NOT permanently wired to local DB/Redis)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6B656;strokeWidth=2;dashed=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="510" width="564" height="470" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cb_gpu" value="&lt;b&gt;Colab GPU Runtime (T4 / L4 — Dynamic)&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Inspect !nvidia-smi, !df -h /content, !free -h&lt;br&gt;• Full Dataset Preprocessing &amp; Calibration&lt;br&gt;• MONAI Core 1.6.2 + Pinned nnU-Net V2 (E01)&lt;br&gt;• MONAI SegResNet Comparison (E02)&lt;br&gt;• Bulk 3D Inference &amp; Checkpoint Resume (--c)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=2;fontFamily=Helvetica;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1085" y="570" width="515" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cb_cpu" value="&lt;b&gt;Colab CPU Runtime (GNU Octave + matRad v3.2.3)&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Verify OS/Octave &amp; TG119 + IPOPT Gate&lt;br&gt;• Load Validated Python-Generated .mat (ct, cst)&lt;br&gt;• Paired Optimization: Plan A (Conv) vs. Plan B (SIB)&lt;br&gt;• Export 3D Physical Dose Grids (Gy), Logs &amp; Telemetry&lt;br&gt;• MATLAB Fallback Only If Octave/Indexing Blocked&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=2;fontFamily=Helvetica;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1085" y="735" width="515" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cb_scratch" value="&lt;b&gt;Temporary Colab VM Staging: /content/work/&lt;/b&gt; — Verify Input SHA-256 → Compute Locally → Verify &amp; Copy Outputs + Signed result_manifest.json Back to Drive" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1085" y="900" width="515" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Legend Bar -->
+        <mxCell id="leg_bar" value="&lt;b&gt;Colour Convention:&lt;/b&gt;  [Blue] Imaging &amp; UI Viewer  |  [Green] Backend, AI &amp; ADC  |  [Amber] BTV &amp; Radiotherapy  |  [Purple] Evaluation &amp; Manifests  |  [Grey] Storage, DB &amp; Queue  |  [Red] Security &amp; Governance Boundaries" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontFamily=Helvetica;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1010" width="1594" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="c_ui_api" value="HTTP REST / JSON / Range Streams" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#334155;fontFamily=Helvetica;fontSize=10;startArrow=classic;endArrow=classic;" edge="1" parent="1" source="l2_cs" target="l3_api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_api_core" value="Imports" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;strokeColor=#475569;fontFamily=Helvetica;fontSize=10;" edge="1" parent="1" source="l3_api" target="shared_core">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_wrk_core" value="Imports" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=1.5;strokeColor=#475569;fontFamily=Helvetica;fontSize=10;" edge="1" parent="1" source="l4_worker" target="shared_core">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_api_pg" value="Metadata + Outbox Tx" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#334155;fontFamily=Helvetica;fontSize=10;startArrow=classic;endArrow=classic;" edge="1" parent="1" source="shared_core" target="l5_pg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_wrk_mem" value="XADD / XREADGROUP / XACK" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#334155;fontFamily=Helvetica;fontSize=10;startArrow=classic;endArrow=classic;" edge="1" parent="1" source="shared_core" target="l5_memurai">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cache" value="Read / LRU Cache" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#334155;fontFamily=Helvetica;fontSize=10;startArrow=classic;endArrow=classic;" edge="1" parent="1" source="shared_core" target="l5_fcache">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_win_drive" value="Drive API (OAuth)&#xa;Artifacts + Signed Manifests" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2.5;strokeColor=#6C8EBF;fontFamily=Helvetica;fontSize=10;fontStyle=1;startArrow=classic;endArrow=classic;" edge="1" parent="1" source="z_win" target="z_drive">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="340" />
+              <mxPoint x="1030" y="272" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_drive_colab" value="Stage Inputs to /content/work/&#xa;Return Outputs + result_manifest.json" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2.5;strokeColor=#D6B656;fontFamily=Helvetica;fontSize=10;fontStyle=1;startArrow=classic;endArrow=classic;" edge="1" parent="1" source="z_drive" target="z_colab">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
