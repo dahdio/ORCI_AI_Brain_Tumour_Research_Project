@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1860" height="1193" viewBox="0 0 1860 1193">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+  </marker>
+</defs>
+<rect x="0" y="0" width="1860" height="1193" fill="#FFFFFF" />
+<rect x="30.0" y="20.0" width="1790.0" height="66.0" rx="2" ry="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+<text x="925.0" y="47.8" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;b style=&quot;font-size:20px&quot;&gt;Diagram 09 — AI-LATS PostgreSQL 19 Entity-Relationship Diagram (ERD)</text>
+<text x="925.0" y="62.4" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;span style=&quot;font-size:12px;color:#444444&quot;&gt;Crow&#x27;s-Foot Notation · 22 Authoritative Tables · Global vs. Case-Scoped Composite Foreign Keys (case_id, artifact_id) · Transactional Outbox · Zero Binaries in DB&lt;/span&gt;</text>
+<rect x="30.0" y="110.0" width="215.0" height="165.0" rx="2" ry="2" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2" />
+<text x="38.0" y="127.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">DATASETS&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)</text>
+<text x="38.0" y="141.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">UK name, version, doi</text>
+<text x="38.0" y="156.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">access_tier (CHECK)</text>
+<text x="38.0" y="170.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">license_id, policy_version</text>
+<text x="38.0" y="185.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">cloud_export_allowed (CHECK)</text>
+<text x="38.0" y="199.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">allowed_compute_locations</text>
+<text x="38.0" y="214.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">redistribution_allowed</text>
+<text x="38.0" y="228.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">approval_reference&lt;/font&gt;</text>
+<rect x="290.0" y="110.0" width="235.0" height="165.0" rx="2" ry="2" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2" />
+<text x="298.0" y="127.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">SUBJECTS&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)</text>
+<text x="298.0" y="141.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK dataset_id</text>
+<text x="298.0" y="156.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">UK (dataset_id, external_subject_id)</text>
+<text x="298.0" y="170.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">age_years, sex</text>
+<text x="298.0" y="185.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">diagnosis, who_grade</text>
+<text x="298.0" y="199.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">idh_status</text>
+<text x="298.0" y="214.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">metadata_jsonb&lt;/font&gt;</text>
+<rect x="575.0" y="110.0" width="265.0" height="165.0" rx="2" ry="2" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2.5" />
+<text x="583.0" y="127.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">CASES (Subject + Timepoint)&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)</text>
+<text x="583.0" y="141.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK subject_id</text>
+<text x="583.0" y="156.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">UK case_code</text>
+<text x="583.0" y="170.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">UK (subject_id, timepoint_label)</text>
+<text x="583.0" y="185.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">treatment_status, inclusion_status</text>
+<text x="583.0" y="199.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">segmentation_ready · adc_ready</text>
+<text x="583.0" y="214.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">dose_inspection_ready · rt_reopt_ready</text>
+<text x="583.0" y="228.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">clinical_plan_reconstruction_ready&lt;/font&gt;</text>
+<rect x="910.0" y="110.0" width="265.0" height="175.0" rx="2" ry="2" fill="#F5F5F5" stroke="#333333" stroke-width="2.5" />
+<text x="918.0" y="127.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">ARTIFACTS (Immutable Hub)&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)</text>
+<text x="918.0" y="141.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">scope (&#x27;case&#x27; | &#x27;global&#x27;) CHECK</text>
+<text x="918.0" y="156.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK case_id (NULL iff global)</text>
+<text x="918.0" y="170.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">UK (case_id, id) [Composite Target]</text>
+<text x="918.0" y="185.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">storage_provider, storage_key</text>
+<text x="918.0" y="199.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">external_file_id, sha256 (64)</text>
+<text x="918.0" y="214.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">is_immutable (Trigger Guard)</text>
+<text x="918.0" y="228.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK created_by_job_id&lt;/font&gt;</text>
+<rect x="1220.0" y="110.0" width="210.0" height="165.0" rx="2" ry="2" fill="#F5F5F5" stroke="#666666" stroke-width="2" />
+<text x="1228.0" y="127.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">ARTIFACT_LINEAGE&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)</text>
+<text x="1228.0" y="141.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK parent_artifact_id</text>
+<text x="1228.0" y="156.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK child_artifact_id</text>
+<text x="1228.0" y="170.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK case_id (nullable)</text>
+<text x="1228.0" y="185.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">relationship_type</text>
+<text x="1228.0" y="199.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">transform_metadata_jsonb</text>
+<text x="1228.0" y="214.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">CHECK parent &lt;&gt; child&lt;/font&gt;</text>
+<rect x="1475.0" y="110.0" width="200.0" height="185.0" rx="2" ry="2" fill="#F5F5F5" stroke="#666666" stroke-width="2" />
+<text x="1483.0" y="127.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">JOBS (Durable Truth)&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)</text>
+<text x="1483.0" y="141.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK case_id, experiment_id</text>
+<text x="1483.0" y="156.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">job_type, execution_mode</text>
+<text x="1483.0" y="170.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">status, stage, progress_pct</text>
+<text x="1483.0" y="185.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">UK idempotency_key</text>
+<text x="1483.0" y="199.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">attempt_number, max_attempts</text>
+<text x="1483.0" y="214.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">worker_id, lease_expires_at</text>
+<text x="1483.0" y="228.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">manifest_sha256, config_hash</text>
+<text x="1483.0" y="243.2" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">compute_environment_jsonb&lt;/font&gt;</text>
+<rect x="1700.0" y="110.0" width="120.0" height="165.0" rx="2" ry="2" fill="#F5F5F5" stroke="#666666" stroke-width="2" />
+<text x="1708.0" y="127.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">JOB_OUTBOX&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)</text>
+<text x="1708.0" y="141.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK job_id</text>
+<text x="1708.0" y="156.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">stream_name</text>
+<text x="1708.0" y="170.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">payload_jsonb</text>
+<text x="1708.0" y="185.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">status (pending|dispatched)</text>
+<text x="1708.0" y="199.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">redis_message_id</text>
+<text x="1708.0" y="214.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">dispatch_attempts&lt;/font&gt;</text>
+<rect x="30.0" y="340.0" width="240.0" height="125.0" rx="2" ry="2" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.5" />
+<text x="38.0" y="357.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">IMAGING_SERIES&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)</text>
+<text x="38.0" y="371.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK case_id</text>
+<text x="38.0" y="386.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">modality (T1/T1ce/T2/FLAIR/ADC/CT/RT...)</text>
+<text x="38.0" y="400.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">source_format (nifti|dicom|dicom_rt)</text>
+<text x="38.0" y="415.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">series_uid, qc_status&lt;/font&gt;</text>
+<rect x="30.0" y="495.0" width="240.0" height="130.0" rx="2" ry="2" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.5" />
+<text x="38.0" y="512.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">IMAGE_FILES&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)</text>
+<text x="38.0" y="526.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK case_id, series_id</text>
+<text x="38.0" y="541.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">CFK (case_id, artifact_id)</text>
+<text x="38.0" y="555.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">shape, spacing_mm, orientation</text>
+<text x="38.0" y="570.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">affine_4x4_jsonb, physical_units&lt;/font&gt;</text>
+<rect x="30.0" y="655.0" width="265.0" height="145.0" rx="2" ry="2" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.5" />
+<text x="38.0" y="672.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">ADC_CALIBRATIONS&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id</text>
+<text x="38.0" y="686.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">CFK (case_id, raw_adc_artifact_id)</text>
+<text x="38.0" y="701.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">CFK (case_id, calibrated_adc_artifact_id)</text>
+<text x="38.0" y="715.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK scale_source_artifact_id (global)</text>
+<text x="38.0" y="730.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">scale_factor, adc_unit (&#x27;mm2/s&#x27;)</text>
+<text x="38.0" y="744.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">calibration_status, finite_voxel_fraction&lt;/font&gt;</text>
+<rect x="335.0" y="340.0" width="240.0" height="145.0" rx="2" ry="2" fill="#D5E8D4" stroke="#82B366" stroke-width="1.5" />
+<text x="343.0" y="357.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">MODEL_VERSIONS&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)</text>
+<text x="343.0" y="371.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">UK (name, version)</text>
+<text x="343.0" y="386.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">architecture (nnunet_v2|segresnet)</text>
+<text x="343.0" y="400.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK checkpoint_artifact_id (global)</text>
+<text x="343.0" y="415.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">checkpoint_sha256, git_commit</text>
+<text x="343.0" y="429.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">channel_order, label_dictionary&lt;/font&gt;</text>
+<rect x="335.0" y="515.0" width="240.0" height="135.0" rx="2" ry="2" fill="#D5E8D4" stroke="#82B366" stroke-width="1.5" />
+<text x="343.0" y="532.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">SEGMENTATIONS&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id</text>
+<text x="343.0" y="546.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">CFK (case_id, artifact_id)</text>
+<text x="343.0" y="561.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">source_type (ref|ai|expert)</text>
+<text x="343.0" y="575.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK parent_segmentation_id</text>
+<text x="343.0" y="590.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">review_status, version_number&lt;/font&gt;</text>
+<rect x="335.0" y="680.0" width="240.0" height="115.0" rx="2" ry="2" fill="#D5E8D4" stroke="#82B366" stroke-width="1.5" />
+<text x="343.0" y="697.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">SEGMENTATION_RUNS&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id</text>
+<text x="343.0" y="711.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK model_version_id, job_id</text>
+<text x="343.0" y="726.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK output_segmentation_id</text>
+<text x="343.0" y="740.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">metrics_jsonb, qc_status&lt;/font&gt;</text>
+<rect x="335.0" y="825.0" width="240.0" height="90.0" rx="2" ry="2" fill="#D5E8D4" stroke="#82B366" stroke-width="1.5" />
+<text x="343.0" y="842.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">SEGMENTATION_RUN_INPUTS&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK (segmentation_run_id, artifact_id)</text>
+<text x="343.0" y="856.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">CFK (case_id, artifact_id)</text>
+<text x="343.0" y="871.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">channel_index, modality&lt;/font&gt;</text>
+<rect x="625.0" y="340.0" width="265.0" height="155.0" rx="2" ry="2" fill="#D5E8D4" stroke="#82B366" stroke-width="1.5" />
+<text x="633.0" y="357.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">ADC_ANALYSES&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id, job_id</text>
+<text x="633.0" y="371.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK segmentation_id</text>
+<text x="633.0" y="386.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">CFK (case_id, calibrated_adc_artifact_id)</text>
+<text x="633.0" y="400.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">domain_mask_type (WT|TC|ET|nec_excl)</text>
+<text x="633.0" y="415.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">method (percentile_threshold|kmeans)</text>
+<text x="633.0" y="429.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">parameters_jsonb, summary_stats_jsonb&lt;/font&gt;</text>
+<rect x="625.0" y="530.0" width="265.0" height="145.0" rx="2" ry="2" fill="#D5E8D4" stroke="#82B366" stroke-width="1.5" />
+<text x="633.0" y="547.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">HABITAT_RESULTS&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id</text>
+<text x="633.0" y="561.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK adc_analysis_id</text>
+<text x="633.0" y="576.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">habitat_class (low|inter|high_adc)</text>
+<text x="633.0" y="590.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">CFK (case_id, mask_artifact_id)</text>
+<text x="633.0" y="605.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">voxel_count, volume_cm3</text>
+<text x="633.0" y="619.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">mean/median/iqr_adc_mm2s&lt;/font&gt;</text>
+<rect x="625.0" y="710.0" width="265.0" height="155.0" rx="2" ry="2" fill="#FFF2CC" stroke="#D6B656" stroke-width="2" />
+<text x="633.0" y="727.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">BTV_RESULTS&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id</text>
+<text x="633.0" y="741.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK adc_analysis_id, source_segmentation_id</text>
+<text x="633.0" y="756.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">CFK (case_id, pre_filter_artifact_id)</text>
+<text x="633.0" y="770.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">CFK (case_id, post_filter_artifact_id)</text>
+<text x="633.0" y="785.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">pre/post_filter_volume_cm3</text>
+<text x="633.0" y="799.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">containment_passed, evidence_label&lt;/font&gt;</text>
+<rect x="945.0" y="340.0" width="275.0" height="155.0" rx="2" ry="2" fill="#FFF2CC" stroke="#D6B656" stroke-width="2" />
+<text x="953.0" y="357.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">RT_STUDIES&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id</text>
+<text x="953.0" y="371.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">track (e04a_matched|e04b_synth|tg119)</text>
+<text x="953.0" y="386.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">CFK (case_id, planning_ct_artifact_id)</text>
+<text x="953.0" y="400.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">CFK (case_id, rtstruct_artifact_id)</text>
+<text x="953.0" y="415.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">CFK (case_id, clinical_rtdose_artifact_id)</text>
+<text x="953.0" y="429.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">eligibility_status&lt;/font&gt;</text>
+<rect x="945.0" y="530.0" width="275.0" height="150.0" rx="2" ry="2" fill="#FFF2CC" stroke="#D6B656" stroke-width="2" />
+<text x="953.0" y="547.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">RT_PLANS&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id, rt_study_id</text>
+<text x="953.0" y="561.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK job_id, btv_result_id</text>
+<text x="953.0" y="576.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">plan_type (clinical|plan_a|plan_b)</text>
+<text x="953.0" y="590.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">engine_name, engine_version</text>
+<text x="953.0" y="605.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">prescription_gy, boost_gy, fractions</text>
+<text x="953.0" y="619.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">feasibility_status, is_stale&lt;/font&gt;</text>
+<rect x="945.0" y="715.0" width="275.0" height="150.0" rx="2" ry="2" fill="#FFF2CC" stroke="#D6B656" stroke-width="2" />
+<text x="953.0" y="732.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">DOSE_RESULTS&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID) · FK case_id, rt_plan_id</text>
+<text x="953.0" y="746.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">CFK (case_id, dose_grid_artifact_id)</text>
+<text x="953.0" y="761.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">dvh_jsonb, target_metrics_jsonb</text>
+<text x="953.0" y="775.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">oar_constraints_status_jsonb</text>
+<text x="953.0" y="790.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">tcp_estimates_jsonb, ntcp_estimates_jsonb</text>
+<text x="953.0" y="804.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">slicerrt_cross_checked&lt;/font&gt;</text>
+<rect x="1285.0" y="340.0" width="250.0" height="155.0" rx="2" ry="2" fill="#E1D5E7" stroke="#9673A6" stroke-width="2" />
+<text x="1293.0" y="357.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">EXPERIMENTS&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)</text>
+<text x="1293.0" y="371.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">code (E01|E02|E03|E04a|E04b|PILOT)</text>
+<text x="1293.0" y="386.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">name, status</text>
+<text x="1293.0" y="400.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK dataset_id</text>
+<text x="1293.0" y="415.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">split_manifest_sha256</text>
+<text x="1293.0" y="429.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">config_jsonb, git_commit&lt;/font&gt;</text>
+<rect x="1285.0" y="545.0" width="250.0" height="145.0" rx="2" ry="2" fill="#E1D5E7" stroke="#9673A6" stroke-width="2" />
+<text x="1293.0" y="562.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">EVALUATION_RESULTS&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;PK id (UUID)</text>
+<text x="1293.0" y="576.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK experiment_id</text>
+<text x="1293.0" y="591.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FK case_id (nullable for cohort)</text>
+<text x="1293.0" y="605.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">metric_group</text>
+<text x="1293.0" y="620.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">reference_standard (CHECK)</text>
+<text x="1293.0" y="634.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">metrics_jsonb&lt;/font&gt;</text>
+<rect x="30.0" y="965.0" width="1790.0" height="125.0" rx="8" ry="8" fill="#F8CECC" stroke="#B85450" stroke-width="2" />
+<text x="42.0" y="1007.8" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Database-Enforced Scientific &amp; Security Invariants (PostgreSQL 19)&lt;hr&gt;&lt;font style=&quot;font-size:10.5px&quot;&gt;1. Cross-Case Contamination Impossible: All 13 case-scoped artifact links use composite FK &lt;code&gt;(case_id, artifact_id) → artifacts(case_id, id)&lt;/code&gt;.</text>
+<text x="42.0" y="1022.3" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">2. Artifact Immutability Trigger: &lt;code&gt;trg_artifacts_immutable&lt;/code&gt; rejects any UPDATE to &lt;code&gt;sha256&lt;/code&gt;, &lt;code&gt;storage_key&lt;/code&gt;, &lt;code&gt;external_file_id&lt;/code&gt;, &lt;code&gt;case_id&lt;/code&gt;, or &lt;code&gt;scope&lt;/code&gt;.</text>
+<text x="42.0" y="1036.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">3. Cloud-Export Governance Check: &lt;code&gt;ck_datasets_no_cloud_export_restricted&lt;/code&gt; blocks &lt;code&gt;institutional_restricted&lt;/code&gt; datasets from cloud export.</text>
+<text x="42.0" y="1051.4" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">4. Global vs. Case Scope: Model checkpoints &amp; scale tables use &lt;code&gt;scope=&#x27;global&#x27;, case_id IS NULL&lt;/code&gt;; imaging &amp; masks require &lt;code&gt;scope=&#x27;case&#x27;, case_id IS NOT NULL&lt;/code&gt;.&lt;/font&gt;</text>
+<rect x="30.0" y="1115.0" width="1790.0" height="38.0" rx="8" ry="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+<text x="925.0" y="1136.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Notation:  PK = Primary Key · FK = Foreign Key · UK = Unique Constraint · CFK = Composite FK (case_id, artifact_id) · Crow&#x27;s-foot arrows show 1-to-many / 0-to-many cardinality.</text>
+<path d="M 245.0 192.5 L 267.5 192.5 L 267.5 192.5 L 290.0 192.5" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)" />
+<text x="267.5" y="187.5" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">1 : N</text>
+<path d="M 525.0 192.5 L 550.0 192.5 L 550.0 192.5 L 575.0 192.5" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)" />
+<text x="550.0" y="187.5" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">1 : N</text>
+<path d="M 840.0 192.5 L 875.0 192.5 L 875.0 197.5 L 910.0 197.5" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)" />
+<text x="875.0" y="190.0" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">0..1 : N</text>
+<path d="M 1175.0 197.5 L 1197.5 197.5 L 1197.5 192.5 L 1220.0 192.5" fill="none" stroke="#666666" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="1197.5" y="190.0" fill="#666666" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">parent/child</text>
+<path d="M 1675.0 202.5 L 1687.5 202.5 L 1687.5 192.5 L 1700.0 192.5" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)" />
+<text x="1687.5" y="192.5" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">1 : N</text>
+<path d="M 150.0 465.0 L 150.0 480.0 L 150.0 480.0 L 150.0 495.0" fill="none" stroke="#6C8EBF" stroke-width="1.5" marker-end="url(#arrow)" />
+<path d="M 455.0 485.0 L 455.0 582.5 L 455.0 582.5 L 455.0 680.0" fill="none" stroke="#82B366" stroke-width="1.5" marker-end="url(#arrow)" />
+<path d="M 455.0 650.0 L 455.0 665.0 L 455.0 665.0 L 455.0 680.0" fill="none" stroke="#82B366" stroke-width="1.5" marker-end="url(#arrow)" />
+<path d="M 455.0 795.0 L 455.0 810.0 L 455.0 810.0 L 455.0 825.0" fill="none" stroke="#82B366" stroke-width="1.5" marker-end="url(#arrow)" />
+<path d="M 575.0 582.5 L 600.0 582.5 L 600.0 417.5 L 625.0 417.5" fill="none" stroke="#82B366" stroke-width="1.5" marker-end="url(#arrow)" />
+<path d="M 757.5 495.0 L 757.5 512.5 L 757.5 512.5 L 757.5 530.0" fill="none" stroke="#82B366" stroke-width="1.5" marker-end="url(#arrow)" />
+<path d="M 757.5 495.0 L 757.5 602.5 L 757.5 602.5 L 757.5 710.0" fill="none" stroke="#D6B656" stroke-width="1.5" marker-end="url(#arrow)" />
+<path d="M 890.0 787.5 L 917.5 787.5 L 917.5 605.0 L 945.0 605.0" fill="none" stroke="#D6B656" stroke-width="1.5" marker-end="url(#arrow)" />
+<path d="M 1082.5 495.0 L 1082.5 512.5 L 1082.5 512.5 L 1082.5 530.0" fill="none" stroke="#D6B656" stroke-width="1.5" marker-end="url(#arrow)" />
+<path d="M 1082.5 680.0 L 1082.5 697.5 L 1082.5 697.5 L 1082.5 715.0" fill="none" stroke="#D6B656" stroke-width="1.5" marker-end="url(#arrow)" />
+<path d="M 1410.0 495.0 L 1410.0 520.0 L 1410.0 520.0 L 1410.0 545.0" fill="none" stroke="#9673A6" stroke-width="1.5" marker-end="url(#arrow)" />
+</svg>

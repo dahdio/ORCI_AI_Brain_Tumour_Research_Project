@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1144" viewBox="0 0 1760 1144">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+  </marker>
+</defs>
+<rect x="0" y="0" width="1760" height="1144" fill="#FFFFFF" />
+<rect x="30.0" y="20.0" width="1690.0" height="66.0" rx="2" ry="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+<text x="875.0" y="47.8" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;b style=&quot;font-size:20px&quot;&gt;Diagram 10 — AI-LATS Dual-Flow Background Job Execution Sequence</text>
+<text x="875.0" y="62.4" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;span style=&quot;font-size:12px;color:#444444&quot;&gt;Flow A: Local Windows Outbox + Memurai Redis Streams Worker | Flow B: Authenticated Google Colab Batch Runner via Signed Manifests&lt;/span&gt;</text>
+<rect x="40.0" y="105.0" width="120.0" height="44.0" rx="8" ry="8" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2" />
+<text x="100.0" y="129.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Researcher</text>
+<rect x="215.0" y="105.0" width="130.0" height="44.0" rx="8" ry="8" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2" />
+<text x="280.0" y="129.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">React UI</text>
+<rect x="405.0" y="105.0" width="140.0" height="44.0" rx="8" ry="8" fill="#D5E8D4" stroke="#82B366" stroke-width="2" />
+<text x="475.0" y="129.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">FastAPI</text>
+<rect x="610.0" y="105.0" width="150.0" height="44.0" rx="8" ry="8" fill="#F5F5F5" stroke="#666666" stroke-width="2" />
+<text x="685.0" y="121.8" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">PostgreSQL 19</text>
+<text x="685.0" y="136.3" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">(+ Outbox)</text>
+<rect x="830.0" y="105.0" width="155.0" height="44.0" rx="8" ry="8" fill="#F5F5F5" stroke="#666666" stroke-width="2" />
+<text x="907.5" y="121.8" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Memurai 4.3.2</text>
+<text x="907.5" y="136.3" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">(Redis Streams)</text>
+<rect x="1055.0" y="105.0" width="145.0" height="44.0" rx="8" ry="8" fill="#D5E8D4" stroke="#82B366" stroke-width="2" />
+<text x="1127.5" y="121.8" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Local Worker</text>
+<text x="1127.5" y="136.3" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">(Windows)</text>
+<rect x="1275.0" y="105.0" width="165.0" height="44.0" rx="8" ry="8" fill="#F5F5F5" stroke="#666666" stroke-width="2" />
+<text x="1357.5" y="121.8" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">File Storage</text>
+<text x="1357.5" y="136.3" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">(Drive / F:\ Cache)</text>
+<rect x="1515.0" y="105.0" width="180.0" height="44.0" rx="8" ry="8" fill="#FFF2CC" stroke="#D6B656" stroke-width="2" />
+<text x="1605.0" y="121.8" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Colab Batch Runner</text>
+<text x="1605.0" y="136.3" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">(/content/work)</text>
+<rect x="30.0" y="170.0" width="1420.0" height="425.0" rx="2" ry="2" fill="none" stroke="#82B366" stroke-width="2" />
+<text x="40.0" y="187.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FLOW A — Local Lightweight Job (execution_mode = local_redis · Transactional Outbox + Memurai Streams)</text>
+<rect x="30.0" y="615.0" width="1690.0" height="425.0" rx="2" ry="2" fill="none" stroke="#D6B656" stroke-width="2" />
+<text x="40.0" y="632.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">FLOW B — Heavy Colab Batch Job (execution_mode = colab_batch · GPU nnU-Net / CPU Octave matRad · Signed Manifest Bridge)</text>
+<rect x="1485.0" y="795.0" width="225.0" height="58.0" rx="8" ry="8" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.5" />
+<text x="1597.5" y="819.3" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">5. Execute nnU-Net / SegResNet / Octave matRad</text>
+<text x="1597.5" y="832.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Record GPU/CPU/VRAM/Versions + Sign result_manifest.json</text>
+<rect x="30.0" y="1060.0" width="1690.0" height="44.0" rx="8" ry="8" fill="#F8CECC" stroke="#B85450" stroke-width="1.5" />
+<text x="875.0" y="1084.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">Failure &amp; Crash Recovery Guarantee: If Memurai restarts or a Local Worker crashes mid-job, &lt;code&gt;XAUTOCLAIM&lt;/code&gt; + PostgreSQL lease-expiry reconciliation re-queues unfinished jobs up to &lt;code&gt;max_attempts&lt;/code&gt; before marking a terminal failure state. Duplicate deliveries or result replays are safely idempotent.</text>
+</svg>

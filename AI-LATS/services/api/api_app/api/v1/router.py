@@ -12,6 +12,7 @@ from api_app.api.v1.endpoints import (
     health,
     jobs,
     radiotherapy,
+    reports,
     segmentation,
     workstation,
 )
@@ -26,5 +27,6 @@ api_v1_router.include_router(adc_btv.router)
 api_v1_router.include_router(radiotherapy.router)
 api_v1_router.include_router(comparison.router)
 api_v1_router.include_router(audit.router)
+api_v1_router.include_router(reports.router)
 api_v1_router.include_router(segmentation.router)
 api_v1_router.include_router(workstation.router)

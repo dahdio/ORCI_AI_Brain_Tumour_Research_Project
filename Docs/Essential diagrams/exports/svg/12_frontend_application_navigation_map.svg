@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="904" viewBox="0 0 1660 904">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+  </marker>
+</defs>
+<rect x="0" y="0" width="1660" height="904" fill="#FFFFFF" />
+<rect x="30.0" y="20.0" width="1590.0" height="58.0" rx="8" ry="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+<text x="825.0" y="42.0" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="15.0" font-weight="700" text-anchor="middle">Diagram 12 — AI-LATS Frontend Application Navigation &amp; Module Map (React + Vite + TypeScript + Cornerstone3D)</text>
+<text x="825.0" y="61.8" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="15.0" font-weight="400" text-anchor="middle">Soft UI + Restrained Neumorphism Shell • Persistent Case Context &amp; 8-Stage Scientific Workflow Gating • Not for Clinical Use</text>
+<rect x="170.0" y="100.0" width="1310.0" height="72.0" rx="8" ry="8" fill="#D5E8D4" stroke="#166534" stroke-width="1.5" />
+<text x="825.0" y="122.4" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="700" text-anchor="middle">AI-LATS Medical Imaging Research Workstation (AppShell)</text>
+<text x="825.0" y="138.3" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="400" text-anchor="middle">• Persistent Non-Clinical Research Disclaimer Banner • Top Header (Active Pilot Switcher + Live PG19 / Memurai Health)</text>
+<text x="825.0" y="154.1" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="400" text-anchor="middle">• Persistent Case Context Header (Case ID · Dataset · Timepoint · 5 Readiness Badges · 8-Stage Scientific Workflow Stepper)</text>
+<rect x="40.0" y="210.0" width="320.0" height="310.0" rx="8" ry="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.5" />
+<rect x="40.0" y="210.0" width="320.0" height="28.0" rx="8" ry="8" fill="#1E40AF" fill-opacity="0.12" stroke="#1E40AF" stroke-width="1" />
+<text x="200.0" y="228.2" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="700" text-anchor="middle">1. Core Workspace</text>
+<rect x="55.0" y="250.0" width="290.0" height="80.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="63.0" y="263.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Page 01 — Dashboard (/)</text>
+<text x="63.0" y="277.6" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Live PostgreSQL summary cards</text>
+<text x="63.0" y="292.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• E01–E04 pipeline overview</text>
+<text x="63.0" y="306.6" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Verified 10-case pilot quick-launch</text>
+<text x="63.0" y="321.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Local services &amp; cache health</text>
+<rect x="55.0" y="340.0" width="290.0" height="74.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="63.0" y="357.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Page 02 — Research Cases (/cases)</text>
+<text x="63.0" y="371.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Filterable 765-case worklist</text>
+<text x="63.0" y="386.4" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Search, dataset, CLAIM exclusions</text>
+<text x="63.0" y="400.9" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• 5 independent readiness filters</text>
+<rect x="55.0" y="424.0" width="290.0" height="80.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="63.0" y="444.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Page 03 — Case Overview (/cases/:id)</text>
+<text x="63.0" y="458.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Pathology &amp; readiness flags</text>
+<text x="63.0" y="473.4" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Imaging series &amp; physical geometry</text>
+<text x="63.0" y="487.9" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Artifact lineage &amp; provenance</text>
+<rect x="390.0" y="210.0" width="540.0" height="535.0" rx="8" ry="8" fill="#F0FDF4" stroke="#166534" stroke-width="1.5" />
+<rect x="390.0" y="210.0" width="540.0" height="28.0" rx="8" ry="8" fill="#166534" fill-opacity="0.12" stroke="#166534" stroke-width="1" />
+<text x="660.0" y="228.2" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="700" text-anchor="middle">2. Case-Centred Scientific Workspaces (Gated by Workflow Stepper)</text>
+<rect x="408.0" y="250.0" width="504.0" height="106.0" rx="8" ry="8" fill="#D5E8D4" stroke="#166534" stroke-width="1.5" />
+<text x="418.0" y="268.8" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">Page 04 — Imaging Workstation (/imaging) [Milestone 1 Signature]</text>
+<text x="418.0" y="283.3" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Dark canvas (#070D14) • Synchronized Axial / Coronal / Sagittal MPR</text>
+<text x="418.0" y="297.8" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Canonical 4×4 affine → Radiological RAS (Zero L/R inversion)</text>
+<text x="418.0" y="312.4" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Lazy sequence browser (T1, T1ce, T2, FLAIR, Calibrated ADC)</text>
+<text x="418.0" y="326.9" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Discrete reference mask overlays • 1-click Asymmetric Phantom QC</text>
+<text x="418.0" y="341.4" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Cornerstone3D 256 MB cap &amp; strict WebGL disposal on unmount</text>
+<rect x="408.0" y="368.0" width="504.0" height="66.0" rx="8" ry="8" fill="#D5E8D4" stroke="#166534" stroke-width="1.5" />
+<text x="418.0" y="388.6" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Page 05 — AI Segmentation Workspace (/segmentation) [E01 / E02]</text>
+<text x="418.0" y="403.1" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• nnU-Net V2 vs MONAI SegResNet vs Reference Mask overlays</text>
+<text x="418.0" y="417.6" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Case metrics (WT/TC/ET Dice, HD95) &amp; reviewer provenance (Phase 5)</text>
+<rect x="408.0" y="446.0" width="504.0" height="66.0" rx="8" ry="8" fill="#D5E8D4" stroke="#166534" stroke-width="1.5" />
+<text x="418.0" y="466.6" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Page 06 — ADC Habitat Analysis (/adc-analysis) [E03]</text>
+<text x="418.0" y="481.1" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Calibrated physical ADC (mm²/s) histogram • Q25 vs 3-cluster K-means</text>
+<text x="418.0" y="495.6" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Explicit tumour domain &amp; inter-method agreement (Phase 6)</text>
+<rect x="408.0" y="524.0" width="504.0" height="66.0" rx="8" ry="8" fill="#FFF2CC" stroke="#B45309" stroke-width="1.5" />
+<text x="418.0" y="544.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Page 07 — Candidate BTV Review (/btv) [E03 Output]</text>
+<text x="418.0" y="559.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Imaging-derived BTV (Tumour ∩ Low-ADC) + VTK.js 3D view</text>
+<text x="418.0" y="573.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Spatial containment validation &amp; component filtering (Phase 6)</text>
+<rect x="408.0" y="602.0" width="504.0" height="62.0" rx="8" ry="8" fill="#FFF2CC" stroke="#B45309" stroke-width="1.5" />
+<text x="418.0" y="620.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Pages 10–12 — Radiotherapy Eligibility, Setup &amp; Monitor (/radiotherapy) [E04]</text>
+<text x="418.0" y="635.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Independent readiness gate (CT, OARs, MRI-CT reg, BTV)</text>
+<text x="418.0" y="649.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Paired Plan A vs Plan B matRad v3.2.3 Colab CPU job setup (Phase 7)</text>
+<rect x="408.0" y="674.0" width="504.0" height="58.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="418.0" y="690.6" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Page 13 — Plan Comparison (/comparison) [E04 Evaluation]</text>
+<text x="418.0" y="705.1" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• 3-entity separation: Clinical RTDOSE Ref | matRad Plan A | Plan B</text>
+<text x="418.0" y="719.6" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Plotly.js DVHs, OAR PASS/FAIL constraints, LQ/Poisson ΔTCP (Phase 8)</text>
+<rect x="960.0" y="210.0" width="330.0" height="450.0" rx="8" ry="8" fill="#FAF5FF" stroke="#6B21A8" stroke-width="1.5" />
+<rect x="960.0" y="210.0" width="330.0" height="28.0" rx="8" ry="8" fill="#6B21A8" fill-opacity="0.12" stroke="#6B21A8" stroke-width="1" />
+<text x="1125.0" y="228.2" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="700" text-anchor="middle">3. Research Management</text>
+<rect x="975.0" y="250.0" width="300.0" height="74.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="983.0" y="267.3" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Pages 08–09 — Cohorts &amp; Data (/cohorts)</text>
+<text x="983.0" y="281.8" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• UCSF-PDGM v5 CLAIM flow (368 GBM)</text>
+<text x="983.0" y="296.4" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• CFB-GBM v4 264-patient T0 matrix</text>
+<text x="983.0" y="310.9" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Cloud-export governance locks</text>
+<rect x="975.0" y="336.0" width="300.0" height="68.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="983.0" y="357.6" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Page 14 — Experiments (/experiments)</text>
+<text x="983.0" y="372.1" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Immutable E01–E04 configs &amp; splits</text>
+<text x="983.0" y="386.6" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Git commit &amp; compute provenance</text>
+<rect x="975.0" y="416.0" width="300.0" height="68.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="983.0" y="437.6" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Page 15 — Model Registry (/models)</text>
+<text x="983.0" y="452.1" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Pinned MONAI 1.6.2 / nnU-Net 2.8.1</text>
+<text x="983.0" y="466.6" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Checkpoint SHA-256 &amp; training curves</text>
+<rect x="975.0" y="496.0" width="300.0" height="68.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="983.0" y="517.6" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Page 16 — Jobs &amp; Compute (/jobs)</text>
+<text x="983.0" y="532.1" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Local Memurai Streams worker queue</text>
+<text x="983.0" y="546.6" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Colab HMAC manifest export/import</text>
+<rect x="975.0" y="576.0" width="300.0" height="68.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="983.0" y="597.6" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Page 17 — Reports (/reports)</text>
+<text x="983.0" y="612.1" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Reproducible PDF &amp; JSON dossiers</text>
+<text x="983.0" y="626.6" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Embedded DOIs, SHA-256 &amp; disclaimer</text>
+<rect x="1320.0" y="210.0" width="290.0" height="310.0" rx="8" ry="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5" />
+<rect x="1320.0" y="210.0" width="290.0" height="28.0" rx="8" ry="8" fill="#475569" fill-opacity="0.12" stroke="#475569" stroke-width="1" />
+<text x="1465.0" y="228.2" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="700" text-anchor="middle">4. System &amp; Safety</text>
+<rect x="1335.0" y="250.0" width="260.0" height="106.0" rx="8" ry="8" fill="#F5F5F5" stroke="#475569" stroke-width="1.5" />
+<text x="1343.0" y="276.1" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Page 18 — Settings &amp; Audit (/settings)</text>
+<text x="1343.0" y="290.6" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• PostgreSQL 19 &amp; Memurai health</text>
+<text x="1343.0" y="305.1" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Bounded viewing cache LRU stats</text>
+<text x="1343.0" y="319.6" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• COOP/COEP header evaluation</text>
+<text x="1343.0" y="334.1" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Governance locks (no plaintext secrets)</text>
+<rect x="1335.0" y="370.0" width="260.0" height="130.0" rx="8" ry="8" fill="#F8CECC" stroke="#B91C1C" stroke-width="1.5" />
+<text x="1343.0" y="400.8" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Honest Blocked-State Contract</text>
+<text x="1343.0" y="415.3" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">Every gated page MUST state:</text>
+<text x="1343.0" y="429.8" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">1. Requirement failed</text>
+<text x="1343.0" y="444.4" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">2. Artifact / metadata cause</text>
+<text x="1343.0" y="458.9" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">3. Resolution action</text>
+<text x="1343.0" y="473.4" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">(Never fabricates 0s or fake passes)</text>
+<rect x="40.0" y="790.0" width="1570.0" height="74.0" rx="8" ry="8" fill="#F5F5F5" stroke="#475569" stroke-width="1.5" />
+<text x="52.0" y="814.6" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">Shared Frontend Modules &amp; FastAPI v1 Backend Integration</text>
+<text x="52.0" y="829.1" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• src/api/client.ts + src/types/api.generated.ts (25 OpenAPI TypeScript interfaces) • src/context/CaseContext.tsx (persistent active case state)</text>
+<text x="52.0" y="843.6" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• src/viewers/ (Cornerstone3D lifecycle + Canonical RAS NIfTI loader + Synchronized 3-Plane MPR) • FastAPI /api/v1/artifacts/{id}/download (SHA-256 + HTTP Range 206 + Drive LRU Cache)</text>
+<path d="M 170.0 136.0 L 265.0 136.0 L 265.0 365.0 L 360.0 365.0" fill="none" stroke="#1E40AF" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 825.0 172.0 L 825.0 191.0 L 660.0 191.0 L 660.0 210.0" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1480.0 136.0 L 1220.0 136.0 L 1220.0 435.0 L 960.0 435.0" fill="none" stroke="#6B21A8" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1480.0 136.0 L 1400.0 136.0 L 1400.0 365.0 L 1320.0 365.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 360.0 365.0 L 200.0 365.0 L 200.0 827.0 L 40.0 827.0" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+<path d="M 660.0 745.0 L 660.0 767.5 L 825.0 767.5 L 825.0 790.0" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1125.0 660.0 L 1125.0 725.0 L 825.0 725.0 L 825.0 790.0" fill="none" stroke="#6B21A8" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+</svg>

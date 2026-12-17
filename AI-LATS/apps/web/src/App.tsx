@@ -11,6 +11,7 @@ import { AdcHabitatPage } from "./features/adc/AdcHabitatPage";
 import { CandidateBtvPage } from "./features/btv/CandidateBtvPage";
 import { RadiotherapyPage } from "./features/radiotherapy/RadiotherapyPage";
 import { ComparisonPage } from "./features/comparison/ComparisonPage";
+import { ReportsPage } from "./features/reports/ReportsPage";
 import { ExperimentsPage } from "./features/experiments/ExperimentsPage";
 import { ModelRegistryPage } from "./features/models/ModelRegistryPage";
 import { CohortsPage } from "./features/cohorts/CohortsPage";
@@ -37,7 +38,7 @@ export const App: React.FC = () => {
             <Route path="/experiments" element={<ExperimentsPage />} />
             <Route path="/models" element={<ModelRegistryPage />} />
             <Route path="/jobs" element={<JobsComputePage />} />
-            <Route path="/reports" element={<WorkflowModulePage kind="reports" />} />
+            <Route path="/reports" element={<ReportsPage />} />
             <Route path="/settings" element={<SettingsAuditPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

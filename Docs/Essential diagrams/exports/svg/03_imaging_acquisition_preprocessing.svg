@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="992" viewBox="0 0 1660 992">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+  </marker>
+</defs>
+<rect x="0" y="0" width="1660" height="992" fill="#FFFFFF" />
+<rect x="30.0" y="20.0" width="1590.0" height="58.0" rx="8" ry="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+<text x="825.0" y="42.0" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="15.0" font-weight="700" text-anchor="middle">Diagram 03 — AI-LATS Medical Imaging Data Acquisition, Source Adapters, Geometry QC &amp; Dual-ADC Calibration Workflow</text>
+<text x="825.0" y="61.8" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="15.0" font-weight="400" text-anchor="middle">Research Prototype / In-Silico Simulation — Strict Physical Coordinate Verification, Per-Exam ADC Calibration &amp; Zero-Fill Prohibition</text>
+<rect x="30.0" y="88.0" width="1590.0" height="36.0" rx="8" ry="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6,4" />
+<rect x="50.0" y="94.0" width="150.0" height="24.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="125.0" y="108.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="middle">Imaging &amp; Adapters</text>
+<rect x="220.0" y="94.0" width="150.0" height="24.0" rx="8" ry="8" fill="#D5E8D4" stroke="#166534" stroke-width="1.5" />
+<text x="295.0" y="108.1" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="middle">ADC Calibration / AI</text>
+<rect x="390.0" y="94.0" width="150.0" height="24.0" rx="8" ry="8" fill="#FFF2CC" stroke="#B45309" stroke-width="1.5" />
+<text x="465.0" y="108.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="middle">Decision / Dual Split</text>
+<rect x="560.0" y="94.0" width="150.0" height="24.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="635.0" y="108.1" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="middle">Cohort / Manifests</text>
+<rect x="730.0" y="94.0" width="150.0" height="24.0" rx="8" ry="8" fill="#F5F5F5" stroke="#475569" stroke-width="1.5" />
+<text x="805.0" y="108.1" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="middle">Storage / Postgres 19</text>
+<rect x="900.0" y="94.0" width="150.0" height="24.0" rx="8" ry="8" fill="#F8CECC" stroke="#B91C1C" stroke-width="1.5" />
+<text x="975.0" y="108.1" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="middle">QC Rejection / Error</text>
+<rect x="1070.0" y="94.0" width="540.0" height="24.0" rx="2" ry="2" fill="none" stroke="none" stroke-width="1.5" />
+<text x="1080.0" y="108.1" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">Rule: Never zero-fill missing channels • Never linear-interpolate discrete masks • Never double-scale ADC</text>
+<rect x="40.0" y="145.0" width="380.0" height="105.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="50.0" y="170.5" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">1. TCIA Collection Selection &amp; Governance</text>
+<text x="50.0" y="185.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• UCSF-PDGM v5 (DOI: 10.7937/tcia.bdgf-8v37, public_open)</text>
+<text x="50.0" y="199.6" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• CFB-GBM v4 (DOI: 10.7937/v9pn-2f72, public_open)</text>
+<text x="50.0" y="214.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Burdenko-GBM (public_controlled, E04b synthetic only)</text>
+<text x="50.0" y="228.6" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Stage-2 ORCI (institutional_restricted — Cloud Export Blocked)</text>
+<rect x="460.0" y="145.0" width="420.0" height="105.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="470.0" y="163.3" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">2. Cohort Filter &amp; Modality Matrix Gate</text>
+<text x="470.0" y="177.8" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• UCSF-PDGM v5: 501 rows → -6 _FU → 495 T0 → 368 Adult GBM</text>
+<text x="470.0" y="192.3" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  (WHO 2021 IDH-wt strictly; excludes 28 Grade 4 IDH-mut)</text>
+<text x="470.0" y="206.8" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• CFB-GBM v4: 264 patients parsed BEFORE bulk download</text>
+<text x="470.0" y="221.4" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  → 194 dose_inspection_ready | 93 matched T0 E04a base</text>
+<text x="470.0" y="235.9" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  → rt_reopt_ready=False until OAR contours verified</text>
+<rect x="920.0" y="145.0" width="350.0" height="105.0" rx="2" ry="2" fill="#F5F5F5" stroke="#475569" stroke-width="1.5" />
+<text x="930.0" y="170.5" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Official Versioned Tables (SHA-256 Frozen)</text>
+<text x="930.0" y="185.1" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• UCSF-PDGM-metadata_v5.csv</text>
+<text x="930.0" y="199.6" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• UCSF-PDGM_ADC_scale_factors.csv (Nov 9, 2026)</text>
+<text x="930.0" y="214.1" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  [1e-6: 186 | 1.0: 147 | 1e6: 34 | 1e-7: 1]</text>
+<text x="930.0" y="228.6" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• CFB-GBM v4 MRI / CT / TX / Clinical TSVs</text>
+<rect x="1310.0" y="145.0" width="300.0" height="105.0" rx="8" ry="8" fill="#F8CECC" stroke="#B91C1C" stroke-width="1.5" />
+<text x="1320.0" y="163.3" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Cohort Exclusion Log (CLAIM Audit)</text>
+<text x="1320.0" y="177.8" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• FOLLOWUP_SCAN (6)</text>
+<text x="1320.0" y="192.3" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• NON_GBM_DIAGNOSIS (127)</text>
+<text x="1320.0" y="206.8" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• PEDIATRIC_UNDER_18 (0)</text>
+<text x="1320.0" y="221.4" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• CFB-GBM Ineligible (171)</text>
+<text x="1320.0" y="235.9" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">Persisted in Postgres cases table</text>
+<rect x="40.0" y="285.0" width="840.0" height="140.0" rx="8" ry="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.5" />
+<rect x="40.0" y="285.0" width="840.0" height="28.0" rx="8" ry="8" fill="#1E40AF" fill-opacity="0.12" stroke="#1E40AF" stroke-width="1" />
+<text x="460.0" y="303.2" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="700" text-anchor="middle">3. Separate Source-Format Adapters (pipelines/adapters/)</text>
+<rect x="58.0" y="323.0" width="390.0" height="88.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="68.0" y="332.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Branch A — NIfTI-Direct Adapter</text>
+<text x="68.0" y="347.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">(UCSF-PDGM v5, CFB-GBM v4)</text>
+<text x="68.0" y="361.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Reads supplied .nii.gz directly via nibabel</text>
+<text x="68.0" y="376.4" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Never assumes raw DICOM or runs dcm2niix</text>
+<text x="68.0" y="390.9" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Maps T1, T1ce, T2, FLAIR, ADC, MASK</text>
+<text x="68.0" y="405.4" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Flags missing channels (never zero-fills)</text>
+<rect x="470.0" y="323.0" width="392.0" height="88.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="480.0" y="332.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Branch B — DICOM &amp; DICOM-RT Adapter</text>
+<text x="480.0" y="347.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">(Burdenko, DICOM cohorts, Stage-2 ORCI)</text>
+<text x="480.0" y="361.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• pydicom scans SeriesInstanceUID &amp; FrameOfReferenceUID</text>
+<text x="480.0" y="376.4" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Inspects RTSTRUCT ROIs, RTDOSE scaling &amp; RTPLAN</text>
+<text x="480.0" y="390.9" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Runs versioned dcm2niix &amp; records exact CLI command</text>
+<text x="480.0" y="405.4" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Outputs NIfTI + conversion provenance JSON</text>
+<rect x="40.0" y="460.0" width="540.0" height="115.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="50.0" y="483.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">4. Physical Geometry QC &amp; Intra-Subject Co-Registration</text>
+<text x="50.0" y="497.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Verify 3D shape, voxel spacing (mm), RAS/LPS aff2axcodes &amp; 4×4 affine matrix</text>
+<text x="50.0" y="512.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• SimpleITK rigid registration / resampling onto reference T1ce physical space:</text>
+<text x="50.0" y="526.9" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  - Continuous intensities (MRI/ADC/CT): sitkLinear / sitkBSpline ONLY</text>
+<text x="50.0" y="541.4" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  - Discrete masks (Tumour/Brain/BTV/OAR): sitkNearestNeighbor ONLY</text>
+<text x="50.0" y="555.9" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Reference mask integrity check: finite, integer-only, allowed labels {0,1,2,4}, non-empty</text>
+<polygon points="757.5,455.0 880.0,517.5 757.5,580.0 635.0,517.5" fill="#FFF2CC" stroke="#B45309" stroke-width="1.5" />
+<text x="757.5" y="497.8" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="middle">Are required modalities,</text>
+<text x="757.5" y="512.3" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">reference mask, 3D affine</text>
+<text x="757.5" y="526.9" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">geometry &amp; ADC scale</text>
+<text x="757.5" y="541.4" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">compatible?</text>
+<rect x="960.0" y="450.0" width="650.0" height="135.0" rx="8" ry="8" fill="#F8CECC" stroke="#B91C1C" stroke-width="1.5" />
+<text x="970.0" y="468.8" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">QC REJECTION / EXCLUSION BRANCH (NO TRAINING / NO E03)</text>
+<text x="970.0" y="483.3" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">Structured exclusion codes logged in PostgreSQL cases &amp; imaging_series:</text>
+<text x="970.0" y="497.8" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• MISSING_REQUIRED_CHANNEL (never zero-fill absent MRI)</text>
+<text x="970.0" y="512.3" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• AFFINE_MISMATCH (orientation / spacing / 4×4 affine violation)</text>
+<text x="970.0" y="526.9" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• MASK_LABEL_CORRUPTION / EMPTY_MASK</text>
+<text x="970.0" y="541.4" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• MISSING_ADC_SCALE / DOUBLE_CALIBRATION_BLOCKED</text>
+<text x="970.0" y="555.9" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• NON_FINITE_ADC (&lt;99% finite) / IMPLAUSIBLE_ADC_RANGE</text>
+<text x="970.0" y="570.4" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">Raw artifacts retained with qc_status=&#x27;failed&#x27; for audit reproducibility.</text>
+<rect x="40.0" y="625.0" width="900.0" height="205.0" rx="8" ry="8" fill="#F0FDF4" stroke="#166534" stroke-width="1.5" />
+<rect x="40.0" y="625.0" width="900.0" height="28.0" rx="8" ry="8" fill="#166534" fill-opacity="0.12" stroke="#166534" stroke-width="1" />
+<text x="490.0" y="643.2" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="700" text-anchor="middle">5. Dual-ADC Calibration &amp; Physical-Unit Verification (Strictly Applied Once)</text>
+<rect x="60.0" y="670.0" width="320.0" height="135.0" rx="8" ry="8" fill="#FFF2CC" stroke="#B45309" stroke-width="1.5" />
+<text x="70.0" y="710.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Per-Exam Scale Application (Applied Once)</text>
+<text x="70.0" y="725.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Lookup official ADC_scale_factor (1e-7, 1e-6, 1.0, 1e6)</text>
+<text x="70.0" y="739.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Guard NIfTI descrip marker to block double-scaling</text>
+<text x="70.0" y="754.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Verify finite voxels ≥ 99% &amp; parenchyma median</text>
+<text x="70.0" y="768.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  within [0.0002, 0.0040] mm²/s</text>
+<rect x="425.0" y="663.0" width="490.0" height="76.0" rx="8" ry="8" fill="#D5E8D4" stroke="#166534" stroke-width="1.5" />
+<text x="435.0" y="666.8" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">Track 1 — Immutable Physical ADC</text>
+<text x="435.0" y="681.3" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">adc_calibrated_mm2s.nii.gz (Float32, mm²/s)</text>
+<text x="435.0" y="695.8" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Tagged AI-LATS:adc_calibrated_mm2s</text>
+<text x="435.0" y="710.4" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Stored as immutable artifact + adc_calibrations row</text>
+<text x="435.0" y="724.9" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• SOLE input to E03 ADC Habitat Analysis</text>
+<text x="435.0" y="739.4" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  (Q25 thresholding &amp; K-means clustering)</text>
+<rect x="425.0" y="749.0" width="490.0" height="66.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="435.0" y="762.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Track 2 — Separate Normalized ML Copy</text>
+<text x="435.0" y="776.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">adc_ml_normalized.nii.gz (Z-Score Normalized)</text>
+<text x="435.0" y="791.4" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Tagged AI-LATS:adc_ml_normalized_zscore</text>
+<text x="435.0" y="805.9" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Strictly separated; NEVER used for physical ADC thresholds or E03</text>
+<rect x="980.0" y="625.0" width="300.0" height="125.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="990.0" y="653.3" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Asymmetric 3D Geometric Phantom</text>
+<text x="990.0" y="667.8" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">(Phase 4 Orientation Verification)</text>
+<text x="990.0" y="682.3" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• 128×128×96, 1mm iso, RAS affine</text>
+<text x="990.0" y="696.9" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Distinct +X/+Y/+Z sphere &amp; -X/-Y/-Z bar</text>
+<text x="990.0" y="711.4" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Multi-label mask {1,2,4} + raw ADC (1e-6)</text>
+<text x="990.0" y="725.9" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Verifies zero L/R flip in Cornerstone3D MPR</text>
+<rect x="1310.0" y="625.0" width="300.0" height="125.0" rx="8" ry="8" fill="#F5F5F5" stroke="#475569" stroke-width="1.5" />
+<text x="1320.0" y="660.6" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Empirical Pilot Storage Sizing</text>
+<text x="1320.0" y="675.1" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• 10 Stratified UCSF-PDGM Pilot Cases</text>
+<text x="1320.0" y="689.6" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Measures raw, processed, dual-ADC MB/case</text>
+<text x="1320.0" y="704.1" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Forecasts full 368-case GBM + 93 E04a</text>
+<text x="1320.0" y="718.6" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  Drive (5 TB) &amp; Colab /content/work/ budget</text>
+<rect x="40.0" y="870.0" width="1570.0" height="82.0" rx="8" ry="8" fill="#F5F5F5" stroke="#475569" stroke-width="1.5" />
+<text x="52.0" y="891.3" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">6. Persistent Provenance, Immutable Archive &amp; Frozen Dataset Manifest</text>
+<text x="52.0" y="905.8" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• PostgreSQL 19: datasets, subjects, cases (5 readiness flags), imaging_series, image_files, adc_calibrations, segmentations, artifacts (composite case FKs), artifact_lineage</text>
+<text x="52.0" y="920.4" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Google Drive (/AI-LATS/datasets/ &amp; /processed/): immutable SHA-256 verified files • Bounded local Windows cache (F:\ailats_data\)</text>
+<text x="52.0" y="934.9" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Outputs ready for Phase 4 Cornerstone3D Workstation, Phase 5 E01/E02 Segmentation (nnU-Net V2 / SegResNet), and Phase 6 E03 ADC Habitat Analysis</text>
+<path d="M 420.0 197.5 L 440.0 197.5 L 440.0 197.5 L 460.0 197.5" fill="none" stroke="#1E40AF" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 920.0 197.5 L 900.0 197.5 L 900.0 197.5 L 880.0 197.5" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+<path d="M 880.0 197.5 L 1095.0 197.5 L 1095.0 197.5 L 1310.0 197.5" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#arrow)" />
+<text x="1095.0" y="192.5" fill="#B91C1C" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Excluded</text>
+<path d="M 460.0 197.5 L 670.0 197.5 L 670.0 355.0 L 880.0 355.0" fill="none" stroke="#1E40AF" stroke-width="2" marker-end="url(#arrow)" />
+<text x="670.0" y="271.2" fill="#1E40AF" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Eligible Cases</text>
+<path d="M 460.0 425.0 L 460.0 442.5 L 310.0 442.5 L 310.0 460.0" fill="none" stroke="#1E40AF" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 580.0 517.5 L 607.5 517.5 L 607.5 517.5 L 635.0 517.5" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 880.0 517.5 L 920.0 517.5 L 920.0 517.5 L 960.0 517.5" fill="none" stroke="#B91C1C" stroke-width="2.5" marker-end="url(#arrow)" />
+<text x="920.0" y="512.5" fill="#B91C1C" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">NO (Fail QC)</text>
+<path d="M 635.0 517.5 L 787.5 517.5 L 787.5 727.5 L 940.0 727.5" fill="none" stroke="#166534" stroke-width="2.5" marker-end="url(#arrow)" />
+<text x="787.5" y="617.5" fill="#166534" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">YES (Geometry Verified)</text>
+<path d="M 380.0 737.5 L 402.5 737.5 L 402.5 701.0 L 425.0 701.0" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#arrow)" />
+<text x="402.5" y="714.2" fill="#166534" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Physical mm²/s</text>
+<path d="M 380.0 737.5 L 402.5 737.5 L 402.5 782.0 L 425.0 782.0" fill="none" stroke="#1E40AF" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+<text x="402.5" y="754.8" fill="#1E40AF" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Z-Score Copy</text>
+<path d="M 940.0 727.5 L 490.0 727.5 L 490.0 911.0 L 40.0 911.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 980.0 687.5 L 1295.0 687.5 L 1295.0 911.0 L 1610.0 911.0" fill="none" stroke="#6B21A8" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+<path d="M 1310.0 687.5 L 1460.0 687.5 L 1460.0 911.0 L 1610.0 911.0" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+<path d="M 940.0 727.5 L 950.0 727.5 L 950.0 517.5 L 960.0 517.5" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+<text x="950.0" y="617.5" fill="#B91C1C" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Fail Scale/Range</text>
+</svg>

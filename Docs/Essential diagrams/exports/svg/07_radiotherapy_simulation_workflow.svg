@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1690" height="976" viewBox="0 0 1690 976">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+  </marker>
+</defs>
+<rect x="0" y="0" width="1690" height="976" fill="#FFFFFF" />
+<rect x="30.0" y="20.0" width="1620.0" height="58.0" rx="8" ry="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+<text x="840.0" y="42.4" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="14.0" font-weight="700" text-anchor="middle">Diagram 07 — AI-LATS In-Silico Radiotherapy Simulation Workflow (Experiment E04: matRad v3.2.3 + GNU Octave 8.4)</text>
+<text x="840.0" y="60.9" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="14.0" font-weight="400" text-anchor="middle">IN-SILICO RESEARCH SIMULATION ONLY — NOT FOR CLINICAL TREATMENT DELIVERY • Strict 3-Entity Separation &amp; Paired Fairness Controls</text>
+<rect x="40.0" y="108.0" width="380.0" height="145.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="50.0" y="131.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">1. Compatible Planning Inputs &amp; MRI→CT Fusion</text>
+<text x="50.0" y="146.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Planning CT (HU→Relative Electron Density HLUT)</text>
+<text x="50.0" y="160.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Anatomical Structures (BODY, PTV, Brainstem,</text>
+<text x="50.0" y="175.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  Optic Chiasm, Optic Nerves L/R)</text>
+<text x="50.0" y="189.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Rigid 3D MRI→CT Transform (.tfm provenance)</text>
+<text x="50.0" y="204.4" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Candidate Low-ADC BTV resampled strictly via</text>
+<text x="50.0" y="218.9" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  Nearest-Neighbour to CT grid</text>
+<text x="50.0" y="233.4" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Machine / 9-Beam Photon Model (3 mm baseline)</text>
+<polygon points="650.0,102.0 830.0,179.5 650.0,257.0 470.0,179.5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5" />
+<text x="650.0" y="152.5" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="middle">2. Hard RT Eligibility &amp; Preflight Gate</text>
+<text x="650.0" y="167.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">• Planning CT + OARs + BTV aligned?</text>
+<text x="650.0" y="181.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">• Cropped CT preserves 100% BODY + 20 mm margin?</text>
+<text x="650.0" y="196.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">• Octave 32-bit index &amp; Colab RAM preflight OK?</text>
+<text x="650.0" y="210.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">• cloud_export_allowed == TRUE?</text>
+<rect x="880.0" y="110.0" width="340.0" height="138.0" rx="8" ry="8" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5" />
+<text x="890.0" y="144.8" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">BLOCKED / REJECTED (HTTP 403 / QC)</text>
+<text x="890.0" y="159.3" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• ADC volume alone CANNOT supply CT HU/ED</text>
+<text x="890.0" y="173.8" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  for physical radiotherapy dose calculation</text>
+<text x="890.0" y="188.3" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Missing CT, OARs, or failed 32-bit preflight</text>
+<text x="890.0" y="202.9" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Institutional restricted datasets blocked</text>
+<text x="890.0" y="217.4" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  from cloud Colab export (ADR-002)</text>
+<rect x="1270.0" y="110.0" width="380.0" height="138.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="1280.0" y="144.8" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">Independent Geometric Cross-Check</text>
+<text x="1280.0" y="159.3" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">3D Slicer + SlicerRT (3-Plane LPS)</text>
+<text x="1280.0" y="173.8" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Python DICOM RTSTRUCT Export (.dcm)</text>
+<text x="1280.0" y="188.3" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Verify Planning CT + BTV + OARs +</text>
+<text x="1280.0" y="202.9" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  matRad Physical Dose (Gy) alignment</text>
+<text x="1280.0" y="217.4" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Updates dose_results.slicerrt_cross_checked</text>
+<rect x="40.0" y="295.0" width="460.0" height="105.0" rx="8" ry="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" />
+<text x="50.0" y="327.8" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">Entity 1 — Clinical RTDOSE Reference (Retrospective Only)</text>
+<text x="50.0" y="342.3" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Original delivered clinical DICOM RTDOSE (CFB-GBM)</text>
+<text x="50.0" y="356.9" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Alignment check &amp; descriptive coverage of Candidate BTV</text>
+<text x="50.0" y="371.4" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• STRICTLY SEPARATED — NEVER substituted for matRad Plan A</text>
+<rect x="540.0" y="295.0" width="680.0" height="105.0" rx="8" ry="8" fill="#D5E8D4" stroke="#166534" stroke-width="1.5" />
+<text x="552.0" y="327.8" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">3. Validated Python→.mat Adapter &amp; Signed Colab Manifest Bridge (ADR-005)</text>
+<text x="552.0" y="342.3" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Build matRad v3.2.3 .mat (ct [Y,X,Z] + cst 1-based Fortran indices) + SHA-256</text>
+<text x="552.0" y="356.9" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Export HMAC-signed job_manifest.json → Google Drive → Colab CPU (/content/work/)</text>
+<text x="552.0" y="371.4" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• GNU Octave 8.4 validate_ailats_mat.m verifies dims/bounds vs native matRad schema</text>
+<rect x="1270.0" y="295.0" width="380.0" height="105.0" rx="8" ry="8" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5" />
+<text x="1280.0" y="320.6" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">E04b Optional OAR Stress-Test Track (Burdenko)</text>
+<text x="1280.0" y="335.1" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Strictly separated in PostgreSQL &amp; thesis tables</text>
+<text x="1280.0" y="349.6" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Uses LABELLED synthetic BTV (never ADC-derived)</text>
+<text x="1280.0" y="364.1" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Tests Brainstem / Chiasm / Optic Nerve constraints</text>
+<text x="1280.0" y="378.6" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  &amp; honest infeasible_oar_violation reporting</text>
+<rect x="40.0" y="440.0" width="1610.0" height="205.0" rx="8" ry="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5" />
+<rect x="40.0" y="440.0" width="1610.0" height="30.0" rx="8" ry="8" fill="#B45309" fill-opacity="0.12" stroke="#B45309" stroke-width="1" />
+<text x="845.0" y="459.2" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="700" text-anchor="middle">4. Isolated matRad v3.2.3 In-Silico Fluence Optimization (Shared Photon Dij, 3 mm Baseline, Identical Machine/Beams/OAR Limits/IPOPT Budget)</text>
+<rect x="65.0" y="488.0" width="540.0" height="135.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="75.0" y="521.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">Entity 2 — Plan A: Conventional Reference (matrad_conventional_plan_a)</text>
+<text x="75.0" y="535.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Fresh uniform anatomical PTV prescription (60 Gy / 30 fx)</text>
+<text x="75.0" y="550.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Candidate BTV set to IGNORED (no boost objective)</text>
+<text x="75.0" y="564.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Hard QUANTEC-aligned OAR constraints:</text>
+<text x="75.0" y="579.4" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  Brainstem ≤ 54 Gy · Chiasm ≤ 54 Gy · Optic Nerves ≤ 54 Gy</text>
+<text x="75.0" y="593.9" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Output: plan_a_dose.mat → physical_dose_gy.nii.gz (SHA-256)</text>
+<rect x="655.0" y="488.0" width="380.0" height="135.0" rx="8" ry="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5" />
+<text x="845.0" y="511.2" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="700" text-anchor="middle">PAIRED FAIRNESS</text>
+<text x="845.0" y="524.4" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">INVARIANT LOCK</text>
+<text x="845.0" y="537.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">• Identical CT &amp; HLUT</text>
+<text x="845.0" y="550.8" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">• Identical 9-Beam Dij</text>
+<text x="845.0" y="564.0" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">• Identical 3 mm Grid</text>
+<text x="845.0" y="577.2" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">• Identical OAR Limits</text>
+<text x="845.0" y="590.4" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">• Identical IPOPT Budget</text>
+<text x="845.0" y="603.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Δ = BTV Boost ONLY</text>
+<rect x="1085.0" y="488.0" width="540.0" height="135.0" rx="8" ry="8" fill="#FFF2CC" stroke="#B45309" stroke-width="1.5" />
+<text x="1095.0" y="521.3" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">Entity 3 — Plan B: ADC-Guided SIB (matrad_adc_sib_plan_b)</text>
+<text x="1095.0" y="535.8" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Identical anatomical PTV base prescription (60 Gy / 30 fx)</text>
+<text x="1095.0" y="550.3" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• ADDS ONLY experimental Candidate Low-ADC BTV SIB boost (70 Gy)</text>
+<text x="1095.0" y="564.8" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Identical hard OAR constraints (≤ 54 Gy); reports</text>
+<text x="1095.0" y="579.4" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  feasible / limited / infeasible_oar_violation honestly</text>
+<text x="1095.0" y="593.9" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Output: plan_b_dose.mat → physical_dose_gy.nii.gz (SHA-256)</text>
+<rect x="40.0" y="685.0" width="1610.0" height="95.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="52.0" y="720.1" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">5. Signed Result Manifest Import &amp; Comparative Evaluation (Feeds Diagram 08 / Phase 8)</text>
+<text x="52.0" y="734.6" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Verify HMAC signature &amp; physical dose (Gy) SHA-256 → Import to PostgreSQL 19 (rt_studies, rt_plans, dose_results, evaluation_results)</text>
+<text x="52.0" y="749.1" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Compare Cumulative DVH · PTV/BTV D98/D95/V95% · OAR Dmax/D0.03cc compliance · Feasibility status · Model-Estimated TCP (Phase 8, parameterized)</text>
+<rect x="40.0" y="815.0" width="1610.0" height="58.0" rx="8" ry="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" />
+<text x="845.0" y="838.8" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="middle">PostgreSQL 19 Provenance &amp; Stale-Plan Integrity (ADR-002 / ADR-003)</text>
+<text x="845.0" y="853.4" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">rt_studies (track=&#x27;e04a_matched&#x27; | &#x27;e04b_synthetic_stress&#x27;)  •  rt_plans (is_stale auto-flagged on BTV change)  •  dose_results (slicerrt_cross_checked)  •  artifact_lineage</text>
+<rect x="40.0" y="900.0" width="1610.0" height="36.0" rx="8" ry="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+<text x="845.0" y="919.9" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Colour Convention:  Blue = CT/Fusion &amp; Plan A  |  Green = matRad Adapter &amp; Colab Bridge  |  Amber = Gate, Plan B SIB &amp; Fairness Lock  |  Purple = SlicerRT &amp; DVH Evaluation  |  Grey = Clinical Reference &amp; Postgres  |  Red = Blocked / E04b OAR Violation</text>
+<path d="M 420.0 180.5 L 445.0 180.5 L 445.0 179.5 L 470.0 179.5" fill="none" stroke="#1E40AF" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 830.0 179.5 L 855.0 179.5 L 855.0 179.0 L 880.0 179.0" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#arrow)" />
+<text x="855.0" y="174.2" fill="#B91C1C" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">FAIL</text>
+<path d="M 830.0 179.5 L 685.0 179.5 L 685.0 347.5 L 540.0 347.5" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#arrow)" />
+<text x="685.0" y="258.5" fill="#166534" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">PASS</text>
+<path d="M 230.0 253.0 L 230.0 274.0 L 270.0 274.0 L 270.0 295.0" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+<path d="M 1220.0 347.5 L 1245.0 347.5 L 1245.0 179.0 L 1270.0 179.0" fill="none" stroke="#6B21A8" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+<path d="M 540.0 347.5 L 572.5 347.5 L 572.5 555.5 L 605.0 555.5" fill="none" stroke="#1E40AF" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1220.0 347.5 L 1152.5 347.5 L 1152.5 555.5 L 1085.0 555.5" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1460.0 400.0 L 1460.0 444.0 L 1355.0 444.0 L 1355.0 488.0" fill="none" stroke="#B91C1C" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+<path d="M 845.0 645.0 L 845.0 665.0 L 845.0 665.0 L 845.0 685.0" fill="none" stroke="#6B21A8" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 500.0 347.5 L 270.0 347.5 L 270.0 732.5 L 40.0 732.5" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+<path d="M 845.0 780.0 L 845.0 797.5 L 845.0 797.5 L 845.0 815.0" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="951" viewBox="0 0 1660 951">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+  </marker>
+</defs>
+<rect x="0" y="0" width="1660" height="951" fill="#FFFFFF" />
+<rect x="30.0" y="20.0" width="1590.0" height="58.0" rx="8" ry="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+<text x="825.0" y="42.4" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="14.0" font-weight="700" text-anchor="middle">Diagram 06 — AI-LATS Candidate BTV Generation, Geometric Containment Validation &amp; VTK.js Display Derivative Workflow</text>
+<text x="825.0" y="60.9" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="14.0" font-weight="400" text-anchor="middle">Imaging-Derived Candidate Target (BTV = TumourMask ∩ LowADCMask) • Pre/Post-Filter Preservation • 100% Spatial Containment Gate • Stale-Downstream RT Alerting</text>
+<rect x="40.0" y="115.0" width="350.0" height="115.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="50.0" y="145.5" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">1A. Tumour Domain Mask</text>
+<text x="50.0" y="160.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Predicted (nnU-Net/SegResNet) or Reference</text>
+<text x="50.0" y="174.6" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Explicit domain: WT, TC, ET</text>
+<text x="50.0" y="189.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  (or necrosis-excluded if dataset supports)</text>
+<text x="50.0" y="203.6" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Source 4×4 affine &amp; voxel spacing (mm)</text>
+<rect x="40.0" y="275.0" width="350.0" height="115.0" rx="8" ry="8" fill="#D5E8D4" stroke="#166534" stroke-width="1.5" />
+<text x="50.0" y="305.6" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">1B. Candidate Low-ADC Habitat Mask</text>
+<text x="50.0" y="320.1" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• From Diagram 05 (E03):</text>
+<text x="50.0" y="334.6" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  - Q25 (Primary) or Q20 / Q10</text>
+<text x="50.0" y="349.1" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  - K-Means H1 (Lowest Centroid ADC)</text>
+<text x="50.0" y="363.6" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Derived strictly from verified mm²/s ADC</text>
+<rect x="440.0" y="195.0" width="250.0" height="115.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="450.0" y="232.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">2. Spatial Alignment Check</text>
+<text x="450.0" y="247.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Exact shape equality</text>
+<text x="450.0" y="261.9" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• 4×4 affine tolerance ≤ 10⁻⁴ mm</text>
+<text x="450.0" y="276.4" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Identical RAS/LPS orientation</text>
+<rect x="740.0" y="185.0" width="340.0" height="135.0" rx="8" ry="8" fill="#FFF2CC" stroke="#B45309" stroke-width="1.5" />
+<text x="750.0" y="225.5" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">3. Explicit BTV Derivation Rule</text>
+<text x="750.0" y="240.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">BTV_raw = TumourMask ∩ LowADCMask</text>
+<text x="750.0" y="254.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Preserves exact pre-filter mask &amp; volume (cm³)</text>
+<text x="750.0" y="269.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Counts pre-filter 26-connected components</text>
+<text x="750.0" y="283.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Records percentage of tumour domain</text>
+<rect x="1140.0" y="110.0" width="480.0" height="105.0" rx="8" ry="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" />
+<text x="1150.0" y="135.5" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">4A. Immutable Pre-Filter Archive</text>
+<text x="1150.0" y="150.1" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Saved as derived_output NIfTI</text>
+<text x="1150.0" y="164.6" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• pre_filter_volume_cm3 logged in PostgreSQL</text>
+<text x="1150.0" y="179.1" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Prevents silent removal of small foci</text>
+<text x="1150.0" y="193.6" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Full sensitivity auditability</text>
+<rect x="1140.0" y="250.0" width="480.0" height="120.0" rx="8" ry="8" fill="#FFF2CC" stroke="#B45309" stroke-width="1.5" />
+<text x="1150.0" y="283.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">4B. Documented Component Filtering (ml/btv/generator.py)</text>
+<text x="1150.0" y="297.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• 26-connected component labelling</text>
+<text x="1150.0" y="312.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Retain components ≥ min_component_volume_cm3 (e.g. 0.05 cm³)</text>
+<text x="1150.0" y="326.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Safeguard: if all components &lt; threshold, retain largest component &amp; log</text>
+<text x="1150.0" y="341.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Output: Post-Filter Candidate BTV Mask + post_filter_volume_cm3</text>
+<polygon points="1380.0,420.0 1575.0,485.0 1380.0,550.0 1185.0,485.0" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="1380.0" y="465.3" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="middle">5. Geometric Spatial Validation Gate</text>
+<text x="1380.0" y="479.8" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Is BTV_post ⊆ TumourMask (100% contained,</text>
+<text x="1380.0" y="494.4" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">0 voxels outside tumour domain) AND</text>
+<text x="1380.0" y="508.9" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">identical affine &amp; non-empty volume?</text>
+<rect x="760.0" y="438.0" width="340.0" height="95.0" rx="8" ry="8" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5" />
+<text x="770.0" y="465.8" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">CONTAINMENT VIOLATION (REJECTED)</text>
+<text x="770.0" y="480.3" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Raise BtvContainmentError</text>
+<text x="770.0" y="494.9" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Block persistence &amp; RT handoff</text>
+<text x="770.0" y="509.4" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Log geometric failure in PostgreSQL</text>
+<rect x="40.0" y="610.0" width="490.0" height="135.0" rx="8" ry="8" fill="#FFF2CC" stroke="#B45309" stroke-width="1.5" />
+<text x="50.0" y="643.3" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">6A. Authoritative Scientific Voxel Mask</text>
+<text x="50.0" y="657.8" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Purpose: derived_output (SHA-256 NIfTI)</text>
+<text x="50.0" y="672.3" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Label: Candidate Low-ADC Habitat /</text>
+<text x="50.0" y="686.9" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  Imaging-Derived BTV</text>
+<text x="50.0" y="701.4" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• NEVER pathology-confirmed biological target</text>
+<text x="50.0" y="715.9" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Exact grid input for Cornerstone3D &amp; E04 matRad</text>
+<rect x="575.0" y="610.0" width="490.0" height="135.0" rx="8" ry="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" />
+<text x="585.0" y="643.3" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">6B. Lightweight VTK.js Display Derivative Mesh</text>
+<text x="585.0" y="657.8" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Purpose: display_derivative (JSON PolyData)</text>
+<text x="585.0" y="672.3" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Generated via marching_cubes in world RAS mm</text>
+<text x="585.0" y="686.9" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Strictly SEPARATE from scientific voxel mask</text>
+<text x="585.0" y="701.4" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Renders translucent Tumour Shell + Candidate BTV</text>
+<text x="585.0" y="715.9" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  in browser WebGL with strict GPU disposal</text>
+<rect x="1110.0" y="610.0" width="510.0" height="135.0" rx="8" ry="8" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5" />
+<text x="1120.0" y="643.3" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">6C. Downstream RT Plan Stale-Flagging Guard</text>
+<text x="1120.0" y="657.8" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Whenever habitat or BTV parameters change:</text>
+<text x="1120.0" y="672.3" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  UPDATE rt_plans SET is_stale = TRUE</text>
+<text x="1120.0" y="686.9" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Prevents evaluating outdated dose distributions</text>
+<text x="1120.0" y="701.4" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  against a newly regenerated Candidate BTV</text>
+<text x="1120.0" y="715.9" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Displayed as Amber/Red badge on RT &amp; BTV pages</text>
+<rect x="40.0" y="790.0" width="1580.0" height="58.0" rx="8" ry="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" />
+<text x="830.0" y="813.8" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="middle">PostgreSQL 19 Provenance &amp; Composite Integrity (ADR-002 / ADR-003)</text>
+<text x="830.0" y="828.4" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">btv_results (pre_filter_artifact_id, post_filter_artifact_id, containment_verified, evidence_label=&#x27;candidate_low_adc_imaging_btv&#x27;)  •  artifact_lineage  •  rt_plans.is_stale</text>
+<rect x="40.0" y="875.0" width="1580.0" height="36.0" rx="8" ry="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+<text x="830.0" y="894.9" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Colour Convention:  Blue = Anatomical Mask &amp; Alignment  |  Green = Candidate Low-ADC Mask  |  Amber = Candidate BTV Derivation &amp; Scientific Output  |  Purple = Geometric Validation Gate  |  Grey = Display Derivatives &amp; Storage  |  Red = Violations &amp; Stale RT Alerts</text>
+<path d="M 390.0 172.5 L 415.0 172.5 L 415.0 252.5 L 440.0 252.5" fill="none" stroke="#1E40AF" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 390.0 332.5 L 415.0 332.5 L 415.0 252.5 L 440.0 252.5" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 690.0 252.5 L 715.0 252.5 L 715.0 252.5 L 740.0 252.5" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1080.0 252.5 L 1110.0 252.5 L 1110.0 162.5 L 1140.0 162.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+<text x="1110.0" y="202.5" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Preserve Raw</text>
+<path d="M 1080.0 252.5 L 1110.0 252.5 L 1110.0 310.0 L 1140.0 310.0" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arrow)" />
+<text x="1110.0" y="276.2" fill="#B45309" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">26-CC Filter</text>
+<path d="M 1380.0 370.0 L 1380.0 395.0 L 1380.0 395.0 L 1380.0 420.0" fill="none" stroke="#6B21A8" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1185.0 485.0 L 1142.5 485.0 L 1142.5 485.5 L 1100.0 485.5" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#arrow)" />
+<text x="1142.5" y="480.2" fill="#B91C1C" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">FAIL (&gt;0 outside)</text>
+<path d="M 1185.0 485.0 L 857.5 485.0 L 857.5 677.5 L 530.0 677.5" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#arrow)" />
+<text x="857.5" y="576.2" fill="#166534" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">PASS (100% Contained)</text>
+<path d="M 1185.0 485.0 L 1125.0 485.0 L 1125.0 677.5 L 1065.0 677.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1380.0 550.0 L 1380.0 580.0 L 1365.0 580.0 L 1365.0 610.0" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 530.0 677.5 L 285.0 677.5 L 285.0 819.0 L 40.0 819.0" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+<path d="M 820.0 745.0 L 820.0 767.5 L 830.0 767.5 L 830.0 790.0" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+<path d="M 1110.0 677.5 L 1365.0 677.5 L 1365.0 819.0 L 1620.0 819.0" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+</svg>

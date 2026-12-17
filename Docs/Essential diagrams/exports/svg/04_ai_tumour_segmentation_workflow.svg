@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="850" viewBox="0 0 1660 850">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+  </marker>
+</defs>
+<rect x="0" y="0" width="1660" height="850" fill="#FFFFFF" />
+<rect x="30.0" y="20.0" width="1590.0" height="58.0" rx="8" ry="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+<text x="825.0" y="42.0" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="15.0" font-weight="700" text-anchor="middle">Diagram 04 — AI-LATS Supervised 3D Tumour Segmentation Architecture &amp; Workflow (E01 nnU-Net V2 vs. E02 MONAI SegResNet)</text>
+<text x="825.0" y="61.8" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="15.0" font-weight="400" text-anchor="middle">Strict 4-Channel Anatomical Contract (T1, T1ce, T2, FLAIR · ADC Excluded) • Leakage-Proof Patient Splits • Independent Reference Mask Evaluation</text>
+<rect x="40.0" y="115.0" width="320.0" height="120.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="50.0" y="140.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">1. Verified 4-Channel MRI Inputs</text>
+<text x="50.0" y="155.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">(UCSF-PDGM v5 Adult IDH-wt GBM)</text>
+<text x="50.0" y="169.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• 0000: T1  |  0001: T1ce</text>
+<text x="50.0" y="184.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• 0002: T2  |  0003: FLAIR</text>
+<text x="50.0" y="198.9" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Geometry QC Passed (LPS, 1mm iso)</text>
+<text x="50.0" y="213.4" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• ADC STRICTLY EXCLUDED (ADR-004)</text>
+<rect x="400.0" y="115.0" width="420.0" height="120.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="410.0" y="140.8" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">2. Leakage-Proof Patient Splits &amp; Dataset501_Glioma</text>
+<text x="410.0" y="155.3" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Grouped strictly by subject_id (Zero leakage verified)</text>
+<text x="410.0" y="169.8" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• 368 GBM: 294 Train/Val (5-Fold CV) + 74 Frozen Test</text>
+<text x="410.0" y="184.3" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• 10-Case Pilot Smoke: 7 Train / 1 Val / 2 Held-Out</text>
+<text x="410.0" y="198.9" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Label Remap: {0,1,2,4} → Contiguous {0,1,2,3}</text>
+<text x="410.0" y="213.4" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Partitioned plain .tar shards + SHA-256 → Drive → Colab</text>
+<rect x="1080.0" y="115.0" width="530.0" height="120.0" rx="8" ry="8" fill="#FFF2CC" stroke="#B45309" stroke-width="1.5" />
+<text x="1090.0" y="148.0" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">Radiological Reference Tumour Mask</text>
+<text x="1090.0" y="162.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">(Entered ONLY at Evaluation Stage — Never Leaked)</text>
+<text x="1090.0" y="177.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Canonical UCSF-PDGM Labels: {0:BG, 1:NCR/NET, 2:ED, 4:ET}</text>
+<text x="1090.0" y="191.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Held-out test subjects frozen prior to all training</text>
+<text x="1090.0" y="206.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Plus compatible CFB-GBM GTV domain-shift benchmark</text>
+<rect x="40.0" y="275.0" width="990.0" height="205.0" rx="8" ry="8" fill="#F0FDF4" stroke="#166534" stroke-width="1.5" />
+<rect x="40.0" y="275.0" width="990.0" height="28.0" rx="8" ry="8" fill="#166534" fill-opacity="0.12" stroke="#166534" stroke-width="1" />
+<text x="535.0" y="293.2" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="700" text-anchor="middle">Primary Model Chain — Experiment E01: Pinned nnU-Net V2 (3d_fullres, MONAI 1.6.2 + nnunetv2==2.8.1)</text>
+<rect x="58.0" y="320.0" width="215.0" height="135.0" rx="8" ry="8" fill="#D5E8D4" stroke="#166534" stroke-width="1.5" />
+<text x="66.0" y="367.8" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Plan &amp; Preprocess</text>
+<text x="66.0" y="382.3" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• nnUNetv2_plan_and_preprocess</text>
+<text x="66.0" y="396.9" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Fingerprint + Z-score norm</text>
+<text x="66.0" y="411.4" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Inject frozen splits_final.json</text>
+<rect x="300.0" y="320.0" width="230.0" height="135.0" rx="8" ry="8" fill="#D5E8D4" stroke="#166534" stroke-width="1.5" />
+<text x="308.0" y="360.6" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Colab GPU Training</text>
+<text x="308.0" y="375.1" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• 3D Full-Res U-Net (4→4 ch)</text>
+<text x="308.0" y="389.6" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Frozen epoch budget (pilot→full)</text>
+<text x="308.0" y="404.1" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• --c Resume + Drive ckpt sync</text>
+<text x="308.0" y="418.6" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Log GPU, VRAM &amp; wall time</text>
+<rect x="558.0" y="320.0" width="210.0" height="135.0" rx="8" ry="8" fill="#D5E8D4" stroke="#166534" stroke-width="1.5" />
+<text x="566.0" y="375.1" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Sliding-Window Prediction</text>
+<text x="566.0" y="389.6" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• nnUNetv2_predict on imagesTs</text>
+<text x="566.0" y="404.1" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Output raw labels {0,1,2,3}</text>
+<rect x="795.0" y="320.0" width="218.0" height="135.0" rx="8" ry="8" fill="#D5E8D4" stroke="#166534" stroke-width="1.5" />
+<text x="803.0" y="360.6" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">Postprocessing &amp; Affine Gate</text>
+<text x="803.0" y="375.1" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Invert labels: 3 → 4 (ET)</text>
+<text x="803.0" y="389.6" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Assert exact 4×4 source affine</text>
+<text x="803.0" y="404.1" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Immutable SHA-256 NIfTI mask</text>
+<text x="803.0" y="418.6" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Register SegmentationRunInputs</text>
+<rect x="40.0" y="510.0" width="990.0" height="170.0" rx="8" ry="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.5" />
+<rect x="40.0" y="510.0" width="990.0" height="28.0" rx="8" ry="8" fill="#1E40AF" fill-opacity="0.12" stroke="#1E40AF" stroke-width="1" />
+<text x="535.0" y="528.2" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="700" text-anchor="middle">Parallel Architectural Comparison — Experiment E02: MONAI SegResNet 3D (Identical Splits &amp; 4 Channels — NOT in E01 Chain)</text>
+<rect x="58.0" y="552.0" width="300.0" height="110.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="66.0" y="580.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">MONAI 1.6.2 SegResNet 3D</text>
+<text x="66.0" y="594.6" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Same 4 channels &amp; patient splits</text>
+<text x="66.0" y="609.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• DiceCE Loss + AdamW + AMP</text>
+<text x="66.0" y="623.6" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• .safetensors Drive checkpoint sync</text>
+<text x="66.0" y="638.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Peak VRAM &amp; latency telemetry</text>
+<rect x="395.0" y="552.0" width="290.0" height="110.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="403.0" y="587.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Sliding-Window Inference</text>
+<text x="403.0" y="601.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• MONAI sliding_window_inference</text>
+<text x="403.0" y="616.4" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Invert labels 3 → 4</text>
+<text x="403.0" y="630.9" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Assert exact 4×4 source affine</text>
+<rect x="722.0" y="552.0" width="290.0" height="110.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="730.0" y="587.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">Controlled Benchmark Output</text>
+<text x="730.0" y="601.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• SegResNet predicted mask</text>
+<text x="730.0" y="616.4" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Direct comparison vs E01 on</text>
+<text x="730.0" y="630.9" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  accuracy, VRAM &amp; inference time</text>
+<rect x="1080.0" y="275.0" width="530.0" height="320.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="1092.0" y="342.7" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">3. Physical-Spacing Evaluation Engine</text>
+<text x="1092.0" y="357.2" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">(ml/segmentation/metrics.py)</text>
+<text x="1092.0" y="371.8" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">Hard Precondition:</text>
+<text x="1092.0" y="386.3" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">✓ assert_same_physical_space(ref, pred)</text>
+<text x="1092.0" y="400.8" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">5 GBM Compartments:</text>
+<text x="1092.0" y="415.3" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• WT (1|2|4) · TC (1|4) · ET (4)</text>
+<text x="1092.0" y="429.8" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• NCR/NET (1) · ED (2)</text>
+<text x="1092.0" y="444.4" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">Physical Metrics (spacing_mm):</text>
+<text x="1092.0" y="458.9" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Dice · IoU (Jaccard)</text>
+<text x="1092.0" y="473.4" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• HD95 (mm) · Surface Dice (1mm / 2mm)</text>
+<text x="1092.0" y="487.9" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Sensitivity · Specificity</text>
+<text x="1092.0" y="502.4" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Volume Error (cm³ &amp; %)</text>
+<text x="1092.0" y="517.0" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">Cross-Cohort Check:</text>
+<text x="1092.0" y="531.5" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• CFB-GBM GTV domain-shift eval</text>
+<rect x="1080.0" y="610.0" width="530.0" height="70.0" rx="8" ry="8" fill="#F8CECC" stroke="#B91C1C" stroke-width="1.5" />
+<text x="1090.0" y="639.8" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">Geometry Mismatch Guard</text>
+<text x="1090.0" y="654.4" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">Any prediction with shifted affine or non-integer labels is REJECTED before scoring or clinical UI display.</text>
+<rect x="40.0" y="720.0" width="1570.0" height="90.0" rx="8" ry="8" fill="#F5F5F5" stroke="#475569" stroke-width="1.5" />
+<text x="52.0" y="745.3" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">4. Provenance Persistence, Versioned Review &amp; Phase 6 Handoff</text>
+<text x="52.0" y="759.8" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• PostgreSQL 19: model_versions (checkpoint SHA-256), segmentations (ai_predicted / expert_edited), segmentation_runs, segmentation_run_inputs (composite FKs), evaluation_results</text>
+<text x="52.0" y="774.4" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• React AI Segmentation Workspace (Page 05): Cornerstone3D 3-Plane MPR (AI vs Reference vs Difference Map TP/FP/FN) + Researcher Approval / Versioned Edits</text>
+<text x="52.0" y="788.9" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Downstream Handoff: Approved tumour mask enters Phase 6 (E03 Calibrated ADC Habitat Analysis — strictly separated from supervised training)</text>
+<path d="M 360.0 175.0 L 380.0 175.0 L 380.0 175.0 L 400.0 175.0" fill="none" stroke="#1E40AF" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 610.0 235.0 L 610.0 255.0 L 535.0 255.0 L 535.0 275.0" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#arrow)" />
+<text x="572.5" y="250.0" fill="#166534" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Primary E01</text>
+<path d="M 610.0 235.0 L 610.0 372.5 L 535.0 372.5 L 535.0 510.0" fill="none" stroke="#1E40AF" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+<text x="572.5" y="367.5" fill="#1E40AF" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Identical Splits (E02)</text>
+<path d="M 273.0 387.5 L 286.5 387.5 L 286.5 387.5 L 300.0 387.5" fill="none" stroke="#166534" stroke-width="1.5" marker-end="url(#arrow)" />
+<path d="M 530.0 387.5 L 544.0 387.5 L 544.0 387.5 L 558.0 387.5" fill="none" stroke="#166534" stroke-width="1.5" marker-end="url(#arrow)" />
+<path d="M 768.0 387.5 L 781.5 387.5 L 781.5 387.5 L 795.0 387.5" fill="none" stroke="#166534" stroke-width="1.5" marker-end="url(#arrow)" />
+<path d="M 358.0 607.0 L 376.5 607.0 L 376.5 607.0 L 395.0 607.0" fill="none" stroke="#1E40AF" stroke-width="1.5" marker-end="url(#arrow)" />
+<path d="M 685.0 607.0 L 703.5 607.0 L 703.5 607.0 L 722.0 607.0" fill="none" stroke="#1E40AF" stroke-width="1.5" marker-end="url(#arrow)" />
+<path d="M 1030.0 377.5 L 1055.0 377.5 L 1055.0 435.0 L 1080.0 435.0" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#arrow)" />
+<text x="1055.0" y="401.2" fill="#166534" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">E01 Mask</text>
+<path d="M 1030.0 595.0 L 1055.0 595.0 L 1055.0 435.0 L 1080.0 435.0" fill="none" stroke="#1E40AF" stroke-width="2" marker-end="url(#arrow)" />
+<text x="1055.0" y="510.0" fill="#1E40AF" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">E02 Mask</text>
+<path d="M 1345.0 235.0 L 1345.0 255.0 L 1345.0 255.0 L 1345.0 275.0" fill="none" stroke="#B45309" stroke-width="2.5" marker-end="url(#arrow)" />
+<text x="1345.0" y="250.0" fill="#B45309" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Reference Mask (Eval Only)</text>
+<path d="M 1080.0 435.0 L 1345.0 435.0 L 1345.0 765.0 L 1610.0 765.0" fill="none" stroke="#6B21A8" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1345.0 595.0 L 1345.0 602.5 L 1345.0 602.5 L 1345.0 610.0" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+</svg>

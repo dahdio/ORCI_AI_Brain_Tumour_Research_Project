@@ -1,0 +1,66 @@
+{
+  "claim_2024_summary": {
+    "in_progress_colab_count": 1,
+    "total_items_audited": 19,
+    "verified_count": 18
+  },
+  "database_record": {
+    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+    "id": "b8f617eb-eca2-440c-90c8-a709463daa4c",
+    "name": "Calibrated ADC Habitat Analysis (Q25 vs 3-Cluster K-means) & Candidate BTV",
+    "split_manifest_sha256": null,
+    "status": "active"
+  },
+  "disclaimer": "RESEARCH PROTOTYPE / IN-SILICO SIMULATION ONLY \u2014 NOT FOR CLINICAL DIAGNOSIS OR TREATMENT DELIVERY",
+  "experiment_code": "E03",
+  "explicit_limitations": [
+    "Stage-1 retrospective TCIA in-silico evaluation only; zero clinical treatment delivery claims.",
+    "Full 368-patient Colab GPU training & matched CFB-GBM batch optimization tracked honestly without fabricating interim patient scores.",
+    "Candidate Low-ADC habitats represent quantitative imaging subregions, not histologically confirmed high cellularity."
+  ],
+  "failure_case_audit": {
+    "cfb_gbm_rt_intake_gaps": {
+      "dose_inspection_ready": 194,
+      "explanation": "RT re-optimization requires verified planning CT + OAR RTSTRUCT + rigid MRI-CT fusion + calibrated Candidate BTV; never fabricated or silently imputed.",
+      "rt_reopt_ready_at_intake": 0,
+      "total_patients": 264
+    },
+    "e04b_synthetic_oar_violation_verification": {
+      "blocked_from_feasible_label": true,
+      "brainstem_dmax_gy": 70.1,
+      "brainstem_limit_gy": 54.0,
+      "observed_feasibility_status": "infeasible_oar_violation",
+      "scenario": "Brainstem-abutting synthetic BTV stress-test"
+    },
+    "generated_at_utc": "2026-12-17T07:06:07.042497+00:00",
+    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+    "ucsf_pdgm_cohort_exclusions": {
+      "excluded_total": 133,
+      "exclusion_reasons": {
+        "FOLLOWUP_SCAN": 6,
+        "NON_GBM_DIAGNOSIS": 127
+      },
+      "included_adult_idh_wt_gbm": 368,
+      "total_rows": 501
+    }
+  },
+  "frozen_manifest": {
+    "calibration_gate_enforced": true,
+    "evidence_boundary": "inter_method_agreement_not_histological_validation",
+    "execution_status": "verified_on_calibrated_phantom_ready_for_tcia_adc_cohort",
+    "experiment_code": "E03",
+    "frozen_at_utc": "2026-12-17T07:06:07.042497+00:00",
+    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+    "methods": [
+      "percentile_threshold (Q25 primary; Q20/Q10 sensitivity)",
+      "kmeans (k=3, seed=42, H1<H2<H3)"
+    ],
+    "necrosis_excluded_core_blocked_on_combined_ncr_net": true,
+    "required_adc_unit": "mm2/s",
+    "title": "Calibrated Intratumoral ADC Habitat Comparison (Q25/Q20/Q10 vs 3-Cluster K-Means) & Candidate BTV"
+  },
+  "generated_at_utc": "2026-12-17T07:54:02.669710+00:00",
+  "report_sha256": "8bee3177a2936eb016a6330964b8d82b9ebab73d8f5d893a219624b15a2b65a5",
+  "report_type": "experiment_reproducible_research_report",
+  "report_version": "1.0.0"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_2024_summary": {
+    "in_progress_colab_count": 1,
+    "total_items_audited": 19,
+    "verified_count": 18
+  },
+  "database_record": {
+    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+    "id": "a385c33f-fbd3-4417-9063-78ca374d507d",
+    "name": "nnU-Net V2 3D Full-Resolution Tumour Segmentation",
+    "split_manifest_sha256": "2b02103885543099aae7e70a6eeb12481878328e0e23e2dc10848801c4ac030b",
+    "status": "configured"
+  },
+  "disclaimer": "RESEARCH PROTOTYPE / IN-SILICO SIMULATION ONLY \u2014 NOT FOR CLINICAL DIAGNOSIS OR TREATMENT DELIVERY",
+  "experiment_code": "E01",
+  "explicit_limitations": [
+    "Stage-1 retrospective TCIA in-silico evaluation only; zero clinical treatment delivery claims.",
+    "Full 368-patient Colab GPU training & matched CFB-GBM batch optimization tracked honestly without fabricating interim patient scores.",
+    "Candidate Low-ADC habitats represent quantitative imaging subregions, not histologically confirmed high cellularity."
+  ],
+  "failure_case_audit": {
+    "cfb_gbm_rt_intake_gaps": {
+      "dose_inspection_ready": 194,
+      "explanation": "RT re-optimization requires verified planning CT + OAR RTSTRUCT + rigid MRI-CT fusion + calibrated Candidate BTV; never fabricated or silently imputed.",
+      "rt_reopt_ready_at_intake": 0,
+      "total_patients": 264
+    },
+    "e04b_synthetic_oar_violation_verification": {
+      "blocked_from_feasible_label": true,
+      "brainstem_dmax_gy": 70.1,
+      "brainstem_limit_gy": 54.0,
+      "observed_feasibility_status": "infeasible_oar_violation",
+      "scenario": "Brainstem-abutting synthetic BTV stress-test"
+    },
+    "generated_at_utc": "2026-12-17T07:06:07.042497+00:00",
+    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+    "ucsf_pdgm_cohort_exclusions": {
+      "excluded_total": 133,
+      "exclusion_reasons": {
+        "FOLLOWUP_SCAN": 6,
+        "NON_GBM_DIAGNOSIS": 127
+      },
+      "included_adult_idh_wt_gbm": 368,
+      "total_rows": 501
+    }
+  },
+  "frozen_manifest": {
+    "adc_excluded_per_adr004": true,
+    "channels": [
+      "0000=T1",
+      "0001=T1ce",
+      "0002=T2",
+      "0003=FLAIR"
+    ],
+    "colab_notebook": "AI-LATS/scripts/phase5/02_colab_gpu_e01_nnunetv2_runner.ipynb",
+    "dataset": {
+      "included_gbm_cases": 368,
+      "name": "UCSF-PDGM",
+      "version": "v5"
+    },
+    "execution_status": "frozen_ready_for_colab_gpu_batch",
+    "experiment_code": "E01",
+    "frozen_at_utc": "2026-12-17T07:06:07.042497+00:00",
+    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+    "pinned_versions": {
+      "monai": "1.6.2",
+      "nnunetv2": "2.8.1"
+    },
+    "split_manifests": {
+      "gbm368_sha256": null,
+      "patient_level_zero_leakage_verified": true,
+      "pilot10_sha256": null
+    },
+    "title": "Primary 3D Anatomical Glioma Segmentation \u2014 nnU-Net V2 (3d_fullres)"
+  },
+  "generated_at_utc": "2026-12-17T07:54:02.613933+00:00",
+  "report_sha256": "796d0c45c75dbbed48132a956d0f2f9ae9acd8ed8917ed87fd0997f6b9dfa539",
+  "report_type": "experiment_reproducible_research_report",
+  "report_version": "1.0.0"
+}

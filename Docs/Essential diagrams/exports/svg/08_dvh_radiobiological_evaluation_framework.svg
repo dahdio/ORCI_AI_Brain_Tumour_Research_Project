@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1690" height="931" viewBox="0 0 1690 931">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+  </marker>
+</defs>
+<rect x="0" y="0" width="1690" height="931" fill="#FFFFFF" />
+<rect x="30.0" y="20.0" width="1620.0" height="58.0" rx="8" ry="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+<text x="840.0" y="42.4" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="14.0" font-weight="700" text-anchor="middle">Diagram 08 — AI-LATS DVH, OAR Constraint &amp; Sensitivity-Bounded Radiobiological Evaluation Framework (Phase 8 / Milestone 4b)</text>
+<text x="840.0" y="60.9" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="14.0" font-weight="400" text-anchor="middle">Locked DVH Binning (% &amp; cm³) • Hard OAR Infeasibility Safety Gate • Paired LQ+Poisson TCP (Low/Central/High) • Validated-Only LKB NTCP</text>
+<rect x="30.0" y="108.0" width="235.0" height="145.0" rx="8" ry="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" />
+<text x="40.0" y="146.3" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">Entity 1 — Clinical RTDOSE</text>
+<text x="40.0" y="160.8" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">(Strictly Separated Reference)</text>
+<text x="40.0" y="175.3" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Retrospective BTV baseline</text>
+<text x="40.0" y="189.8" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Never silently mixed into</text>
+<text x="40.0" y="204.4" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  paired Plan A vs Plan B</text>
+<text x="40.0" y="218.9" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Distinct provenance badge</text>
+<rect x="295.0" y="105.0" width="640.0" height="395.0" rx="8" ry="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.5" />
+<rect x="295.0" y="105.0" width="640.0" height="28.0" rx="8" ry="8" fill="#1E40AF" fill-opacity="0.12" stroke="#1E40AF" stroke-width="1" />
+<text x="615.0" y="123.2" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="700" text-anchor="middle">Branch A — Conventional Plan A (matrad_conventional_plan_a · 60 Gy / 30 fx)</text>
+<rect x="315.0" y="147.0" width="285.0" height="72.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="325.0" y="170.6" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">1A. Plan A Physical Dose Grid (Gy)</text>
+<text x="325.0" y="185.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Verified SHA-256 NIfTI aligned to CT</text>
+<text x="325.0" y="199.6" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Uniform anatomical PTV prescription</text>
+<rect x="620.0" y="147.0" width="295.0" height="82.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="630.0" y="168.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">2A. Target &amp; Normal Brain Metrics</text>
+<text x="630.0" y="182.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• PTV / BTV: D98, D95, D50, Dmean, D2</text>
+<text x="630.0" y="197.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Paddick CI · ICRU HI · GI / R50% spill</text>
+<text x="630.0" y="211.9" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• NormalBrain (BODY−PTV): Dmean, Vx (% &amp; cm³)</text>
+<rect x="315.0" y="245.0" width="285.0" height="85.0" rx="8" ry="8" fill="#FFF2CC" stroke="#B45309" stroke-width="1.5" />
+<text x="325.0" y="267.8" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">3A. Critical OAR Dose Audit</text>
+<text x="325.0" y="282.3" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Brainstem, Optic Chiasm, Optic Nerves L/R</text>
+<text x="325.0" y="296.9" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Dmax &amp; D0.03cc vs QUANTEC/RTOG ≤ 54 Gy</text>
+<text x="325.0" y="311.4" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Explicit PASS / FAIL &amp; dose margin (Gy)</text>
+<rect x="620.0" y="250.0" width="295.0" height="80.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="630.0" y="277.6" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">4A. Locked-Bin DVH (0–85 Gy @ 0.25 Gy)</text>
+<text x="630.0" y="292.1" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Cumulative (% &amp; cm³) + Differential DVH</text>
+<text x="630.0" y="306.6" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Exact shared dose axis with Plan B</text>
+<rect x="315.0" y="360.0" width="600.0" height="115.0" rx="8" ry="8" fill="#D5E8D4" stroke="#166534" stroke-width="1.5" />
+<text x="325.0" y="397.8" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">5A. Plan A Radiobiology (Identical Assumptions)</text>
+<text x="325.0" y="412.3" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Model-Estimated LQ + Poisson TCP (Low / Central / High bounds)</text>
+<text x="325.0" y="426.9" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Validated-Only LKB EQD2-gEUD NTCP (Brainstem, Chiasm, Optic Nerves);</text>
+<text x="325.0" y="441.4" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  Unvalidated organs (NormalBrain, Cochlea) → Future Extension</text>
+<rect x="965.0" y="105.0" width="685.0" height="395.0" rx="8" ry="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5" />
+<rect x="965.0" y="105.0" width="685.0" height="28.0" rx="8" ry="8" fill="#B45309" fill-opacity="0.12" stroke="#B45309" stroke-width="1" />
+<text x="1307.5" y="123.2" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="700" text-anchor="middle">Branch B — ADC-Guided SIB Plan B (matrad_adc_sib_plan_b · PTV 60 Gy / Candidate BTV 70 Gy)</text>
+<rect x="985.0" y="147.0" width="305.0" height="72.0" rx="8" ry="8" fill="#FFF2CC" stroke="#B45309" stroke-width="1.5" />
+<text x="995.0" y="170.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">1B. Plan B Physical Dose Grid (Gy)</text>
+<text x="995.0" y="185.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Verified SHA-256 NIfTI aligned to CT</text>
+<text x="995.0" y="199.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Identical machine/grid/OARs + BTV SIB</text>
+<rect x="1310.0" y="147.0" width="320.0" height="82.0" rx="8" ry="8" fill="#FFF2CC" stroke="#B45309" stroke-width="1.5" />
+<text x="1320.0" y="168.3" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">2B. Target &amp; Normal Brain Metrics</text>
+<text x="1320.0" y="182.8" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• PTV / BTV: D98, D95, D50, Dmean, D2</text>
+<text x="1320.0" y="197.3" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Paddick CI · ICRU HI · GI / R50% spill</text>
+<text x="1320.0" y="211.9" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• NormalBrain (BODY−PTV): Dmean, Vx (% &amp; cm³)</text>
+<rect x="985.0" y="245.0" width="305.0" height="85.0" rx="8" ry="8" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5" />
+<text x="995.0" y="267.8" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">3B. Critical OAR Dose Audit</text>
+<text x="995.0" y="282.3" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Brainstem, Optic Chiasm, Optic Nerves L/R</text>
+<text x="995.0" y="296.9" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Dmax &amp; D0.03cc vs QUANTEC/RTOG ≤ 54 Gy</text>
+<text x="995.0" y="311.4" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Any critical FAIL → infeasible_oar_violation</text>
+<rect x="1310.0" y="250.0" width="320.0" height="80.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="1320.0" y="277.6" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">4B. Locked-Bin DVH (0–85 Gy @ 0.25 Gy)</text>
+<text x="1320.0" y="292.1" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Cumulative (% &amp; cm³) + Differential DVH</text>
+<text x="1320.0" y="306.6" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Exact shared dose axis with Plan A</text>
+<rect x="985.0" y="360.0" width="645.0" height="115.0" rx="8" ry="8" fill="#D5E8D4" stroke="#166534" stroke-width="1.5" />
+<text x="995.0" y="397.8" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">5B. Plan B Radiobiology (Identical Assumptions)</text>
+<text x="995.0" y="412.3" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Model-Estimated LQ + Poisson TCP (Low / Central / High bounds)</text>
+<text x="995.0" y="426.9" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Validated-Only LKB EQD2-gEUD NTCP (Brainstem, Chiasm, Optic Nerves);</text>
+<text x="995.0" y="441.4" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  Unvalidated organs (NormalBrain, Cochlea) → Future Extension</text>
+<rect x="30.0" y="295.0" width="235.0" height="150.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="40.0" y="335.8" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">Independent DVH Verification</text>
+<text x="40.0" y="350.3" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">3D Slicer + SlicerRT</text>
+<text x="40.0" y="364.8" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Compare D98, D95, D50,</text>
+<text x="40.0" y="379.4" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  Dmean, Dmax vs CSV export</text>
+<text x="40.0" y="393.9" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Tolerance: ≤ 0.5 Gy / ≤ 1.0%</text>
+<text x="40.0" y="408.4" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Updates slicerrt_cross_checked</text>
+<polygon points="175.0,535.0 320.0,600.0 175.0,665.0 30.0,600.0" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5" />
+<text x="175.0" y="587.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="middle">6. Hard OAR Safety Gate</text>
+<text x="175.0" y="602.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Do ALL critical serial OARs pass</text>
+<text x="175.0" y="616.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">QUANTEC / RTOG constraints?</text>
+<rect x="30.0" y="705.0" width="290.0" height="115.0" rx="8" ry="8" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5" />
+<text x="40.0" y="735.6" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">SAFETY BLOCK — INFEASIBLE PLAN</text>
+<text x="40.0" y="750.1" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Prominent red OAR violation banner</text>
+<text x="40.0" y="764.6" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• feasibility_status = &#x27;infeasible_oar_violation&#x27;</text>
+<text x="40.0" y="779.1" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• BLOCKED from ever being labelled &#x27;feasible&#x27;</text>
+<text x="40.0" y="793.6" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Reported transparently in E04a / E04b tables</text>
+<rect x="360.0" y="535.0" width="1290.0" height="140.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="374.0" y="578.1" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">7. Final Paired Comparative Evaluation &amp; Workstation Analytics (apps/web/src/features/comparison/)</text>
+<text x="374.0" y="592.6" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Overlaid Cumulative &amp; Differential DVH (Locked 0–85 Gy axis, % vs cm³ volume toggle, Plan A solid vs Plan B dashed)</text>
+<text x="374.0" y="607.1" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Side-by-Side 2D Axial Dose &amp; Dose-Difference Maps: ΔDose = Plan B − Plan A (diverging Gy colourmap + target/OAR contours)</text>
+<text x="374.0" y="621.6" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Paired ΔTCP = TCP(Plan B) − TCP(Plan A) with Mandatory Low / Central / High Uncertainty Bands &amp; Cited Literature Provenance</text>
+<text x="374.0" y="636.1" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Paired Cohort Dot-Plots (Plan A → Plan B) + Validated-Only NTCP Table (Unvalidated organs marked &#x27;Future Extension&#x27;)</text>
+<rect x="360.0" y="715.0" width="1290.0" height="68.0" rx="8" ry="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" />
+<text x="1005.0" y="743.8" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="middle">PostgreSQL 19 Authoritative Evaluation Records (ADR-002)</text>
+<text x="1005.0" y="758.4" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">dose_results (dvh_jsonb, target_metrics_jsonb, oar_constraints_status_jsonb, tcp_estimates_jsonb, ntcp_estimates_jsonb, slicerrt_cross_checked)  •  evaluation_results (paired_in_silico_plan)</text>
+<rect x="30.0" y="855.0" width="1620.0" height="36.0" rx="8" ry="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+<text x="840.0" y="874.9" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Colour Convention:  Blue = Conventional Plan A  |  Amber = ADC-Guided SIB Plan B &amp; Safety Gate  |  Green = Radiobiology (TCP/NTCP)  |  Purple = DVH, SlicerRT &amp; Comparative Evaluation  |  Grey = Clinical Reference &amp; Postgres  |  Red = OAR Violation Block</text>
+<path d="M 600.0 183.0 L 610.0 183.0 L 610.0 188.0 L 620.0 188.0" fill="none" stroke="#1E40AF" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 457.5 219.0 L 457.5 232.0 L 457.5 232.0 L 457.5 245.0" fill="none" stroke="#1E40AF" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 767.5 229.0 L 767.5 239.5 L 767.5 239.5 L 767.5 250.0" fill="none" stroke="#6B21A8" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 620.0 290.0 L 767.5 290.0 L 767.5 417.5 L 915.0 417.5" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1290.0 183.0 L 1300.0 183.0 L 1300.0 188.0 L 1310.0 188.0" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1137.5 219.0 L 1137.5 232.0 L 1137.5 232.0 L 1137.5 245.0" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1470.0 229.0 L 1470.0 239.5 L 1470.0 239.5 L 1470.0 250.0" fill="none" stroke="#6B21A8" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1310.0 290.0 L 1470.0 290.0 L 1470.0 417.5 L 1630.0 417.5" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 935.0 302.5 L 647.5 302.5 L 647.5 605.0 L 360.0 605.0" fill="none" stroke="#6B21A8" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1307.5 500.0 L 1307.5 517.5 L 1005.0 517.5 L 1005.0 535.0" fill="none" stroke="#6B21A8" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 265.0 370.0 L 280.0 370.0 L 280.0 302.5 L 295.0 302.5" fill="none" stroke="#6B21A8" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+<path d="M 295.0 302.5 L 307.5 302.5 L 307.5 600.0 L 320.0 600.0" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 175.0 665.0 L 175.0 685.0 L 175.0 685.0 L 175.0 705.0" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#arrow)" />
+<text x="175.0" y="680.0" fill="#B91C1C" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">FAIL</text>
+<path d="M 320.0 600.0 L 340.0 600.0 L 340.0 605.0 L 360.0 605.0" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#arrow)" />
+<text x="340.0" y="597.5" fill="#166534" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">PASS (Feasible)</text>
+<path d="M 1005.0 675.0 L 1005.0 695.0 L 1005.0 695.0 L 1005.0 715.0" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+</svg>

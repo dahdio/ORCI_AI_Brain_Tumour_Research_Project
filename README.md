@@ -76,13 +76,15 @@ ORCI_AI_Brain_Tumour_Research_Project/
 | **Phase 7** | `matRad v3.2.3` Octave Adapter, MRI-CT Fusion, DICOM RTSTRUCT, 3-Entity E04a/E04b Planning & Diagram `07` (**Milestone 4a**) | **Completed** | [`phase7_verification_report.md`](AI-LATS/docs/phase7/phase7_verification_report.md) (Live browser + `45/45` tests passed) |
 | **Phase 8** | DVH (`%`/`cm³`), OAR Safety Gate, Sensitivity-Bounded TCP, Validated-Only NTCP, Comparative UI & Diagram `08` (**Milestone 4b**) | **Completed** | [`phase8_verification_report.md`](AI-LATS/docs/phase8/phase8_verification_report.md) (Live browser + `51/51` tests passed) |
 | **Phase 9** | 5-Tier Verification (Unit, Integration, Data Contracts, Adversarial, Golden E2E), Patient Biostatistics, Frozen E01–E04 & CLAIM 2024 Audit | **Completed** | [`phase9_verification_report.md`](AI-LATS/docs/phase9/phase9_verification_report.md) (`63/63` 5-tier tests passed + Drive archive) |
-| **Phase 10** | Hardening, Exportable Research Reports & Stage-2 ORCI Governance Readiness | Upcoming | — |
+| **Phase 10** | Reproducible PDF+JSON Reports, 12 Diagram SVG/300-DPI PNG Exports, 5 Thesis Figures, 12-Step Live Demo & Stage-2 ORCI Protocol | **Completed** | [`phase10_verification_report.md`](AI-LATS/docs/phase10/phase10_verification_report.md) (Live 12-step demo + `65/65` 5-tier tests passed) |
 
 ---
 
 ## Key Documentation & Diagrams
 
-- **Scientific Protocol & Terminology Governance:** [`AI-LATS/docs/research/protocol_v1.md`](AI-LATS/docs/research/protocol_v1.md)
+- **Scientific Protocol & Stage-2 ORCI Governance:** [`protocol_v1.md`](AI-LATS/docs/research/protocol_v1.md) · [`orci_validation_protocol.md`](AI-LATS/docs/research/orci_validation_protocol.md)
+- **Supervisor 12-Step Live Demo Playbook:** [`supervisor_12_step_demo_script.md`](AI-LATS/docs/phase10/supervisor_12_step_demo_script.md)
+- **Thesis Figures (300-DPI) & Frozen Paired PDF/JSON Reports:** [`Docs/Thesis_Figures/`](Docs/Thesis_Figures/) · [`Docs/Frozen_Reports/`](Docs/Frozen_Reports/) · [`Docs/Essential diagrams/exports/`](Docs/Essential%20diagrams/exports/)
 - **Architecture Decision Records (`ADR-001` – `ADR-005`):** [`AI-LATS/docs/decisions/`](AI-LATS/docs/decisions/)
 - **OpenAPI v1 Specification & Generated TypeScript Contracts:** [`openapi_v1.json`](AI-LATS/docs/phase2/openapi_v1.json) · [`api.generated.ts`](AI-LATS/apps/web/src/types/api.generated.ts)
 - **Research Handbook & Playbook (Rev 2.1.1):** [`AI_LATS_Research_and_Prototype_Handbook_Rev2.1.1.md`](Docs/AI_LATS_Research_and_Prototype_Handbook_Rev2.1.1.md) · [`AI_LATS_10_Phase_Development_Playbook_Rev2.1.1.md`](Docs/AI_LATS_10_Phase_Development_Playbook_Rev2.1.1.md) · [`AI_LATS_Web_Application_UI_UX_Blueprint.md`](Docs/AI_LATS_Web_Application_UI_UX_Blueprint.md)

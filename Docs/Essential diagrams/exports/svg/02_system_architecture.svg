@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1664" height="1088" viewBox="0 0 1664 1088">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+  </marker>
+</defs>
+<rect x="0" y="0" width="1664" height="1088" fill="#FFFFFF" />
+<rect x="30.0" y="20.0" width="1594.0" height="66.0" rx="2" ry="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+<text x="827.0" y="47.8" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;b style=&quot;font-size:20px&quot;&gt;Diagram 02 — Overall AI-LATS System Architecture (Rev 2.1.1)</text>
+<text x="827.0" y="62.4" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;span style=&quot;font-size:12px;color:#444444&quot;&gt;Five Architectural Layers Across Local Windows 11 Pro Workstation (Zero VMs), Google Drive 5 TB Archive, and Ephemeral Google Colab Batch Compute&lt;/span&gt;</text>
+<rect x="30.0" y="105.0" width="970.0" height="875.0" rx="8" ry="8" fill="#FFFFFF" stroke="#334155" stroke-width="2" />
+<text x="44.0" y="122.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">&lt;b style=&quot;font-size:13px&quot;&gt;LOCAL WINDOWS 11 PRO WORKSTATION (i5-10210U · 16 GB RAM · Intel UHD · Zero Docker/WSL2/VMs)</text>
+<rect x="60.0" y="150.0" width="910.0" height="78.0" rx="8" ry="8" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.5" />
+<text x="515.0" y="176.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="middle">Layer 1 — Presentation</text>
+<text x="515.0" y="191.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;font style=&quot;font-size:11px&quot;&gt;React · Vite · TypeScript · Tailwind CSS</text>
+<text x="515.0" y="205.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Case Context · Readiness Badges · Research-Only Banner · Experiments &amp; Reports&lt;/font&gt;</text>
+<rect x="60.0" y="255.0" width="285.0" height="84.0" rx="8" ry="8" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.5" />
+<text x="202.5" y="277.3" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="middle">Cornerstone3D</text>
+<text x="202.5" y="291.8" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;font style=&quot;font-size:10px&quot;&gt;Axial/Sagittal/Coronal MPR</text>
+<text x="202.5" y="306.4" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Physical Linked Crosshairs</text>
+<text x="202.5" y="320.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Mask &amp; BTV Overlays&lt;/font&gt;</text>
+<rect x="372.0" y="255.0" width="285.0" height="84.0" rx="8" ry="8" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.5" />
+<text x="514.5" y="277.3" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="middle">VTK.js</text>
+<text x="514.5" y="291.8" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;font style=&quot;font-size:10px&quot;&gt;3D Tumour &amp; BTV Surfaces</text>
+<text x="514.5" y="306.4" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">3D Isodose Volumes</text>
+<text x="514.5" y="320.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Separate Display Meshes&lt;/font&gt;</text>
+<rect x="685.0" y="255.0" width="285.0" height="84.0" rx="8" ry="8" fill="#E1D5E7" stroke="#9673A6" stroke-width="1.5" />
+<text x="827.5" y="277.3" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="middle">Plotly.js</text>
+<text x="827.5" y="291.8" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;font style=&quot;font-size:10px&quot;&gt;ADC Histograms (Q25/K-Means)</text>
+<text x="827.5" y="306.4" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Paired Cumulative DVHs</text>
+<text x="827.5" y="320.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">TCP Sensitivity Bands &amp; CSV&lt;/font&gt;</text>
+<rect x="60.0" y="395.0" width="470.0" height="145.0" rx="8" ry="8" fill="#D5E8D4" stroke="#82B366" stroke-width="2" />
+<text x="72.0" y="447.8" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Layer 3 — FastAPI Backend (Process A: services/api/)&lt;hr&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• REST /api/v1 Endpoints · Pydantic v2 Contracts · OpenAPI → TypeScript</text>
+<text x="72.0" y="462.3" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Authenticated Artifact Retrieval Service (Local Cache → Drive API → HTTP Range)</text>
+<text x="72.0" y="476.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Colab Job Manifest Exporter &amp; Signed Idempotent Result Importer</text>
+<text x="72.0" y="491.4" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Governance Guard (Hard-Blocks institutional_restricted Cloud Export)&lt;/font&gt;</text>
+<rect x="555.0" y="395.0" width="415.0" height="145.0" rx="8" ry="8" fill="#D5E8D4" stroke="#82B366" stroke-width="2" />
+<text x="567.0" y="447.8" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Layer 4a — Local Python Worker (Process B: services/worker/)&lt;hr&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Custom redis-py Streams Consumer (XREADGROUP / XACK / XAUTOCLAIM)</text>
+<text x="567.0" y="462.3" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• PostgreSQL Outbox Dispatcher · Job Leases &amp; Heartbeats</text>
+<text x="567.0" y="476.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Lightweight Tasks: Geometry QC, Small ADC/BTV, DVH/TCP, Reports</text>
+<text x="567.0" y="491.4" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• No Heavy 3D GPU Training (Delegated to Colab Batch Runner)&lt;/font&gt;</text>
+<rect x="60.0" y="575.0" width="910.0" height="46.0" rx="8" ry="8" fill="#E2E8F0" stroke="#475569" stroke-width="1.5" />
+<text x="515.0" y="600.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Shared Python Core Package (packages/python/ailats_core/) — Domain Models · Geometry Assertions · SHA-256 Provenance · Storage Client · DB Repositories</text>
+<rect x="60.0" y="675.0" width="305.0" height="125.0" rx="8" ry="8" fill="#F5F5F5" stroke="#666666" stroke-width="2" />
+<text x="212.5" y="710.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="middle">Native PostgreSQL 19.0</text>
+<text x="212.5" y="725.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;font style=&quot;font-size:10px&quot;&gt;PGDATA: C:\Program Files\PostgreSQL\19\data</text>
+<text x="212.5" y="739.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Authoritative Metadata · Transactional Outbox</text>
+<text x="212.5" y="754.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Composite (case_id, artifact_id) FKs · JSONB</text>
+<text x="212.5" y="768.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Zero Medical Binaries Stored in DB&lt;/font&gt;</text>
+<rect x="385.0" y="675.0" width="280.0" height="125.0" rx="8" ry="8" fill="#F5F5F5" stroke="#666666" stroke-width="2" />
+<text x="525.0" y="710.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="middle">Native Memurai Developer 4.3.2</text>
+<text x="525.0" y="725.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;font style=&quot;font-size:10px&quot;&gt;localhost:6379 (Redis 7.2.4 API)</text>
+<text x="525.0" y="739.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Redis Streams Dispatch &amp; Temp Cache Only</text>
+<text x="525.0" y="754.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Dev/Test Only (10-Day Uptime Limit);</text>
+<text x="525.0" y="768.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Stage-2 Linux Swaps to Redis 7+&lt;/font&gt;</text>
+<rect x="685.0" y="675.0" width="285.0" height="125.0" rx="8" ry="8" fill="#F5F5F5" stroke="#666666" stroke-width="2" />
+<text x="827.5" y="710.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="middle">Local Working &amp; Viewing Cache (F:\)</text>
+<text x="827.5" y="725.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;font style=&quot;font-size:10px&quot;&gt;F:\ailats_data\ (68.6 GB Free on F:\)</text>
+<text x="827.5" y="739.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Active Pilot Cases (Bounded Budget)</text>
+<text x="827.5" y="754.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">LRU Viewing Cache for Cornerstone3D</text>
+<text x="827.5" y="768.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">SHA-256 Verified Against PostgreSQL&lt;/font&gt;</text>
+<rect x="60.0" y="845.0" width="910.0" height="44.0" rx="8" ry="8" fill="#E1D5E7" stroke="#9673A6" stroke-width="1.5" />
+<text x="515.0" y="869.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">3D Slicer + SlicerRT (Independent Desktop QA) — Independent DICOM-RT Structure Alignment, Dose Overlay &amp; DVH Cross-Verification</text>
+<rect x="60.0" y="910.0" width="910.0" height="42.0" rx="8" ry="8" fill="#F8CECC" stroke="#B85450" stroke-width="1.5" />
+<text x="515.0" y="932.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Security &amp; Ethics Rule: OAuth tokens &amp; manifest HMAC/signing secrets live in Windows local secrets / Colab Secrets — never in Git or Drive folders.</text>
+<rect x="1060.0" y="105.0" width="564.0" height="335.0" rx="8" ry="8" fill="#F5F5F5" stroke="#666666" stroke-width="2" />
+<text x="1074.0" y="122.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">&lt;b style=&quot;font-size:13px&quot;&gt;PERSISTENT CLOUD ARCHIVE — GOOGLE DRIVE (5 TB)</text>
+<rect x="1085.0" y="150.0" width="245.0" height="75.0" rx="8" ry="8" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.5" />
+<text x="1207.5" y="175.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="middle">/AI-LATS/datasets/</text>
+<text x="1207.5" y="189.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;font style=&quot;font-size:10px&quot;&gt;UCSF-PDGM (NIfTI + ADC Scales)</text>
+<text x="1207.5" y="204.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">CFB-GBM v4 · Burdenko (if DUA allows)&lt;/font&gt;</text>
+<rect x="1355.0" y="150.0" width="245.0" height="75.0" rx="8" ry="8" fill="#D5E8D4" stroke="#82B366" stroke-width="1.5" />
+<text x="1477.5" y="175.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="middle">/AI-LATS/nnunet/ &amp; checkpoints/</text>
+<text x="1477.5" y="189.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;font style=&quot;font-size:10px&quot;&gt;Partitioned .tar Batches</text>
+<text x="1477.5" y="204.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Pinned Model Weights (.safetensors/.pth)&lt;/font&gt;</text>
+<rect x="1085.0" y="245.0" width="245.0" height="78.0" rx="8" ry="8" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.5" />
+<text x="1207.5" y="271.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="middle">/AI-LATS/predictions/ · adc/ · btv/ · rt/</text>
+<text x="1207.5" y="286.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;font style=&quot;font-size:10px&quot;&gt;Immutable Derived Masks, Calibrated ADC,</text>
+<text x="1207.5" y="300.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">BTVs, matRad Dose Grids &amp; Reports&lt;/font&gt;</text>
+<rect x="1355.0" y="245.0" width="245.0" height="78.0" rx="8" ry="8" fill="#E1D5E7" stroke="#9673A6" stroke-width="1.5" />
+<text x="1477.5" y="271.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="middle">/AI-LATS/manifests/ (Exchange)</text>
+<text x="1477.5" y="286.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;font style=&quot;font-size:10px&quot;&gt;Signed job_manifest.json (Outbox)</text>
+<text x="1477.5" y="300.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Signed result_manifest.json (Inbox)&lt;/font&gt;</text>
+<rect x="1085.0" y="345.0" width="515.0" height="70.0" rx="8" ry="8" fill="#FFFFFF" stroke="#999999" stroke-width="1.5" />
+<text x="1342.5" y="381.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Application-level immutability: referenced by external_file_id + SHA-256. Never run random-I/O training directly over mounted Drive.</text>
+<rect x="1060.0" y="510.0" width="564.0" height="470.0" rx="8" ry="8" fill="#FFFFFF" stroke="#D6B656" stroke-width="2" stroke-dasharray="6,4" />
+<text x="1074.0" y="527.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">&lt;b style=&quot;font-size:13px&quot;&gt;EPHEMERAL BATCH COMPUTE — GOOGLE COLAB (Google AI Pro)</text>
+<text x="1074.0" y="541.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">&lt;font style=&quot;font-size:10px;color:#555555&quot;&gt;Disconnected Batch Runner (NOT permanently wired to local DB/Redis)&lt;/font&gt;</text>
+<rect x="1085.0" y="570.0" width="515.0" height="145.0" rx="8" ry="8" fill="#D5E8D4" stroke="#82B366" stroke-width="2" />
+<text x="1097.0" y="615.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Colab GPU Runtime (T4 / L4 — Dynamic)&lt;hr&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Inspect !nvidia-smi, !df -h /content, !free -h</text>
+<text x="1097.0" y="630.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Full Dataset Preprocessing &amp; Calibration</text>
+<text x="1097.0" y="644.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• MONAI Core 1.6.2 + Pinned nnU-Net V2 (E01)</text>
+<text x="1097.0" y="659.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• MONAI SegResNet Comparison (E02)</text>
+<text x="1097.0" y="673.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Bulk 3D Inference &amp; Checkpoint Resume (--c)&lt;/font&gt;</text>
+<rect x="1085.0" y="735.0" width="515.0" height="145.0" rx="8" ry="8" fill="#FFF2CC" stroke="#D6B656" stroke-width="2" />
+<text x="1097.0" y="780.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Colab CPU Runtime (GNU Octave + matRad v3.2.3)&lt;hr&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Verify OS/Octave &amp; TG119 + IPOPT Gate</text>
+<text x="1097.0" y="795.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Load Validated Python-Generated .mat (ct, cst)</text>
+<text x="1097.0" y="809.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Paired Optimization: Plan A (Conv) vs. Plan B (SIB)</text>
+<text x="1097.0" y="824.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Export 3D Physical Dose Grids (Gy), Logs &amp; Telemetry</text>
+<text x="1097.0" y="838.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• MATLAB Fallback Only If Octave/Indexing Blocked&lt;/font&gt;</text>
+<rect x="1085.0" y="900.0" width="515.0" height="55.0" rx="8" ry="8" fill="#F5F5F5" stroke="#666666" stroke-width="1.5" />
+<text x="1342.5" y="929.4" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Temporary Colab VM Staging: /content/work/ — Verify Input SHA-256 → Compute Locally → Verify &amp; Copy Outputs + Signed result_manifest.json Back to Drive</text>
+<rect x="30.0" y="1010.0" width="1594.0" height="38.0" rx="8" ry="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+<text x="827.0" y="1031.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Colour Convention:  [Blue] Imaging &amp; UI Viewer  |  [Green] Backend, AI &amp; ADC  |  [Amber] BTV &amp; Radiotherapy  |  [Purple] Evaluation &amp; Manifests  |  [Grey] Storage, DB &amp; Queue  |  [Red] Security &amp; Governance Boundaries</text>
+<path d="M 202.5 339.0 L 202.5 367.0 L 295.0 367.0 L 295.0 395.0" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+<text x="248.8" y="362.0" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">HTTP REST / JSON / Range Streams</text>
+<path d="M 530.0 467.5 L 295.0 467.5 L 295.0 598.0 L 60.0 598.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="295.0" y="527.8" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Imports</text>
+<path d="M 555.0 467.5 L 762.5 467.5 L 762.5 598.0 L 970.0 598.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="762.5" y="527.8" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Imports</text>
+<path d="M 60.0 598.0 L 212.5 598.0 L 212.5 737.5 L 365.0 737.5" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+<text x="212.5" y="662.8" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Metadata + Outbox Tx</text>
+<path d="M 515.0 621.0 L 515.0 648.0 L 525.0 648.0 L 525.0 675.0" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+<text x="520.0" y="643.0" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">XADD / XREADGROUP / XACK</text>
+<path d="M 970.0 598.0 L 827.5 598.0 L 827.5 737.5 L 685.0 737.5" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+<text x="827.5" y="662.8" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Read / LRU Cache</text>
+<path d="M 1000.0 542.5 L 1030.0 542.5 L 1030.0 272.5 L 1060.0 272.5" fill="none" stroke="#6C8EBF" stroke-width="2.5" marker-end="url(#arrow)" />
+<text x="1030.0" y="402.5" fill="#6C8EBF" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Drive API (OAuth)
+Artifacts + Signed Manifests</text>
+<path d="M 1342.0 440.0 L 1342.0 475.0 L 1342.0 475.0 L 1342.0 510.0" fill="none" stroke="#D6B656" stroke-width="2.5" marker-end="url(#arrow)" />
+<text x="1342.0" y="470.0" fill="#D6B656" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Stage Inputs to /content/work/
+Return Outputs + result_manifest.json</text>
+</svg>

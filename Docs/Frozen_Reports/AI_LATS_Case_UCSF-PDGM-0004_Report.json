@@ -1,0 +1,182 @@
+{
+  "adc_calibration_and_habitats": {
+    "adc_unit": null,
+    "analyses_count": 0,
+    "calibration_status": "not_available",
+    "conversion_method": null,
+    "evidence_boundary": "Candidate Low-ADC Habitat \u2014 statistical inter-method agreement only, NOT histological cellularity validation.",
+    "methods": [],
+    "scale_factor": null
+  },
+  "artifact_provenance_links": [
+    {
+      "artifact_id": "6c1e2d95-27f3-463a-9b73-af0ff03468b3",
+      "role": "modality_T1",
+      "sha256": "519c83d1cac08d15b299707403e94e90b4a9fe6369cf77acf01b754b276147e5"
+    },
+    {
+      "artifact_id": "c2b584a3-a995-4be9-a1bf-21c5071fe59c",
+      "role": "modality_T1ce",
+      "sha256": "398e7a6ec44e795aaf717fbf0fee6b3a11a671c5bc944c13a308ccaf02419176"
+    },
+    {
+      "artifact_id": "863cc4bd-ba91-4bab-9bb5-6401b40621a6",
+      "role": "modality_T2",
+      "sha256": "6662aa3b30670944d73486ba6300b5b9d3a5916e0ba74b225816c0806c5a7824"
+    },
+    {
+      "artifact_id": "f4631605-21fc-454c-b25b-a303a28b444a",
+      "role": "modality_FLAIR",
+      "sha256": "4f85b3a6e253a42f9c04df95f2059d256dd9ac46f68de99553915b7c82e3384b"
+    },
+    {
+      "artifact_id": "e8fc39c6-a1f5-422e-bf8e-f73f907e70fa",
+      "role": "modality_MASK",
+      "sha256": "54e51eb6ae60d8985ed5379a4267438017e2682255418833fac1b704813b483e"
+    }
+  ],
+  "candidate_btv": [],
+  "case": {
+    "case_code": "UCSF-PDGM-0004",
+    "case_id": "f41c421e-c564-49d2-9776-37a2047c793e",
+    "cohort_inclusion_status": "included",
+    "exclusion_reason_code": null,
+    "external_subject_id": "UCSF-PDGM-0004",
+    "readiness": {
+      "adc_ready": false,
+      "clinical_plan_reconstruction_ready": false,
+      "dose_inspection_ready": false,
+      "rt_reopt_ready": false,
+      "segmentation_ready": true
+    },
+    "timepoint_label": "T0"
+  },
+  "dataset_provenance": {
+    "access_tier": "public_open",
+    "cloud_export_allowed": true,
+    "doi": "10.7937/tcia.bdgf-8v37",
+    "license_id": "CC-BY-4.0",
+    "name": "UCSF-PDGM",
+    "version": "v5"
+  },
+  "disclaimer": "RESEARCH PROTOTYPE / IN-SILICO SIMULATION ONLY \u2014 NOT FOR CLINICAL DIAGNOSIS OR TREATMENT DELIVERY",
+  "explicit_limitations": [
+    "Stage-1 public TCIA research prototype; institutional ORCI validation is deferred to Stage 2.",
+    "Low-ADC habitats are imaging-derived candidate regions without stereotactic histological confirmation.",
+    "Model-estimated TCP reflects paired LQ-Poisson sensitivity ranges, never validated clinical survival.",
+    "NTCP is computed strictly for validated QUANTEC LKB organs; unvalidated organs defer to OAR dose limits."
+  ],
+  "generated_at_utc": "2026-12-17T07:54:02.579607+00:00",
+  "modality_availability": [
+    {
+      "artifact_id": "6c1e2d95-27f3-463a-9b73-af0ff03468b3",
+      "modality": "T1",
+      "orientation": "LPS",
+      "qc_status": "passed",
+      "sha256": "519c83d1cac08d15b299707403e94e90b4a9fe6369cf77acf01b754b276147e5",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "source_format": "nifti",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "artifact_id": "c2b584a3-a995-4be9-a1bf-21c5071fe59c",
+      "modality": "T1ce",
+      "orientation": "LPS",
+      "qc_status": "passed",
+      "sha256": "398e7a6ec44e795aaf717fbf0fee6b3a11a671c5bc944c13a308ccaf02419176",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "source_format": "nifti",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "artifact_id": "863cc4bd-ba91-4bab-9bb5-6401b40621a6",
+      "modality": "T2",
+      "orientation": "LPS",
+      "qc_status": "passed",
+      "sha256": "6662aa3b30670944d73486ba6300b5b9d3a5916e0ba74b225816c0806c5a7824",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "source_format": "nifti",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "artifact_id": "f4631605-21fc-454c-b25b-a303a28b444a",
+      "modality": "FLAIR",
+      "orientation": "LPS",
+      "qc_status": "passed",
+      "sha256": "4f85b3a6e253a42f9c04df95f2059d256dd9ac46f68de99553915b7c82e3384b",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "source_format": "nifti",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "artifact_id": "e8fc39c6-a1f5-422e-bf8e-f73f907e70fa",
+      "modality": "MASK",
+      "orientation": "LPS",
+      "qc_status": "passed",
+      "sha256": "54e51eb6ae60d8985ed5379a4267438017e2682255418833fac1b704813b483e",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "source_format": "nifti",
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "radiotherapy_simulation": {
+    "engine_target": "matRad v3.2.3 (GNU Octave 8.4)",
+    "plans": [],
+    "studies_count": 0
+  },
+  "report_sha256": "222e77d92c6b1098eb8a6dbd5f54b4259f97ab4c7900325b6bc186bbc165f42a",
+  "report_type": "case_reproducible_research_report",
+  "report_version": "1.0.0",
+  "segmentation_and_models": {
+    "registered_model_checkpoints": [],
+    "segmentations": [
+      {
+        "artifact_id": "e8fc39c6-a1f5-422e-bf8e-f73f907e70fa",
+        "id": "4d5fd0cf-7750-4e28-8e67-38f2df156744",
+        "review_status": "approved",
+        "source_type": "dataset_reference",
+        "version_number": 1
+      }
+    ]
+  }
+}

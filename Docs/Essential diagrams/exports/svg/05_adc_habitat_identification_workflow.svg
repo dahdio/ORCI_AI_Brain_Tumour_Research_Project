@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="971" viewBox="0 0 1660 971">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+  </marker>
+</defs>
+<rect x="0" y="0" width="1660" height="971" fill="#FFFFFF" />
+<rect x="30.0" y="20.0" width="1590.0" height="58.0" rx="8" ry="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+<text x="825.0" y="42.4" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="14.0" font-weight="700" text-anchor="middle">Diagram 05 — AI-LATS Quantitative ADC Habitat Identification Workflow (Experiment E03)</text>
+<text x="825.0" y="60.9" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="14.0" font-weight="400" text-anchor="middle">Strict Separation from Supervised Segmentation (ADR-004) • Calibrated Physical ADC (mm²/s) • Parallel Q25 Thresholding vs. 3-Cluster K-Means • Inter-Method Agreement Only</text>
+<rect x="40.0" y="110.0" width="380.0" height="115.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="50.0" y="140.5" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">1A. Original Calibrated Physical ADC Volume</text>
+<text x="50.0" y="155.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Artifact kind: adc_calibrated_mm2s</text>
+<text x="50.0" y="169.6" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Physical unit: mm²/s (0.0 – 5.0×10⁻³)</text>
+<text x="50.0" y="184.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Per-exam scale factor applied once (Phase 3)</text>
+<text x="50.0" y="198.6" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Normalized ML ADC copies REJECTED</text>
+<rect x="460.0" y="110.0" width="380.0" height="115.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="470.0" y="126.0" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">1B. Predicted / Reference Tumour Mask</text>
+<text x="470.0" y="140.5" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Explicit Analysis Domain Selection:</text>
+<text x="470.0" y="155.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  - Whole Tumour (WT: labels 1, 2, 4)</text>
+<text x="470.0" y="169.6" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  - Tumour Core (TC: ET + NCR/NET)</text>
+<text x="470.0" y="184.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  - Enhancing Tumour (ET: label 4)</text>
+<text x="470.0" y="198.6" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  - Necrosis-Excluded Core ONLY if dataset</text>
+<text x="470.0" y="213.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">    explicitly separates necrosis from NET</text>
+<polygon points="1090.0,98.0 1260.0,168.0 1090.0,238.0 920.0,168.0" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5" />
+<text x="1090.0" y="141.0" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="middle">2. Server-Side Calibration &amp; Affine Gate</text>
+<text x="1090.0" y="155.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">• calibration_status == &#x27;verified&#x27;?</text>
+<text x="1090.0" y="170.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">• Exact 4×4 affine, shape &amp; orientation match?</text>
+<text x="1090.0" y="184.6" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">• Finite intratumoral ADC voxels &gt; 0?</text>
+<text x="1090.0" y="199.1" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">• Domain policy permitted for dataset?</text>
+<rect x="1310.0" y="110.0" width="310.0" height="115.0" rx="8" ry="8" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5" />
+<text x="1320.0" y="133.3" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">REJECTED (HTTP 403 / Policy Error)</text>
+<text x="1320.0" y="147.8" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Log QC/policy reason in PostgreSQL</text>
+<text x="1320.0" y="162.3" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Block uncalibrated or normalized ADC</text>
+<text x="1320.0" y="176.8" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Block necrosis_excluded_core on</text>
+<text x="1320.0" y="191.4" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  combined NCR/NET datasets (UCSF-PDGM)</text>
+<text x="1320.0" y="205.9" fill="#7F1D1D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Never fabricate metrics or zero-fill</text>
+<rect x="250.0" y="275.0" width="930.0" height="82.0" rx="8" ry="8" fill="#D5E8D4" stroke="#166534" stroke-width="1.5" />
+<text x="262.0" y="296.3" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">3. Intratumoral ADC Extraction &amp; Distribution Statistics (ml/adc_analysis/)</text>
+<text x="262.0" y="310.8" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Extract finite calibrated ADC voxels strictly inside selected tumour domain mask</text>
+<text x="262.0" y="325.4" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Compute min, Q10, Q20, Q25, median (Q50), mean, std, Q75, max (mm²/s) &amp; histogram bins</text>
+<text x="262.0" y="339.9" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Preserve full traceability: adc_artifact_id, segmentation_id, domain_name, voxel_count, voxel_volume_mm3</text>
+<rect x="40.0" y="395.0" width="760.0" height="215.0" rx="8" ry="8" fill="#F0FDF4" stroke="#166534" stroke-width="1.5" />
+<rect x="40.0" y="395.0" width="760.0" height="28.0" rx="8" ry="8" fill="#166534" fill-opacity="0.12" stroke="#166534" stroke-width="1" />
+<text x="420.0" y="413.2" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="700" text-anchor="middle">Method A — Relative Percentile Thresholding (Primary Q25 + Sensitivity Sweep)</text>
+<rect x="60.0" y="440.0" width="340.0" height="145.0" rx="8" ry="8" fill="#D5E8D4" stroke="#166534" stroke-width="1.5" />
+<text x="70.0" y="485.6" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">Primary Q25 Thresholding</text>
+<text x="70.0" y="500.1" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Threshold: T_Q25 = 25th percentile</text>
+<text x="70.0" y="514.6" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  of intratumoral calibrated ADC</text>
+<text x="70.0" y="529.1" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Mask: (DomainMask) ∧ (ADC ≤ T_Q25)</text>
+<text x="70.0" y="543.6" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Output: Candidate Low-ADC Mask (Q25)</text>
+<rect x="435.0" y="440.0" width="345.0" height="145.0" rx="8" ry="8" fill="#D5E8D4" stroke="#166534" stroke-width="1.5" />
+<text x="445.0" y="478.3" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Threshold Sensitivity Sweep</text>
+<text x="445.0" y="492.8" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Q10 (strictest lowest-ADC decile)</text>
+<text x="445.0" y="507.3" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Q20 (stricter quintile)</text>
+<text x="445.0" y="521.9" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Records volume (cm³ &amp; % of domain),</text>
+<text x="445.0" y="536.4" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  mean/median ADC, 26-CC count &amp; centroid</text>
+<text x="445.0" y="550.9" fill="#14532D" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Exposed as Plotly.js marker lines</text>
+<rect x="850.0" y="395.0" width="770.0" height="215.0" rx="8" ry="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.5" />
+<rect x="850.0" y="395.0" width="770.0" height="28.0" rx="8" ry="8" fill="#1E40AF" fill-opacity="0.12" stroke="#1E40AF" stroke-width="1" />
+<text x="1235.0" y="413.2" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="12.0" font-weight="700" text-anchor="middle">Method B — Deterministic 3-Cluster K-Means Habitat Partitioning (Fixed Seed)</text>
+<rect x="870.0" y="440.0" width="350.0" height="145.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="880.0" y="485.6" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">1D Calibrated ADC K-Means (k = 3)</text>
+<text x="880.0" y="500.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Deterministic random_state = 42, n_init = 20</text>
+<text x="880.0" y="514.6" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Fit strictly on intratumoral ADC voxels</text>
+<text x="880.0" y="529.1" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Relabel clusters in ASCENDING order of</text>
+<text x="880.0" y="543.6" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  centroid mean ADC (eliminates label flip)</text>
+<rect x="1250.0" y="440.0" width="350.0" height="145.0" rx="8" ry="8" fill="#DAE8FC" stroke="#1E40AF" stroke-width="1.5" />
+<text x="1260.0" y="478.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">Ordered ADC Habitat Classes</text>
+<text x="1260.0" y="492.8" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• H1 (Lowest centroid ADC): Candidate Low-ADC</text>
+<text x="1260.0" y="507.3" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• H2 (Intermediate centroid ADC): Mid Habitat</text>
+<text x="1260.0" y="521.9" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• H3 (Highest centroid ADC): High-ADC / Cystic</text>
+<text x="1260.0" y="536.4" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Guarantees: μ(H1) &lt; μ(H2) &lt; μ(H3)</text>
+<text x="1260.0" y="550.9" fill="#1E3A8A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Output: Candidate Low-ADC Mask (K-Means H1)</text>
+<rect x="40.0" y="655.0" width="1070.0" height="115.0" rx="8" ry="8" fill="#E1D5E7" stroke="#6B21A8" stroke-width="1.5" />
+<text x="52.0" y="692.8" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">4. E03 Inter-Method Agreement &amp; Repeatability Evaluation (Purple — Strictly Quantitative Agreement, NOT Histological Validation)</text>
+<text x="52.0" y="707.3" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Q25 vs. K-Means H1 Spatial Overlap: 3D Dice, Jaccard/IoU, Volume Difference (cm³ &amp; %), Centroid Shift (mm), 26-Connected-Component Fragmentation</text>
+<text x="52.0" y="721.9" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Optional QIN-GBM Test-Retest Repeatability Module: Within-Subject Coefficient of Variation (wCV), Repeatability Coefficient (RC), Repeatability Dice</text>
+<text x="52.0" y="736.4" fill="#581C87" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Persisted to PostgreSQL evaluation_results with reference_standard = &#x27;inter_method_agreement&#x27;</text>
+<rect x="1150.0" y="655.0" width="470.0" height="115.0" rx="8" ry="8" fill="#FFF2CC" stroke="#B45309" stroke-width="1.5" />
+<text x="1160.0" y="678.3" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="start">5. Candidate Low-ADC Habitat Handoff</text>
+<text x="1160.0" y="692.8" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Approved terminology ONLY:</text>
+<text x="1160.0" y="707.3" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  &quot;Candidate Low-ADC Habitat&quot;</text>
+<text x="1160.0" y="721.9" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">  (NEVER &quot;confirmed high cellularity&quot;)</text>
+<text x="1160.0" y="736.4" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Feeds Diagram 06 (Candidate BTV)</text>
+<text x="1160.0" y="750.9" fill="#78350F" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Plotly.js Histogram + CSV/JSON Export</text>
+<rect x="40.0" y="810.0" width="1580.0" height="58.0" rx="8" ry="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" />
+<text x="830.0" y="833.8" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" text-anchor="middle">PostgreSQL 19 Provenance &amp; Immutable Storage Layer (ADR-002 / ADR-003)</text>
+<text x="830.0" y="848.4" fill="#1E293B" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">adc_analyses  •  habitat_results (Q25, Q20, Q10, H1, H2, H3)  •  artifacts (SHA-256 NIfTI masks, composite (case_id, artifact_id) FKs)  •  artifact_lineage  •  evaluation_results</text>
+<rect x="40.0" y="895.0" width="1580.0" height="36.0" rx="8" ry="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+<text x="830.0" y="914.9" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Colour Convention:  Blue = Calibrated Imaging &amp; K-Means  |  Green = Quantitative ADC Extraction &amp; Q25  |  Amber = Candidate BTV Handoff &amp; Gate  |  Purple = Inter-Method Agreement  |  Grey = PostgreSQL/Storage  |  Red = Calibration/Policy Rejection</text>
+<path d="M 420.0 167.5 L 670.0 167.5 L 670.0 168.0 L 920.0 168.0" fill="none" stroke="#1E40AF" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 840.0 167.5 L 880.0 167.5 L 880.0 168.0 L 920.0 168.0" fill="none" stroke="#1E40AF" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1260.0 168.0 L 1285.0 168.0 L 1285.0 167.5 L 1310.0 167.5" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#arrow)" />
+<text x="1285.0" y="162.8" fill="#B91C1C" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">FAIL</text>
+<path d="M 920.0 168.0 L 1050.0 168.0 L 1050.0 316.0 L 1180.0 316.0" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#arrow)" />
+<text x="1050.0" y="237.0" fill="#166534" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">PASS (Verified mm²/s + Affine Match)</text>
+<path d="M 250.0 316.0 L 525.0 316.0 L 525.0 502.5 L 800.0 502.5" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1180.0 316.0 L 1015.0 316.0 L 1015.0 502.5 L 850.0 502.5" fill="none" stroke="#1E40AF" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 400.0 512.5 L 417.5 512.5 L 417.5 512.5 L 435.0 512.5" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1220.0 512.5 L 1235.0 512.5 L 1235.0 512.5 L 1250.0 512.5" fill="none" stroke="#1E40AF" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 420.0 610.0 L 420.0 632.5 L 575.0 632.5 L 575.0 655.0" fill="none" stroke="#6B21A8" stroke-width="2" marker-end="url(#arrow)" />
+<text x="497.5" y="627.5" fill="#6B21A8" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Q25 Low-ADC Mask</text>
+<path d="M 850.0 502.5 L 980.0 502.5 L 980.0 712.5 L 1110.0 712.5" fill="none" stroke="#6B21A8" stroke-width="2" marker-end="url(#arrow)" />
+<text x="980.0" y="602.5" fill="#6B21A8" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">K-Means H1 Mask</text>
+<path d="M 1110.0 712.5 L 1130.0 712.5 L 1130.0 712.5 L 1150.0 712.5" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1110.0 712.5 L 575.0 712.5 L 575.0 839.0 L 40.0 839.0" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+<path d="M 1150.0 712.5 L 1385.0 712.5 L 1385.0 839.0 L 1620.0 839.0" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+</svg>

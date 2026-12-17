@@ -16,7 +16,7 @@ from api_app.dependencies import provide_db
 
 router = APIRouter(tags=["audit"])
 
-AILATS_ROOT = Path(__file__).resolve().parents[5]
+AILATS_ROOT = Path(__file__).resolve().parents[6]
 
 
 class Phase9AuditSummaryResponse(BaseModel):

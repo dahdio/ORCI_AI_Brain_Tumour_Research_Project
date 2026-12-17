@@ -17,6 +17,7 @@ import type {
   PaginatedWorklistResponse,
   PhantomE03DemoResponse,
   PhantomInfoResponse,
+  Phase9AuditSummaryResponse,
   RtTracksSummaryResponse,
 } from "../types/api.generated";
 
@@ -159,4 +160,7 @@ export const apiClient = {
 
   getPhase8FullComparisonDemo: () =>
     fetchJson<E04FullComparisonDemoResponse>("/comparison/demo/e04-full"),
+
+  getPhase9AuditSummary: () =>
+    fetchJson<Phase9AuditSummaryResponse>("/audit/phase9-summary"),
 };

@@ -1,0 +1,88 @@
+{
+  "claim_2024_summary": {
+    "in_progress_colab_count": 1,
+    "total_items_audited": 19,
+    "verified_count": 18
+  },
+  "database_record": {
+    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+    "id": null,
+    "name": "In-Silico 3-Entity Radiotherapy Optimization (matRad v3.2.3 + GNU Octave 8.4) & Sensitivity-Bounded TCP/NTCP",
+    "split_manifest_sha256": null,
+    "status": "frozen"
+  },
+  "disclaimer": "RESEARCH PROTOTYPE / IN-SILICO SIMULATION ONLY \u2014 NOT FOR CLINICAL DIAGNOSIS OR TREATMENT DELIVERY",
+  "experiment_code": "E04A",
+  "explicit_limitations": [
+    "Stage-1 retrospective TCIA in-silico evaluation only; zero clinical treatment delivery claims.",
+    "Full 368-patient Colab GPU training & matched CFB-GBM batch optimization tracked honestly without fabricating interim patient scores.",
+    "Candidate Low-ADC habitats represent quantitative imaging subregions, not histologically confirmed high cellularity."
+  ],
+  "failure_case_audit": {
+    "cfb_gbm_rt_intake_gaps": {
+      "dose_inspection_ready": 194,
+      "explanation": "RT re-optimization requires verified planning CT + OAR RTSTRUCT + rigid MRI-CT fusion + calibrated Candidate BTV; never fabricated or silently imputed.",
+      "rt_reopt_ready_at_intake": 0,
+      "total_patients": 264
+    },
+    "e04b_synthetic_oar_violation_verification": {
+      "blocked_from_feasible_label": true,
+      "brainstem_dmax_gy": 70.1,
+      "brainstem_limit_gy": 54.0,
+      "observed_feasibility_status": "infeasible_oar_violation",
+      "scenario": "Brainstem-abutting synthetic BTV stress-test"
+    },
+    "generated_at_utc": "2026-12-17T07:06:07.042497+00:00",
+    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+    "ucsf_pdgm_cohort_exclusions": {
+      "excluded_total": 133,
+      "exclusion_reasons": {
+        "FOLLOWUP_SCAN": 6,
+        "NON_GBM_DIAGNOSIS": 127
+      },
+      "included_adult_idh_wt_gbm": 368,
+      "total_rows": 501
+    }
+  },
+  "frozen_manifest": {
+    "colab_notebooks": [
+      "AI-LATS/scripts/phase7/01_colab_cpu_brain_ct_matrad_gate.ipynb",
+      "AI-LATS/scripts/phase7/02_colab_cpu_e04_matrad_batch_runner.ipynb"
+    ],
+    "disclaimer": "IN_SILICO_RESEARCH_SIMULATION_ONLY_NOT_FOR_CLINICAL_TREATMENT",
+    "dose_grid_baseline_mm": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "e04a_cfb_gbm_counts": {
+      "dose_inspection_ready": 194,
+      "rt_reopt_ready": 0,
+      "total_patients": 264
+    },
+    "e04b_synthetic_stress_track_separated": true,
+    "engine": {
+      "name": "matRad",
+      "runtime": "GNU Octave 8.4 (Colab CPU)",
+      "version": "v3.2.3"
+    },
+    "entities": [
+      "Entity 1: clinical_reference_rtdose (retrospective only)",
+      "Entity 2: matrad_conventional_plan_a (60 Gy / 30 fx)",
+      "Entity 3: matrad_adc_sib_plan_b (PTV 60 Gy + Candidate BTV 70 Gy SIB)"
+    ],
+    "execution_status": "verified_5tier_ready_for_colab_cpu_batch",
+    "experiment_code": "E04a / E04b",
+    "frozen_at_utc": "2026-12-17T07:06:07.042497+00:00",
+    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+    "radiobiology": {
+      "ntcp": "Validated QUANTEC LKB only (Brainstem/Chiasm/OpticNerves); unvalidated deferred to Future Extension",
+      "tcp": "Paired LQ+Poisson with Low/Central/High literature sensitivity bounds"
+    },
+    "title": "In-Silico 3-Entity Radiotherapy Optimization (matRad v3.2.3 + GNU Octave 8.4) & Sensitivity-Bounded TCP/NTCP"
+  },
+  "generated_at_utc": "2026-12-17T07:54:02.697920+00:00",
+  "report_sha256": "a3ff82c0a6bbfb7a43cdf5bfcdab6538af44cbfc99a0c68b07fe2ffae329c51e",
+  "report_type": "experiment_reproducible_research_report",
+  "report_version": "1.0.0"
+}

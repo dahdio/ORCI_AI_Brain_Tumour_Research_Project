@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1654" height="951" viewBox="0 0 1654 951">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+  </marker>
+</defs>
+<rect x="0" y="0" width="1654" height="951" fill="#FFFFFF" />
+<rect x="40.0" y="20.0" width="1574.0" height="68.0" rx="2" ry="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+<text x="827.0" y="48.8" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;b style=&quot;font-size:20px&quot;&gt;Diagram 01 — AI-LATS Overall Research Conceptual Framework</text>
+<text x="827.0" y="63.4" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;span style=&quot;font-size:12px;color:#444444&quot;&gt;AI-Assisted Low-ADC Tumour Subregion Identification and In-Silico Radiotherapy Dose Optimisation (Stage 1: Public TCIA Prototype | Stage 2: Future ORCI Validation)&lt;/span&gt;</text>
+<rect x="40.0" y="130.0" width="230.0" height="165.0" rx="8" ry="8" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2" />
+<text x="50.0" y="147.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">&lt;b style=&quot;font-size:13px&quot;&gt;1. Public MRI Datasets&lt;hr&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• UCSF-PDGM (Adult GBM Subset)</text>
+<text x="50.0" y="161.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• CFB-GBM v4 (Matched RT Subset)</text>
+<text x="50.0" y="176.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• T1 · T1ce · T2 · FLAIR · ADC</text>
+<text x="50.0" y="190.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Expert Reference Tumour Masks</text>
+<text x="50.0" y="205.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Optional: Burdenko / QIN-GBM&lt;/font&gt;</text>
+<rect x="40.0" y="305.0" width="230.0" height="28.0" rx="8" ry="8" fill="#F5F5F5" stroke="#666666" stroke-width="1.5" />
+<text x="155.0" y="320.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Evidence: Licensed Public Cohort Data</text>
+<rect x="340.0" y="130.0" width="245.0" height="165.0" rx="8" ry="8" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2" />
+<text x="350.0" y="147.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">&lt;b style=&quot;font-size:13px&quot;&gt;2. Preprocessing &amp; Geometry QC&lt;hr&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• NIfTI-Direct / DICOM Adapters</text>
+<text x="350.0" y="161.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Orientation &amp; Affine Verification</text>
+<text x="350.0" y="176.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Co-Registration (NN for Masks)</text>
+<text x="350.0" y="190.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Per-Exam ADC Calibration (mm²/s)</text>
+<text x="350.0" y="205.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Dual-ADC Separation &amp; Manifests&lt;/font&gt;</text>
+<rect x="340.0" y="305.0" width="245.0" height="28.0" rx="8" ry="8" fill="#F5F5F5" stroke="#666666" stroke-width="1.5" />
+<text x="462.5" y="320.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Evidence Level 1: Software &amp; Geometry Integrity</text>
+<polygon points="712.5,160.0 775.0,212.5 712.5,265.0 650.0,212.5" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2" />
+<text x="712.5" y="207.3" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">QC &amp; Geometry</text>
+<text x="712.5" y="221.8" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Compatible?</text>
+<rect x="580.0" y="345.0" width="265.0" height="72.0" rx="8" ry="8" fill="#F8CECC" stroke="#B85450" stroke-width="2" />
+<text x="712.5" y="368.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="middle">Rejected / Excluded Case</text>
+<text x="712.5" y="383.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">&lt;font style=&quot;font-size:10px&quot;&gt;Logged in PostgreSQL QC Exclusion Table</text>
+<text x="712.5" y="397.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">(Missing ADC scale, affine mismatch, non-GBM)&lt;/font&gt;</text>
+<rect x="850.0" y="130.0" width="250.0" height="165.0" rx="8" ry="8" fill="#D5E8D4" stroke="#82B366" stroke-width="2" />
+<text x="860.0" y="147.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">&lt;b style=&quot;font-size:13px&quot;&gt;3. AI Tumour Segmentation&lt;hr&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• MONAI Core 1.6.2 Framework</text>
+<text x="860.0" y="161.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Primary (E01): Pinned nnU-Net V2</text>
+<text x="860.0" y="176.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Benchmark (E02): MONAI SegResNet</text>
+<text x="860.0" y="190.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• 4 Anatomical Channels (Patient Split)</text>
+<text x="860.0" y="205.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Output: Predicted 3D Tumour Mask&lt;/font&gt;</text>
+<rect x="850.0" y="305.0" width="250.0" height="28.0" rx="8" ry="8" fill="#F5F5F5" stroke="#666666" stroke-width="1.5" />
+<text x="975.0" y="320.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Evidence Level 2: Anatomical Mask Agreement</text>
+<rect x="1190.0" y="130.0" width="265.0" height="165.0" rx="8" ry="8" fill="#D5E8D4" stroke="#82B366" stroke-width="2" />
+<text x="1200.0" y="147.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">&lt;b style=&quot;font-size:13px&quot;&gt;4. Quantitative ADC Habitat Analysis&lt;hr&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Input: Calibrated ADC (mm²/s) + Mask</text>
+<text x="1200.0" y="161.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Explicit Domains: WT · TC · ET</text>
+<text x="1200.0" y="176.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Method A: Relative Q25 (+ Q10/Q20)</text>
+<text x="1200.0" y="190.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Method B: 3-Cluster K-Means (H1/H2/H3)</text>
+<text x="1200.0" y="205.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Inter-Method Comparison (E03)&lt;/font&gt;</text>
+<rect x="1190.0" y="305.0" width="265.0" height="28.0" rx="8" ry="8" fill="#F5F5F5" stroke="#666666" stroke-width="1.5" />
+<text x="1322.5" y="320.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Evidence: Inter-Method Agreement (Not Histology)</text>
+<rect x="1190.0" y="500.0" width="265.0" height="165.0" rx="8" ry="8" fill="#FFF2CC" stroke="#D6B656" stroke-width="2" />
+<text x="1200.0" y="517.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">&lt;b style=&quot;font-size:13px&quot;&gt;5. Candidate Low-ADC Region / BTV&lt;hr&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• BTV = Tumour Mask ∩ Low-ADC Mask</text>
+<text x="1200.0" y="531.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Pre- &amp; Post-Filter Volume Audit</text>
+<text x="1200.0" y="546.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• 100% Spatial Containment Validation</text>
+<text x="1200.0" y="560.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• 2D Cornerstone3D &amp; 3D VTK.js Review</text>
+<text x="1200.0" y="575.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Export NIfTI + DICOM RTSTRUCT&lt;/font&gt;</text>
+<rect x="1190.0" y="675.0" width="265.0" height="28.0" rx="8" ry="8" fill="#F5F5F5" stroke="#666666" stroke-width="1.5" />
+<text x="1322.5" y="690.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Imaging-Derived Candidate Target (Surrogate)</text>
+<rect x="690.0" y="500.0" width="310.0" height="165.0" rx="8" ry="8" fill="#FFF2CC" stroke="#D6B656" stroke-width="2" />
+<text x="700.0" y="517.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">&lt;b style=&quot;font-size:13px&quot;&gt;6. In-Silico Radiotherapy Simulation&lt;hr&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Gate: Matched Planning CT + OARs + Beam</text>
+<text x="700.0" y="531.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Engine: matRad v3.2.3 (GNU Octave CPU)</text>
+<text x="700.0" y="546.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Plan A: Conventional Reference Plan</text>
+<text x="700.0" y="560.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Plan B: ADC-Guided SIB Boost Plan</text>
+<text x="700.0" y="575.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Clinical RTDOSE Kept as Separate Ref&lt;/font&gt;</text>
+<rect x="690.0" y="675.0" width="310.0" height="28.0" rx="8" ry="8" fill="#F5F5F5" stroke="#666666" stroke-width="1.5" />
+<text x="845.0" y="690.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Evidence Level 2: In-Silico Physics Simulation</text>
+<rect x="120.0" y="500.0" width="350.0" height="165.0" rx="8" ry="8" fill="#E1D5E7" stroke="#9673A6" stroke-width="2" />
+<text x="130.0" y="517.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" text-anchor="start">&lt;b style=&quot;font-size:13px&quot;&gt;7. Quantitative Evaluation &amp; Reporting&lt;hr&gt;&lt;font style=&quot;font-size:11px&quot;&gt;• Segmentation: Dice · IoU · HD95 · Vol Err</text>
+<text x="130.0" y="531.5" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Dosimetry: Paired DVH (D98/D95/Dmean/D2)</text>
+<text x="130.0" y="546.0" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Safety: OAR Constraints (Pass / Infeasible)</text>
+<text x="130.0" y="560.6" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Radiobiology: Sensitivity-Bounded ΔTCP</text>
+<text x="130.0" y="575.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">• Traceable PDF/JSON Reports (CLAIM 2024)&lt;/font&gt;</text>
+<rect x="120.0" y="675.0" width="350.0" height="28.0" rx="8" ry="8" fill="#F5F5F5" stroke="#666666" stroke-width="1.5" />
+<text x="295.0" y="690.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Defensible Claim: Technical &amp; Dosimetric Feasibility Only</text>
+<rect x="40.0" y="750.0" width="1574.0" height="44.0" rx="8" ry="8" fill="#F5F5F5" stroke="#666666" stroke-width="1.5" />
+<text x="827.0" y="774.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Cross-Cutting Integrity &amp; Governance Backbone: Native PostgreSQL 19 Metadata &amp; Composite Case-Artifact Provenance · SHA-256 Checksums · Artifact Lineage · Patient-Level Splits · Google Drive 5 TB Archive</text>
+<rect x="40.0" y="812.0" width="1574.0" height="48.0" rx="8" ry="8" fill="#F8CECC" stroke="#B85450" stroke-width="1.5" />
+<text x="827.0" y="838.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="middle">Strict Study Boundary (Not Clinical Deployment): Low ADC is an imaging biomarker surrogate, not histological proof of cellularity or radioresistance. Model-estimated TCP is not clinical survival benefit. Infeasible OAR scenarios are explicitly reported. Stage-2 ORCI patient validation requires institutional &amp; ethics approval.</text>
+<rect x="40.0" y="885.0" width="95.0" height="26.0" rx="2" ry="2" fill="none" stroke="none" stroke-width="1.5" />
+<text x="50.0" y="900.1" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" text-anchor="start">Colour Legend:</text>
+<rect x="145.0" y="885.0" width="160.0" height="26.0" rx="8" ry="8" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.5" />
+<text x="225.0" y="899.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Imaging &amp; Preprocessing</text>
+<rect x="320.0" y="885.0" width="160.0" height="26.0" rx="8" ry="8" fill="#D5E8D4" stroke="#82B366" stroke-width="1.5" />
+<text x="400.0" y="899.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">AI Segmentation &amp; ADC</text>
+<rect x="495.0" y="885.0" width="160.0" height="26.0" rx="8" ry="8" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.5" />
+<text x="575.0" y="899.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Candidate BTV &amp; RT Sim</text>
+<rect x="670.0" y="885.0" width="160.0" height="26.0" rx="8" ry="8" fill="#E1D5E7" stroke="#9673A6" stroke-width="1.5" />
+<text x="750.0" y="899.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Evaluation &amp; Results</text>
+<rect x="845.0" y="885.0" width="160.0" height="26.0" rx="8" ry="8" fill="#F5F5F5" stroke="#666666" stroke-width="1.5" />
+<text x="925.0" y="899.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">Storage &amp; Provenance</text>
+<rect x="1020.0" y="885.0" width="160.0" height="26.0" rx="8" ry="8" fill="#F8CECC" stroke="#B85450" stroke-width="1.5" />
+<text x="1100.0" y="899.9" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="10.0" font-weight="400" text-anchor="middle">QC Errors &amp; Boundaries</text>
+<path d="M 270.0 212.5 L 305.0 212.5 L 305.0 212.5 L 340.0 212.5" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+<text x="305.0" y="207.5" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Raw NIfTI / DICOM</text>
+<path d="M 585.0 212.5 L 617.5 212.5 L 617.5 212.5 L 650.0 212.5" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+<text x="617.5" y="207.5" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Validated Volumes</text>
+<path d="M 712.5 265.0 L 712.5 305.0 L 712.5 305.0 L 712.5 345.0" fill="none" stroke="#B85450" stroke-width="2" marker-end="url(#arrow)" />
+<text x="712.5" y="300.0" fill="#B85450" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">No (Fail)</text>
+<path d="M 775.0 212.5 L 812.5 212.5 L 812.5 212.5 L 850.0 212.5" fill="none" stroke="#2F855A" stroke-width="2" marker-end="url(#arrow)" />
+<text x="812.5" y="207.5" fill="#2F855A" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Yes (Pass)</text>
+<path d="M 1100.0 212.5 L 1145.0 212.5 L 1145.0 212.5 L 1190.0 212.5" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+<text x="1145.0" y="207.5" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">3D Tumour Mask</text>
+<path d="M 1322.5 295.0 L 1322.5 397.5 L 1322.5 397.5 L 1322.5 500.0" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+<text x="1322.5" y="392.5" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Low-ADC Habitat Masks</text>
+<path d="M 1190.0 582.5 L 1095.0 582.5 L 1095.0 582.5 L 1000.0 582.5" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+<text x="1095.0" y="577.5" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Registered BTV (RT-Eligible Cases)</text>
+<path d="M 690.0 582.5 L 580.0 582.5 L 580.0 582.5 L 470.0 582.5" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+<text x="580.0" y="577.5" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Paired 3D Dose Grids (Gy)</text>
+<path d="M 850.0 212.5 L 660.0 212.5 L 660.0 582.5 L 470.0 582.5" fill="none" stroke="#9673A6" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+<text x="660.0" y="392.5" fill="#9673A6" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Segmentation Metrics (E01/E02/E03)</text>
+</svg>
