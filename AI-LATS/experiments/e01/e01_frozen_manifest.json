@@ -1,0 +1,29 @@
+{
+  "adc_excluded_per_adr004": true,
+  "channels": [
+    "0000=T1",
+    "0001=T1ce",
+    "0002=T2",
+    "0003=FLAIR"
+  ],
+  "colab_notebook": "AI-LATS/scripts/phase5/02_colab_gpu_e01_nnunetv2_runner.ipynb",
+  "dataset": {
+    "included_gbm_cases": 368,
+    "name": "UCSF-PDGM",
+    "version": "v5"
+  },
+  "execution_status": "frozen_ready_for_colab_gpu_batch",
+  "experiment_code": "E01",
+  "frozen_at_utc": "2026-12-17T07:06:07.042497+00:00",
+  "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+  "pinned_versions": {
+    "monai": "1.6.2",
+    "nnunetv2": "2.8.1"
+  },
+  "split_manifests": {
+    "gbm368_sha256": null,
+    "patient_level_zero_leakage_verified": true,
+    "pilot10_sha256": null
+  },
+  "title": "Primary 3D Anatomical Glioma Segmentation \u2014 nnU-Net V2 (3d_fullres)"
+}

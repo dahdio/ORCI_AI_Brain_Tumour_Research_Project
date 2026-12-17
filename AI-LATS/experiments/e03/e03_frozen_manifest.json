@@ -1,0 +1,15 @@
+{
+  "calibration_gate_enforced": true,
+  "evidence_boundary": "inter_method_agreement_not_histological_validation",
+  "execution_status": "verified_on_calibrated_phantom_ready_for_tcia_adc_cohort",
+  "experiment_code": "E03",
+  "frozen_at_utc": "2026-12-17T07:06:07.042497+00:00",
+  "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+  "methods": [
+    "percentile_threshold (Q25 primary; Q20/Q10 sensitivity)",
+    "kmeans (k=3, seed=42, H1<H2<H3)"
+  ],
+  "necrosis_excluded_core_blocked_on_combined_ncr_net": true,
+  "required_adc_unit": "mm2/s",
+  "title": "Calibrated Intratumoral ADC Habitat Comparison (Q25/Q20/Q10 vs 3-Cluster K-Means) & Candidate BTV"
+}

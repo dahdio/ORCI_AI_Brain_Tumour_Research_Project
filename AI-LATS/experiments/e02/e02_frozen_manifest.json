@@ -1,0 +1,24 @@
+{
+  "channels": [
+    "0000=T1",
+    "0001=T1ce",
+    "0002=T2",
+    "0003=FLAIR"
+  ],
+  "colab_notebook": "AI-LATS/scripts/phase5/03_colab_gpu_e02_segresnet_runner.ipynb",
+  "dataset": {
+    "included_gbm_cases": 368,
+    "name": "UCSF-PDGM",
+    "version": "v5"
+  },
+  "execution_status": "frozen_ready_for_colab_gpu_batch",
+  "experiment_code": "E02",
+  "frozen_at_utc": "2026-12-17T07:06:07.042497+00:00",
+  "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+  "identical_splits_to_e01": true,
+  "split_manifests": {
+    "gbm368_sha256": null,
+    "pilot10_sha256": null
+  },
+  "title": "Architectural Baseline Comparison \u2014 MONAI 1.6.2 SegResNet 3D"
+}

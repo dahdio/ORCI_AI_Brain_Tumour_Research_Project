@@ -75,8 +75,8 @@ ORCI_AI_Brain_Tumour_Research_Project/
 | **Phase 6** | Calibrated ADC Habitat Analysis (`Q25` vs K-Means), Candidate BTV, Plotly.js & VTK.js 3D Views & Diagrams `05`, `06` (**Milestone 3 / E03**) | **Completed** | [`phase6_verification_report.md`](AI-LATS/docs/phase6/phase6_verification_report.md) (Live browser + `38/38` tests passed) |
 | **Phase 7** | `matRad v3.2.3` Octave Adapter, MRI-CT Fusion, DICOM RTSTRUCT, 3-Entity E04a/E04b Planning & Diagram `07` (**Milestone 4a**) | **Completed** | [`phase7_verification_report.md`](AI-LATS/docs/phase7/phase7_verification_report.md) (Live browser + `45/45` tests passed) |
 | **Phase 8** | DVH (`%`/`cm³`), OAR Safety Gate, Sensitivity-Bounded TCP, Validated-Only NTCP, Comparative UI & Diagram `08` (**Milestone 4b**) | **Completed** | [`phase8_verification_report.md`](AI-LATS/docs/phase8/phase8_verification_report.md) (Live browser + `51/51` tests passed) |
-| **Phase 9** | End-to-End Experimental Execution, Reproducibility Audit & Thesis Figures | Upcoming | — |
-| **Phase 10** | Hardening, Exportable Research Reports & Stage-2 ORCI Governance Readiness | Planned | — |
+| **Phase 9** | 5-Tier Verification (Unit, Integration, Data Contracts, Adversarial, Golden E2E), Patient Biostatistics, Frozen E01–E04 & CLAIM 2024 Audit | **Completed** | [`phase9_verification_report.md`](AI-LATS/docs/phase9/phase9_verification_report.md) (`63/63` 5-tier tests passed + Drive archive) |
+| **Phase 10** | Hardening, Exportable Research Reports & Stage-2 ORCI Governance Readiness | Upcoming | — |
 
 ---
 

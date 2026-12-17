@@ -1360,6 +1360,28 @@
         }
       }
     },
+    "/api/v1/audit/phase9-summary": {
+      "get": {
+        "tags": [
+          "audit"
+        ],
+        "summary": "Get Phase9 Audit Summary",
+        "description": "Return live PostgreSQL 19 frozen E01-E04 metadata, CLAIM 2024 compliance & failure audit.",
+        "operationId": "get_phase9_audit_summary_api_v1_audit_phase9_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Phase9AuditSummaryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/models": {
       "get": {
         "tags": [
@@ -4626,6 +4648,49 @@
           "modalities"
         ],
         "title": "PhantomInfoResponse"
+      },
+      "Phase9AuditSummaryResponse": {
+        "properties": {
+          "frozen_experiments": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Frozen Experiments"
+          },
+          "claim_2024": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claim 2024"
+          },
+          "failure_case_audit": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure Case Audit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "frozen_experiments",
+          "claim_2024",
+          "failure_case_audit"
+        ],
+        "title": "Phase9AuditSummaryResponse"
       },
       "ResultImportResponse": {
         "properties": {

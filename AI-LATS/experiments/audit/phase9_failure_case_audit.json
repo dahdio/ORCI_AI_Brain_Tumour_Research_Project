@@ -1,0 +1,26 @@
+{
+  "generated_at_utc": "2026-12-17T07:06:07.042497+00:00",
+  "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+  "ucsf_pdgm_cohort_exclusions": {
+    "total_rows": 501,
+    "included_adult_idh_wt_gbm": 368,
+    "excluded_total": 133,
+    "exclusion_reasons": {
+      "FOLLOWUP_SCAN": 6,
+      "NON_GBM_DIAGNOSIS": 127
+    }
+  },
+  "cfb_gbm_rt_intake_gaps": {
+    "total_patients": 264,
+    "dose_inspection_ready": 194,
+    "rt_reopt_ready_at_intake": 0,
+    "explanation": "RT re-optimization requires verified planning CT + OAR RTSTRUCT + rigid MRI-CT fusion + calibrated Candidate BTV; never fabricated or silently imputed."
+  },
+  "e04b_synthetic_oar_violation_verification": {
+    "scenario": "Brainstem-abutting synthetic BTV stress-test",
+    "observed_feasibility_status": "infeasible_oar_violation",
+    "brainstem_dmax_gy": 70.1,
+    "brainstem_limit_gy": 54.0,
+    "blocked_from_feasible_label": true
+  }
+}

@@ -450,6 +450,12 @@ export interface PhantomInfoResponse {
   modalities: Record<string, unknown>;
 }
 
+export interface Phase9AuditSummaryResponse {
+  frozen_experiments: Array<Record<string, unknown>>;
+  claim_2024: Record<string, unknown> | null;
+  failure_case_audit: Record<string, unknown> | null;
+}
+
 export interface ResultImportResponse {
   job_id: string;
   status: "queued" | "awaiting_external_runner" | "running" | "completed" | "failed" | "cancelled";

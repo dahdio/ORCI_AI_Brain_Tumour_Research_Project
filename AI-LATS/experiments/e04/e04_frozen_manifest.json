@@ -1,0 +1,37 @@
+{
+  "colab_notebooks": [
+    "AI-LATS/scripts/phase7/01_colab_cpu_brain_ct_matrad_gate.ipynb",
+    "AI-LATS/scripts/phase7/02_colab_cpu_e04_matrad_batch_runner.ipynb"
+  ],
+  "disclaimer": "IN_SILICO_RESEARCH_SIMULATION_ONLY_NOT_FOR_CLINICAL_TREATMENT",
+  "dose_grid_baseline_mm": [
+    3.0,
+    3.0,
+    3.0
+  ],
+  "e04a_cfb_gbm_counts": {
+    "dose_inspection_ready": 194,
+    "rt_reopt_ready": 0,
+    "total_patients": 264
+  },
+  "e04b_synthetic_stress_track_separated": true,
+  "engine": {
+    "name": "matRad",
+    "runtime": "GNU Octave 8.4 (Colab CPU)",
+    "version": "v3.2.3"
+  },
+  "entities": [
+    "Entity 1: clinical_reference_rtdose (retrospective only)",
+    "Entity 2: matrad_conventional_plan_a (60 Gy / 30 fx)",
+    "Entity 3: matrad_adc_sib_plan_b (PTV 60 Gy + Candidate BTV 70 Gy SIB)"
+  ],
+  "execution_status": "verified_5tier_ready_for_colab_cpu_batch",
+  "experiment_code": "E04a / E04b",
+  "frozen_at_utc": "2026-12-17T07:06:07.042497+00:00",
+  "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+  "radiobiology": {
+    "ntcp": "Validated QUANTEC LKB only (Brainstem/Chiasm/OpticNerves); unvalidated deferred to Future Extension",
+    "tcp": "Paired LQ+Poisson with Low/Central/High literature sensitivity bounds"
+  },
+  "title": "In-Silico 3-Entity Radiotherapy Optimization (matRad v3.2.3 + GNU Octave 8.4) & Sensitivity-Bounded TCP/NTCP"
+}
