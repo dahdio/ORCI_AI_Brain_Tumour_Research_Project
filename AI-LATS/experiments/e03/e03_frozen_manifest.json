@@ -2,8 +2,8 @@
   "calibration_gate_enforced": true,
   "evidence_boundary": "inter_method_agreement_not_histological_validation",
   "experiment_code": "E03",
-  "frozen_at_utc": "2026-12-17T08:26:22.580405+00:00",
-  "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
+  "frozen_at_utc": "2026-12-17T09:44:20.617060+00:00",
+  "git_commit": "9db6003a45fef8a013820416b6b345c6127f35bf",
   "mask_provenance_tracks": [
     "E03-ref: Dataset reference tumour mask (can run prior to E01/E02 completion)",
     "E03-ai: Selected E01/E02 AI-predicted tumour mask (strictly tracked separately)"
