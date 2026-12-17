@@ -6,6 +6,9 @@ import { DashboardPage } from "./features/dashboard/DashboardPage";
 import { CasesPage } from "./features/cases/CasesPage";
 import { CaseOverviewPage } from "./features/cases/CaseOverviewPage";
 import { ImagingWorkstationPage } from "./features/imaging/ImagingWorkstationPage";
+import { SegmentationWorkspacePage } from "./features/segmentation/SegmentationWorkspacePage";
+import { ExperimentsPage } from "./features/experiments/ExperimentsPage";
+import { ModelRegistryPage } from "./features/models/ModelRegistryPage";
 import { CohortsPage } from "./features/cohorts/CohortsPage";
 import { JobsComputePage } from "./features/jobs/JobsComputePage";
 import { SettingsAuditPage } from "./features/settings/SettingsAuditPage";
@@ -21,14 +24,14 @@ export const App: React.FC = () => {
             <Route path="/cases" element={<CasesPage />} />
             <Route path="/cases/:caseId" element={<CaseOverviewPage />} />
             <Route path="/imaging" element={<ImagingWorkstationPage />} />
-            <Route path="/segmentation" element={<WorkflowModulePage kind="segmentation" />} />
+            <Route path="/segmentation" element={<SegmentationWorkspacePage />} />
             <Route path="/adc-analysis" element={<WorkflowModulePage kind="adc" />} />
             <Route path="/btv" element={<WorkflowModulePage kind="btv" />} />
             <Route path="/radiotherapy" element={<WorkflowModulePage kind="radiotherapy" />} />
             <Route path="/comparison" element={<WorkflowModulePage kind="comparison" />} />
             <Route path="/cohorts" element={<CohortsPage />} />
-            <Route path="/experiments" element={<WorkflowModulePage kind="experiments" />} />
-            <Route path="/models" element={<WorkflowModulePage kind="models" />} />
+            <Route path="/experiments" element={<ExperimentsPage />} />
+            <Route path="/models" element={<ModelRegistryPage />} />
             <Route path="/jobs" element={<JobsComputePage />} />
             <Route path="/reports" element={<WorkflowModulePage kind="reports" />} />
             <Route path="/settings" element={<SettingsAuditPage />} />

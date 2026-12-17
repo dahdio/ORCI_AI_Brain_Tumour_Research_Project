@@ -2,9 +2,12 @@
 
 import type {
   CaseDetailResponse,
+  CaseSegmentationItem,
   DashboardSummaryResponse,
+  ExperimentEvalSummary,
   HealthResponse,
   JobRead,
+  ModelVersionItem,
   PaginatedWorklistResponse,
   PhantomInfoResponse,
 } from "../types/api.generated";
@@ -68,5 +71,32 @@ export const apiClient = {
         execution_mode: "local_redis",
         params_jsonb: { message, triggered_from: "ai-lats-web-workstation" },
       }),
+    }),
+
+  listModels: () => fetchJson<ModelVersionItem[]>("/models"),
+
+  listExperiments: () => fetchJson<ExperimentEvalSummary[]>("/experiments"),
+
+  listCaseSegmentations: (caseId: string) =>
+    fetchJson<CaseSegmentationItem[]>(`/cases/${caseId}/segmentations`),
+
+  reviewSegmentation: (
+    caseId: string,
+    segId: string,
+    payload: { review_status: "unreviewed" | "approved" | "flagged" | "rejected"; reviewer_id: string; notes?: string }
+  ) =>
+    fetchJson<CaseSegmentationItem>(`/cases/${caseId}/segmentations/${segId}/review`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  createEditedSegmentationVersion: (
+    caseId: string,
+    segId: string,
+    payload: { reviewer_id: string; notes?: string }
+  ) =>
+    fetchJson<CaseSegmentationItem>(`/cases/${caseId}/segmentations/${segId}/create-edited-version`, {
+      method: "POST",
+      body: JSON.stringify(payload),
     }),
 };

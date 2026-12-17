@@ -20,10 +20,13 @@ import { type CanonicalRasVolume, rasVoxelToWorldMm } from "./niftiVolumeEngine"
 
 export type MprPlane = "axial" | "sagittal" | "coronal";
 export type ViewportLayout = "mpr-3" | "axial-1" | "two-up";
+export type MaskCompareMode = "single" | "difference";
 
 interface MultiplanarMprViewerProps {
   volume: CanonicalRasVolume | null;
   maskVolume: CanonicalRasVolume | null;
+  referenceMaskVolume?: CanonicalRasVolume | null;
+  compareMode?: MaskCompareMode;
   modalityLabel: string;
   loading: boolean;
   loadError: string | null;
@@ -47,6 +50,8 @@ interface SingleViewportProps {
   title: string;
   volume: CanonicalRasVolume;
   maskVolume: CanonicalRasVolume | null;
+  referenceMaskVolume?: CanonicalRasVolume | null;
+  compareMode?: MaskCompareMode;
   crosshair: [number, number, number];
   showCrosshair: boolean;
   showMask: boolean;
@@ -68,6 +73,8 @@ const OrthogonalViewport: React.FC<SingleViewportProps> = ({
   title,
   volume,
   maskVolume,
+  referenceMaskVolume = null,
+  compareMode = "single",
   crosshair,
   showCrosshair,
   showMask,
@@ -144,6 +151,12 @@ const OrthogonalViewport: React.FC<SingleViewportProps> = ({
       maskVolume.dims[1] === ny &&
       maskVolume.dims[2] === nz;
     const maskData = maskSameDims ? maskVolume!.data : null;
+    const refSameDims =
+      showMask &&
+      compareMode === "difference" &&
+      referenceMaskVolume &&
+      referenceMaskVolume.data.length === data.length;
+    const refData = refSameDims ? referenceMaskVolume!.data : null;
 
     const minWin = windowLevel - windowWidth / 2;
     const invWW = 255 / Math.max(windowWidth, 1e-6);
@@ -179,7 +192,26 @@ const OrthogonalViewport: React.FC<SingleViewportProps> = ({
         let gr = g;
         let b = g;
 
-        if (maskData) {
+        if (compareMode === "difference" && maskData && refData) {
+          const pPos = maskData[voxIdx] > 0;
+          const rPos = refData[voxIdx] > 0;
+          if (pPos && rPos) {
+            // True Positive: Emerald
+            r = r * (1 - alpha) + 16 * alpha;
+            gr = gr * (1 - alpha) + 185 * alpha;
+            b = b * (1 - alpha) + 129 * alpha;
+          } else if (pPos && !rPos) {
+            // False Positive: Amber
+            r = r * (1 - alpha) + 245 * alpha;
+            gr = gr * (1 - alpha) + 158 * alpha;
+            b = b * (1 - alpha) + 11 * alpha;
+          } else if (!pPos && rPos) {
+            // False Negative: Crimson
+            r = r * (1 - alpha) + 239 * alpha;
+            gr = gr * (1 - alpha) + 68 * alpha;
+            b = b * (1 - alpha) + 68 * alpha;
+          }
+        } else if (maskData) {
           const lbl = maskData[voxIdx];
           if (lbl > 0) {
             const col = MASK_COLORS[lbl] ?? [168, 85, 247, `Label ${lbl}`];
@@ -215,6 +247,8 @@ const OrthogonalViewport: React.FC<SingleViewportProps> = ({
     plane,
     volume,
     maskVolume,
+    referenceMaskVolume,
+    compareMode,
     nx,
     ny,
     nz,
@@ -358,6 +392,8 @@ const OrthogonalViewport: React.FC<SingleViewportProps> = ({
 export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
   volume,
   maskVolume,
+  referenceMaskVolume = null,
+  compareMode = "single",
   modalityLabel,
   loading,
   loadError,
@@ -647,6 +683,8 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
               title="Axial (R–L / A–P)"
               volume={volume}
               maskVolume={maskVolume}
+              referenceMaskVolume={referenceMaskVolume}
+              compareMode={compareMode}
               crosshair={crosshair}
               showCrosshair={showCrosshair}
               showMask={showMask}
@@ -662,6 +700,8 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
                 title="Coronal (R–L / S–I)"
                 volume={volume}
                 maskVolume={maskVolume}
+                referenceMaskVolume={referenceMaskVolume}
+                compareMode={compareMode}
                 crosshair={crosshair}
                 showCrosshair={showCrosshair}
                 showMask={showMask}
@@ -678,6 +718,8 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
                 title="Sagittal (A–P / S–I)"
                 volume={volume}
                 maskVolume={maskVolume}
+                referenceMaskVolume={referenceMaskVolume}
+                compareMode={compareMode}
                 crosshair={crosshair}
                 showCrosshair={showCrosshair}
                 showMask={showMask}

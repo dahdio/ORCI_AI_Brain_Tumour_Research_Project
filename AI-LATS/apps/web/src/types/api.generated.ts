@@ -85,6 +85,25 @@ export interface CaseRead {
   created_at: string;
 }
 
+export interface CaseSegmentationItem {
+  id: string;
+  case_id: string;
+  artifact_id: string;
+  source_type: string;
+  parent_segmentation_id?: string | null;
+  label_dictionary: Record<string, unknown>;
+  review_status: string;
+  reviewer_id?: string | null;
+  version_number: number;
+  sha256: string;
+  size_bytes: number;
+  download_url: string;
+  created_at: string;
+  model_version?: Record<string, unknown> | null;
+  run_metrics?: Record<string, unknown> | null;
+  input_channels?: Array<Record<string, unknown>>;
+}
+
 export interface CaseSeriesItem {
   series_id: string;
   modality: string;
@@ -205,6 +224,19 @@ export interface EnrichedCaseItem {
   metadata_jsonb?: Record<string, unknown>;
 }
 
+export interface ExperimentEvalSummary {
+  id: string;
+  code: string;
+  name: string;
+  description?: string | null;
+  status: string;
+  split_manifest_artifact_id?: string | null;
+  config_jsonb: Record<string, unknown>;
+  evaluation_count: number;
+  evaluations: Array<Record<string, unknown>>;
+  created_at: string;
+}
+
 export interface HTTPValidationError {
   detail?: Array<ValidationError>;
 }
@@ -286,6 +318,24 @@ export interface ManifestArtifactRef {
   metadata_jsonb?: Record<string, unknown>;
 }
 
+export interface ModelVersionItem {
+  id: string;
+  name: string;
+  version_tag: string;
+  architecture: string;
+  framework: string;
+  status: string;
+  checkpoint_artifact_id?: string | null;
+  checkpoint_sha256?: string | null;
+  checkpoint_size_bytes?: number | null;
+  input_channels: Array<string>;
+  label_dictionary: Record<string, unknown>;
+  training_config: Record<string, unknown>;
+  compute_environment: Record<string, unknown>;
+  validation_metrics: Record<string, unknown>;
+  created_at: string;
+}
+
 export interface PaginatedWorklistResponse {
   total: number;
   limit: number;
@@ -330,6 +380,17 @@ export interface ResultManifestImport {
   completed_at_utc: string;
   hmac_key_id: string;
   hmac_signature: string;
+}
+
+export interface SegmentationEditVersionRequest {
+  reviewer_id: string;
+  notes?: string | null;
+}
+
+export interface SegmentationReviewRequest {
+  review_status: "unreviewed" | "approved" | "flagged" | "rejected";
+  reviewer_id: string;
+  notes?: string | null;
 }
 
 export interface SubjectCreate {

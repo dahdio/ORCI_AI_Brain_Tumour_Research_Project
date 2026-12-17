@@ -1,0 +1,126 @@
+<mxfile host="app.diagrams.net" modified="2026-12-17T08:25:00.000Z" agent="AI-LATS Phase 5 Builder" version="24.7.17" type="device">
+  <diagram id="diag04-ai-segmentation" name="04 - AI Tumour Segmentation Architecture &amp; Workflow">
+    <mxGraphModel dx="1500" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title" value="Diagram 04 — AI-LATS Supervised 3D Tumour Segmentation Architecture &amp; Workflow (E01 nnU-Net V2 vs. E02 MONAI SegResNet)&#xa;Strict 4-Channel Anatomical Contract (T1, T1ce, T2, FLAIR · ADC Excluded) • Leakage-Proof Patient Splits • Independent Reference Mask Evaluation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#1E293B;fontColor=#F8FAFC;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1590" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 1: Input MRI Channels & Leakage-Proof Splits -->
+        <mxCell id="s1_mri" value="1. Verified 4-Channel MRI Inputs&#xa;(UCSF-PDGM v5 Adult IDH-wt GBM)&#xa;• 0000: T1  |  0001: T1ce&#xa;• 0002: T2  |  0003: FLAIR&#xa;• Geometry QC Passed (LPS, 1mm iso)&#xa;• ADC STRICTLY EXCLUDED (ADR-004)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="115" width="320" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2_split" value="2. Leakage-Proof Patient Splits &amp; Dataset501_Glioma&#xa;• Grouped strictly by subject_id (Zero leakage verified)&#xa;• 368 GBM: 294 Train/Val (5-Fold CV) + 74 Frozen Test&#xa;• 10-Case Pilot Smoke: 7 Train / 1 Val / 2 Held-Out&#xa;• Label Remap: {0,1,2,4} → Contiguous {0,1,2,3}&#xa;• Partitioned plain .tar shards + SHA-256 → Drive → Colab" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="400" y="115" width="420" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Separate Reference Mask Input -->
+        <mxCell id="s_ref" value="Radiological Reference Tumour Mask&#xa;(Entered ONLY at Evaluation Stage — Never Leaked)&#xa;• Canonical UCSF-PDGM Labels: {0:BG, 1:NCR/NET, 2:ED, 4:ET}&#xa;• Held-out test subjects frozen prior to all training&#xa;• Plus compatible CFB-GBM GTV domain-shift benchmark" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B45309;fontColor=#78350F;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="115" width="530" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Primary Branch: E01 nnU-Net V2 -->
+        <mxCell id="grp_e01" value="Primary Model Chain — Experiment E01: Pinned nnU-Net V2 (3d_fullres, MONAI 1.6.2 + nnunetv2==2.8.1)" style="swimlane;startSize=28;fillColor=#F0FDF4;strokeColor=#166534;fontColor=#14532D;fontSize=12;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="275" width="990" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="e01_prep" value="Plan &amp; Preprocess&#xa;• nnUNetv2_plan_and_preprocess&#xa;• Fingerprint + Z-score norm&#xa;• Inject frozen splits_final.json" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#166534;fontColor=#14532D;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="grp_e01">
+          <mxGeometry x="18" y="45" width="215" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="e01_train" value="Colab GPU Training&#xa;• 3D Full-Res U-Net (4→4 ch)&#xa;• Frozen epoch budget (pilot→full)&#xa;• --c Resume + Drive ckpt sync&#xa;• Log GPU, VRAM &amp; wall time" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#166534;fontColor=#14532D;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="grp_e01">
+          <mxGeometry x="260" y="45" width="230" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="e01_pred" value="Sliding-Window Prediction&#xa;• nnUNetv2_predict on imagesTs&#xa;• Output raw labels {0,1,2,3}" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#166534;fontColor=#14532D;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="grp_e01">
+          <mxGeometry x="518" y="45" width="210" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="e01_post" value="Postprocessing &amp; Affine Gate&#xa;• Invert labels: 3 → 4 (ET)&#xa;• Assert exact 4×4 source affine&#xa;• Immutable SHA-256 NIfTI mask&#xa;• Register SegmentationRunInputs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#166534;fontColor=#14532D;fontSize=11;align=left;spacingLeft=8;fontStyle=1;" vertex="1" parent="grp_e01">
+          <mxGeometry x="755" y="45" width="218" height="135" as="geometry" />
+        </mxCell>
+
+        <!-- Secondary Parallel Branch: E02 MONAI SegResNet -->
+        <mxCell id="grp_e02" value="Parallel Architectural Comparison — Experiment E02: MONAI SegResNet 3D (Identical Splits &amp; 4 Channels — NOT in E01 Chain)" style="swimlane;startSize=28;fillColor=#EFF6FF;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=12;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="510" width="990" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="e02_train" value="MONAI 1.6.2 SegResNet 3D&#xa;• Same 4 channels &amp; patient splits&#xa;• DiceCE Loss + AdamW + AMP&#xa;• .safetensors Drive checkpoint sync&#xa;• Peak VRAM &amp; latency telemetry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="grp_e02">
+          <mxGeometry x="18" y="42" width="300" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e02_pred" value="Sliding-Window Inference&#xa;• MONAI sliding_window_inference&#xa;• Invert labels 3 → 4&#xa;• Assert exact 4×4 source affine" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="grp_e02">
+          <mxGeometry x="355" y="42" width="290" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e02_bench" value="Controlled Benchmark Output&#xa;• SegResNet predicted mask&#xa;• Direct comparison vs E01 on&#xa;  accuracy, VRAM &amp; inference time" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=8;fontStyle=1;" vertex="1" parent="grp_e02">
+          <mxGeometry x="682" y="42" width="290" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- Independent Evaluation Stage -->
+        <mxCell id="eval_box" value="3. Physical-Spacing Evaluation Engine&#xa;(ml/segmentation/metrics.py)&#xa;&#xa;Hard Precondition:&#xa;✓ assert_same_physical_space(ref, pred)&#xa;&#xa;5 GBM Compartments:&#xa;• WT (1|2|4) · TC (1|4) · ET (4)&#xa;• NCR/NET (1) · ED (2)&#xa;&#xa;Physical Metrics (spacing_mm):&#xa;• Dice · IoU (Jaccard)&#xa;• HD95 (mm) · Surface Dice (1mm / 2mm)&#xa;• Sensitivity · Specificity&#xa;• Volume Error (cm³ &amp; %)&#xa;&#xa;Cross-Cohort Check:&#xa;• CFB-GBM GTV domain-shift eval" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;align=left;spacingLeft=12;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="275" width="530" height="320" as="geometry" />
+        </mxCell>
+
+        <!-- Rejection Gate -->
+        <mxCell id="qc_fail" value="Geometry Mismatch Guard&#xa;Any prediction with shifted affine or non-integer labels is REJECTED before scoring or clinical UI display." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B91C1C;fontColor=#7F1D1D;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="610" width="530" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 4: Persistence, Review & Downstream Handoff -->
+        <mxCell id="s4_persist" value="4. Provenance Persistence, Versioned Review &amp; Phase 6 Handoff&#xa;• PostgreSQL 19: model_versions (checkpoint SHA-256), segmentations (ai_predicted / expert_edited), segmentation_runs, segmentation_run_inputs (composite FKs), evaluation_results&#xa;• React AI Segmentation Workspace (Page 05): Cornerstone3D 3-Plane MPR (AI vs Reference vs Difference Map TP/FP/FN) + Researcher Approval / Versioned Edits&#xa;• Downstream Handoff: Approved tumour mask enters Phase 6 (E03 Calibrated ADC Habitat Analysis — strictly separated from supervised training)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#475569;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="720" width="1570" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="ed1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s1_mri" target="s2_split">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed2" value="Primary E01" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=2;endArrow=classic;fontColor=#166534;fontSize=10;fontStyle=1;" edge="1" parent="1" source="s2_split" target="grp_e01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed3" value="Identical Splits (E02)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=2;dashed=1;endArrow=classic;fontColor=#1E40AF;fontSize=10;fontStyle=1;" edge="1" parent="1" source="s2_split" target="grp_e02">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="20" y="175" />
+              <mxPoint x="20" y="595" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ed4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=1.5;endArrow=classic;" edge="1" parent="grp_e01" source="e01_prep" target="e01_train">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=1.5;endArrow=classic;" edge="1" parent="grp_e01" source="e01_train" target="e01_pred">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=1.5;endArrow=classic;" edge="1" parent="grp_e01" source="e01_pred" target="e01_post">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=1.5;endArrow=classic;" edge="1" parent="grp_e02" source="e02_train" target="e02_pred">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=1.5;endArrow=classic;" edge="1" parent="grp_e02" source="e02_pred" target="e02_bench">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed9" value="E01 Mask" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=2;endArrow=classic;fontColor=#166534;fontSize=10;fontStyle=1;" edge="1" parent="1" source="grp_e01" target="eval_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed10" value="E02 Mask" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=2;endArrow=classic;fontColor=#1E40AF;fontSize=10;fontStyle=1;" edge="1" parent="1" source="grp_e02" target="eval_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed11" value="Reference Mask (Eval Only)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B45309;strokeWidth=2.5;endArrow=classic;fontColor=#B45309;fontSize=10;fontStyle=1;" edge="1" parent="1" source="s_ref" target="eval_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#6B21A8;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="eval_box" target="s4_persist">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1630" y="435" />
+              <mxPoint x="1630" y="765" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ed13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B91C1C;strokeWidth=1.5;dashed=1;endArrow=classic;" edge="1" parent="1" source="eval_box" target="qc_fail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

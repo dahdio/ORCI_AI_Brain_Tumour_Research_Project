@@ -1108,6 +1108,230 @@
           }
         }
       }
+    },
+    "/api/v1/models": {
+      "get": {
+        "tags": [
+          "segmentation"
+        ],
+        "summary": "List Model Versions",
+        "operationId": "list_model_versions_api_v1_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ModelVersionItem"
+                  },
+                  "type": "array",
+                  "title": "Response List Model Versions Api V1 Models Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/experiments": {
+      "get": {
+        "tags": [
+          "segmentation"
+        ],
+        "summary": "List Experiments",
+        "operationId": "list_experiments_api_v1_experiments_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ExperimentEvalSummary"
+                  },
+                  "type": "array",
+                  "title": "Response List Experiments Api V1 Experiments Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/segmentations": {
+      "get": {
+        "tags": [
+          "segmentation"
+        ],
+        "summary": "List Case Segmentations",
+        "operationId": "list_case_segmentations_api_v1_cases__case_id__segmentations_get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CaseSegmentationItem"
+                  },
+                  "title": "Response List Case Segmentations Api V1 Cases  Case Id  Segmentations Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/segmentations/{segmentation_id}/review": {
+      "post": {
+        "tags": [
+          "segmentation"
+        ],
+        "summary": "Review Case Segmentation",
+        "operationId": "review_case_segmentation_api_v1_cases__case_id__segmentations__segmentation_id__review_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "segmentation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Segmentation Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentationReviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseSegmentationItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/segmentations/{segmentation_id}/create-edited-version": {
+      "post": {
+        "tags": [
+          "segmentation"
+        ],
+        "summary": "Create Edited Segmentation Version",
+        "description": "Create a new versioned `expert_edited` Segmentation pointing to its immutable parent.",
+        "operationId": "create_edited_segmentation_version_api_v1_cases__case_id__segmentations__segmentation_id__create_edited_version_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "segmentation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Segmentation Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentationEditVersionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseSegmentationItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1623,6 +1847,129 @@
           "created_at"
         ],
         "title": "CaseRead"
+      },
+      "CaseSegmentationItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "case_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Case Id"
+          },
+          "artifact_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Artifact Id"
+          },
+          "source_type": {
+            "type": "string",
+            "title": "Source Type"
+          },
+          "parent_segmentation_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Segmentation Id"
+          },
+          "label_dictionary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Label Dictionary"
+          },
+          "review_status": {
+            "type": "string",
+            "title": "Review Status"
+          },
+          "reviewer_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewer Id"
+          },
+          "version_number": {
+            "type": "integer",
+            "title": "Version Number"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes"
+          },
+          "download_url": {
+            "type": "string",
+            "title": "Download Url"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "run_metrics": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Metrics"
+          },
+          "input_channels": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Input Channels"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "case_id",
+          "artifact_id",
+          "source_type",
+          "label_dictionary",
+          "review_status",
+          "version_number",
+          "sha256",
+          "size_bytes",
+          "download_url",
+          "created_at"
+        ],
+        "title": "CaseSegmentationItem"
       },
       "CaseSeriesItem": {
         "properties": {
@@ -2343,6 +2690,84 @@
         ],
         "title": "EnrichedCaseItem"
       },
+      "ExperimentEvalSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "split_manifest_artifact_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Split Manifest Artifact Id"
+          },
+          "config_jsonb": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Config Jsonb"
+          },
+          "evaluation_count": {
+            "type": "integer",
+            "title": "Evaluation Count"
+          },
+          "evaluations": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Evaluations"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name",
+          "status",
+          "config_jsonb",
+          "evaluation_count",
+          "evaluations",
+          "created_at"
+        ],
+        "title": "ExperimentEvalSummary"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -2892,6 +3317,117 @@
         ],
         "title": "ManifestArtifactRef"
       },
+      "ModelVersionItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "version_tag": {
+            "type": "string",
+            "title": "Version Tag"
+          },
+          "architecture": {
+            "type": "string",
+            "title": "Architecture"
+          },
+          "framework": {
+            "type": "string",
+            "title": "Framework"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "checkpoint_artifact_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkpoint Artifact Id"
+          },
+          "checkpoint_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkpoint Sha256"
+          },
+          "checkpoint_size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkpoint Size Bytes"
+          },
+          "input_channels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Input Channels"
+          },
+          "label_dictionary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Label Dictionary"
+          },
+          "training_config": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Training Config"
+          },
+          "compute_environment": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Compute Environment"
+          },
+          "validation_metrics": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Validation Metrics"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "version_tag",
+          "architecture",
+          "framework",
+          "status",
+          "input_channels",
+          "label_dictionary",
+          "training_config",
+          "compute_environment",
+          "validation_metrics",
+          "created_at"
+        ],
+        "title": "ModelVersionItem"
+      },
       "PaginatedWorklistResponse": {
         "properties": {
           "total": {
@@ -3152,6 +3688,71 @@
           "hmac_signature"
         ],
         "title": "ResultManifestImport"
+      },
+      "SegmentationEditVersionRequest": {
+        "properties": {
+          "reviewer_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Reviewer Id"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reviewer_id"
+        ],
+        "title": "SegmentationEditVersionRequest"
+      },
+      "SegmentationReviewRequest": {
+        "properties": {
+          "review_status": {
+            "type": "string",
+            "enum": [
+              "unreviewed",
+              "approved",
+              "flagged",
+              "rejected"
+            ],
+            "title": "Review Status"
+          },
+          "reviewer_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Reviewer Id"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "review_status",
+          "reviewer_id"
+        ],
+        "title": "SegmentationReviewRequest"
       },
       "SubjectCreate": {
         "properties": {
