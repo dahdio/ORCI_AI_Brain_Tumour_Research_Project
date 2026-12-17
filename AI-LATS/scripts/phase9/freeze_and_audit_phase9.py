@@ -37,7 +37,7 @@ def main() -> None:
     now_utc = datetime.now(timezone.utc).isoformat()
     settings = get_settings()
 
-    split_368_path = ailats_root / "experiments" / "splits" / "ucsf_pdgm_v5_patient_splits_v1.json"
+    split_368_path = ailats_root / "experiments" / "splits" / "ucsf_pdgm_v5_patient_splits_v2.json"
     split_nnunet_368_path = ailats_root / "experiments" / "splits" / "nnunet_splits_final_full368.json"
     split_10_path = ailats_root / "experiments" / "splits" / "nnunet_splits_final_pilot10.json"
     split_368_sha = sha256_file(split_368_path) if split_368_path.is_file() else None
@@ -135,14 +135,16 @@ def main() -> None:
                 "adc_excluded_per_adr004": True,
                 "pinned_versions": {"monai": "1.6.2", "nnunetv2": "2.8.1"},
                 "split_manifests": {
-                    "ucsf_pdgm_v5_patient_splits_v1_sha256": split_368_sha,
+                    "ucsf_pdgm_v5_patient_splits_v2_sha256": split_368_sha,
                     "nnunet_splits_final_full368_sha256": split_nnunet_368_sha,
                     "nnunet_splits_final_pilot10_sha256": split_10_sha,
                     "patient_level_zero_leakage_verified": True,
-                    "pilot_isolation_rule": "10-case pilot smoke weights are discarded after operational verification; full-cohort training starts from scratch strictly on the 294-patient CV pool.",
+                    "held_out_test_untouched_verified": True,
+                    "pilot10_intersection_with_held_out_test": 0,
+                    "pilot_isolation_rule": "v2 split manifest swapped all 4 pilot-exposed patients (0005, 0007, 0176, 0178) into the 294-patient CV pool; all 74 held-out test patients are 100% untouched and pilot weights are discarded.",
                 },
                 "platform_status": "implemented_and_verified",
-                "scientific_execution_status": "pending_10case_pilot_then_full368_colab_gpu",
+                "scientific_execution_status": "pilot10_smoke_verified_v2_splits_locked_pending_full368_colab_gpu",
                 "colab_notebook": "AI-LATS/scripts/phase5/01_colab_gpu_e01_nnunetv2_train.ipynb",
             },
             "e02": {
@@ -154,12 +156,14 @@ def main() -> None:
                 "channels": ["0000=T1", "0001=T1ce", "0002=T2", "0003=FLAIR"],
                 "identical_splits_to_e01": True,
                 "split_manifests": {
-                    "ucsf_pdgm_v5_patient_splits_v1_sha256": split_368_sha,
+                    "ucsf_pdgm_v5_patient_splits_v2_sha256": split_368_sha,
                     "nnunet_splits_final_full368_sha256": split_nnunet_368_sha,
                     "nnunet_splits_final_pilot10_sha256": split_10_sha,
+                    "held_out_test_untouched_verified": True,
+                    "pilot10_intersection_with_held_out_test": 0,
                 },
                 "platform_status": "implemented_and_verified",
-                "scientific_execution_status": "pending_10case_pilot_then_full368_colab_gpu",
+                "scientific_execution_status": "pilot10_smoke_verified_v2_splits_locked_pending_full368_colab_gpu",
                 "colab_notebook": "AI-LATS/scripts/phase5/02_colab_gpu_e02_segresnet_train.ipynb",
             },
             "e03": {

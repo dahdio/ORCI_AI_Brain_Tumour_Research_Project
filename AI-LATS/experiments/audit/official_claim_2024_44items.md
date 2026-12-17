@@ -1,6 +1,6 @@
 # Official CLAIM 2024 Checklist (44 Items — Tejani et al., Radiology: AI 2024)
 
-- **Git Commit:** `a3bf137fae181d65a7a88948b02d77d0b2de25ec`
+- **Git Commit:** `9db6003a45fef8a013820416b6b345c6127f35bf`
 - **Engineering Platform Status:** COMPLETE & VERIFIED (65/65 5-tier software/data/adversarial/E2E tests)
 - **Scientific Execution Status:** PENDING COLAB EXECUTION (E01/E02 GPU training, real E03 ADC cohort, matched E04a matRad)
 - **Verified:** `35 / 44` | **Pending Scientific Execution:** `8 / 44` | **N/A (Stage 1):** `1 / 44`
@@ -26,7 +26,7 @@
 | 17 | `CLAIM-2024-17` | Ground Truth | Annotation tools and segmentation review interface | **verified** | AI-LATS Cornerstone3D workspace supports versioned expert review & non-destructive edited child masks. |
 | 18 | `CLAIM-2024-18` | Ground Truth | Measurement of inter- and intra-rater variability | **not_applicable_stage1** | Single-reference TCIA masks in Stage 1; multi-observer audit defined in Stage-2 ORCI protocol. |
 | 19 | `CLAIM-2024-19` | Data Partitions | Intended sample size and power/precision justification | **verified** | Full eligible TCIA cohorts used: 368 unique UCSF-PDGM GBM patients (294 CV / 74 held-out test). |
-| 20 | `CLAIM-2024-20` | Data Partitions | How data were assigned to partitions (patient-level independence) | **verified** | Grouped strictly by unique subject_id with zero leakage verified; split SHA-256=5a2b0fc796914caea17de1a3d91a3f9b927e84f86d084ae6ded5af32a856b72c. |
+| 20 | `CLAIM-2024-20` | Data Partitions | How data were assigned to partitions (patient-level independence) | **verified** | Grouped strictly by unique subject_id with zero leakage verified; split SHA-256=058ceb011a0615d0c9f7eceb31dd3f4deb445069a5c85f286dd02b7b591181db. |
 | 21 | `CLAIM-2024-21` | Data Partitions | Level at which partitions are disjoint (patient or higher) | **verified** | Disjoint at unique patient subject_id level across all 5 CV folds and 74-patient held-out test set. |
 | 22 | `CLAIM-2024-22` | Model | Detailed model description (inputs, outputs, architecture) | **verified** | E01 nnU-Net V2 (3d_fullres, nnunetv2==2.8.1) & E02 MONAI 1.6.2 SegResNet 3D; 4 anatomical channels (ADC excluded). |
 | 23 | `CLAIM-2024-23` | Model | Software libraries, frameworks, and pinned versions | **verified** | Python 3.13, PostgreSQL 19.0, Memurai 4.3.2, MONAI 1.6.2, nnunetv2 2.8.1, GNU Octave 8.4, matRad v3.2.3. |
@@ -48,6 +48,6 @@
 | 39 | `CLAIM-2024-39` | Results: Performance | Comparison to baseline / standard practice (E01 vs E02; Plan A vs Plan B) | **pending_scientific_execution** | Paired comparison framework & fairness lock verified; awaiting real experimental outputs. |
 | 40 | `CLAIM-2024-40` | Discussion | Study limitations including biases, generalizability & data gaps | **verified** | Explicit limitations embedded in protocol_v1.md, PDF/JSON reports & Stage-2 ORCI protocol. |
 | 41 | `CLAIM-2024-41` | Discussion | Implications for clinical practice & ethical path to translation | **verified** | Stage-2 ORCI validation protocol defines ethics, de-ID, local DWI/ADC QA, Linux Redis 7 & TPS QA. |
-| 42 | `CLAIM-2024-42` | Other Info | Registration number / study protocol repository | **verified** | Frozen Git repository (commit a3bf137fae181d65a7a88948b02d77d0b2de25ec) with protocol_v1.md & ADR-001..ADR-005. |
+| 42 | `CLAIM-2024-42` | Other Info | Registration number / study protocol repository | **verified** | Frozen Git repository (commit 9db6003a45fef8a013820416b6b345c6127f35bf) with protocol_v1.md & ADR-001..ADR-005. |
 | 43 | `CLAIM-2024-43` | Other Info | Where full study protocol and code can be accessed | **verified** | Public GitHub repository https://github.com/dahdio/ORCI_AI_Brain_Tumour_Research_Project + Google Drive archive. |
 | 44 | `CLAIM-2024-44` | Other Info | Sources of funding, compute resources & conflicts of interest | **verified** | Local Windows 11 development machine + Google AI Pro Colab subscription; zero commercial conflicts. |

@@ -1,6 +1,6 @@
 {
   "checklist_standard": "Official CLAIM 2024 Checklist (44 Items \u2014 Tejani et al., Radiology: AI 2024)",
-  "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
+  "git_commit": "9db6003a45fef8a013820416b6b345c6127f35bf",
   "total_items": 44,
   "verified_count": 35,
   "pending_scientific_execution_count": 8,
@@ -168,7 +168,7 @@
       "section": "Data Partitions",
       "requirement": "How data were assigned to partitions (patient-level independence)",
       "status": "verified",
-      "evidence": "Grouped strictly by unique subject_id with zero leakage verified; split SHA-256=5a2b0fc796914caea17de1a3d91a3f9b927e84f86d084ae6ded5af32a856b72c."
+      "evidence": "Grouped strictly by unique subject_id with zero leakage verified; split SHA-256=058ceb011a0615d0c9f7eceb31dd3f4deb445069a5c85f286dd02b7b591181db."
     },
     {
       "id": "CLAIM-2024-21",
@@ -344,7 +344,7 @@
       "section": "Other Info",
       "requirement": "Registration number / study protocol repository",
       "status": "verified",
-      "evidence": "Frozen Git repository (commit a3bf137fae181d65a7a88948b02d77d0b2de25ec) with protocol_v1.md & ADR-001..ADR-005."
+      "evidence": "Frozen Git repository (commit 9db6003a45fef8a013820416b6b345c6127f35bf) with protocol_v1.md & ADR-001..ADR-005."
     },
     {
       "id": "CLAIM-2024-43",

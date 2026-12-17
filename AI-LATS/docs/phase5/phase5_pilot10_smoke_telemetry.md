@@ -1,6 +1,30 @@
 # AI-LATS Phase 5 — 10-Case Pilot Colab GPU Smoke Run Telemetry & Import Report
 
-> **Operational Smoke Notice (Not Final Research Metrics):** This document records the first end-to-end **10-case operational pilot smoke run** executed live on Google Colab GPU (`Tesla T4`, `14.56 GiB VRAM`). Per AI-LATS Leakage Prevention Policy, **these pilot weights MUST be discarded before full 368-patient CV training** because `UCSF-PDGM-0005` and `UCSF-PDGM-0007` belong to the frozen 74-patient held-out test set.
+> **Operational Smoke Notice (Not Final Research Metrics & Non-Comparable Budgets):** This document records the first end-to-end **10-case operational pilot smoke run** executed live on Google Colab GPU (`Tesla T4`, `14.56 GiB VRAM`). **Do NOT use these smoke numbers to compare E01 vs. E02** — E01 ran 250 iterations (1 nnU-Net epoch) while E02 ran only 35 gradient steps (5 epochs × 7 crops).
+
+---
+
+## 5. Post-Smoke Scientific Integrity Audits (Split v2, Label Mapping & PostgreSQL 19 Reconciliation)
+
+### A. Held-Out Test-Set Conflict Resolved (`v1 → v2` Split Manifest)
+Auditing all 10 pilot patients against `ucsf_pdgm_v5_patient_splits_v1.json` revealed **4 exposed patients** inside the 74-patient final held-out test set: `UCSF-PDGM-0005` (`pilot_train`), `UCSF-PDGM-0007` (`pilot_train`), `UCSF-PDGM-0176` (`pilot_smoke_eval`), and `UCSF-PDGM-0178` (`pilot_smoke_eval`). Because discarding weights alone does not make exposed patients untouched again, [`audit_and_regenerate_splits_v2.py`](../../scripts/phase5/audit_and_regenerate_splits_v2.py) executed a deterministic, stratum-matched 1-for-1 swap producing [`ucsf_pdgm_v5_patient_splits_v2.json`](../../experiments/splits/ucsf_pdgm_v5_patient_splits_v2.json) (`SHA-256: f16da43aec864bf6...`) and updated `nnunet_splits_final_full368.json` (`SHA-256: 25e20cec2758c69f...`):
+
+| Exposed Patient Moved to CV Pool | Pilot Exposure Role | Untouched Replacement Promoted to Held-Out Test | Fold Swapped | Stratum Matched |
+| :--- | :---: | :--- | :---: | :---: |
+| `UCSF-PDGM-0005` | `pilot_train` | `UCSF-PDGM-0036` | Fold 0 | Yes (`4\|wildtype\|U`) |
+| `UCSF-PDGM-0007` | `pilot_train` | `UCSF-PDGM-0013` | Fold 1 | Yes (`4\|wildtype\|U`) |
+| `UCSF-PDGM-0176` | `pilot_smoke_eval` | `UCSF-PDGM-0009` | Fold 2 | Yes (`4\|wildtype\|U`) |
+| `UCSF-PDGM-0178` | `pilot_smoke_eval` | `UCSF-PDGM-0011` | Fold 3 | Yes (`4\|wildtype\|U`) |
+
+**Verified Invariants (`v2`):** `CV = 294`, `Held-Out Test = 74`, `CV ∩ Test = ∅`, **`Pilot10 ∩ Held-Out Test = 0`** (all 74 final test patients are 100% untouched).
+
+### B. Label Dictionary & `3 → 4` Inversion Verification
+Voxel-level inspection on disk confirmed exact consistency across ground truth (`{0: BG, 1: NCR/NET, 2: ED, 4: ET}` — no label `3`), `Dataset501` contiguous export (`4 → 3`), postprocessing inversion (`3 → 4`), and `ml/segmentation/metrics.py` (`WT={1,2,4}`, `TC={1,4}`, `ET={4}`):
+- `UCSF-PDGM-0176`: Ref `{0: 8873627, 1: 3954, 2: 36623, 4: 13796}` · E01 `{0: 8877878, 1: 3496, 2: 32402, 4: 14224}` · E02 `{0: 8652900, 2: 39458, 4: 235642}`
+- `UCSF-PDGM-0178`: Ref `{0: 8764198, 1: 11677, 2: 111057, 4: 41068}` · E01 `{0: 8790935, 1: 5608, 2: 99822, 4: 31635}` · E02 `{0: 8723915, 2: 40483, 4: 163602}`
+
+### C. Live PostgreSQL 19 (`ailats_dev`) 7-Table Reconciliation
+Verified live via `psql` against `ailats_dev`: `model_versions = 2` (exact Drive IDs + SHA-256s), `artifacts = 64`, `segmentations = 14` (10 reference + 4 AI smoke), `segmentation_runs = 4` (exact prediction SHA-256s & byte sizes), `segmentation_run_inputs = 16` (`4` anatomical MRI channels × `4` runs), `artifact_lineage = 16`, `evaluation_results = 5` (`4` `pilot_smoke_test` rows matching manifest WT/TC/ET Dice + `1` Phase 9 frozen audit row).
 
 **Date (UTC):** `2026-12-17`  
 **Notebook:** [`03_colab_gpu_phase5_smoke_both.ipynb`](../../scripts/phase5/03_colab_gpu_phase5_smoke_both.ipynb) (commit `1918d9a`)  

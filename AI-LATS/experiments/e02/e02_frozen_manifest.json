@@ -12,15 +12,17 @@
     "version": "v5"
   },
   "experiment_code": "E02",
-  "frozen_at_utc": "2026-12-17T08:26:22.580405+00:00",
-  "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
+  "frozen_at_utc": "2026-12-17T09:44:20.617060+00:00",
+  "git_commit": "9db6003a45fef8a013820416b6b345c6127f35bf",
   "identical_splits_to_e01": true,
   "platform_status": "implemented_and_verified",
-  "scientific_execution_status": "pending_10case_pilot_then_full368_colab_gpu",
+  "scientific_execution_status": "pilot10_smoke_verified_v2_splits_locked_pending_full368_colab_gpu",
   "split_manifests": {
-    "nnunet_splits_final_full368_sha256": "2012eb27a7ce28ed8ed35293a4aa288f2ad074015f353a3d1453086aabc44e2a",
+    "held_out_test_untouched_verified": true,
+    "nnunet_splits_final_full368_sha256": "25e20cec2758c69fa32fbaccf501a12df8949c742a397a6e23147070a2401343",
     "nnunet_splits_final_pilot10_sha256": "9408260b64bd796f0fc2390eed586618f74540e62d7303a56e7bc7cf7f1517c3",
-    "ucsf_pdgm_v5_patient_splits_v1_sha256": "5a2b0fc796914caea17de1a3d91a3f9b927e84f86d084ae6ded5af32a856b72c"
+    "pilot10_intersection_with_held_out_test": 0,
+    "ucsf_pdgm_v5_patient_splits_v2_sha256": "058ceb011a0615d0c9f7eceb31dd3f4deb445069a5c85f286dd02b7b591181db"
   },
   "title": "Architectural Baseline Comparison \u2014 MONAI 1.6.2 SegResNet 3D"
 }

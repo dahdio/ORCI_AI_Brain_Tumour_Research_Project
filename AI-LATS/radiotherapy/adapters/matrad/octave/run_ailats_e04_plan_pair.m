@@ -26,6 +26,13 @@ function summary = run_ailats_e04_plan_pair(input_mat_path, output_dir, matrad_r
   cst_base = bundle.cst;
   cfg = bundle.ailats_pln_cfg;
 
+  % Ensure 1-based voxel indices are double (GNU Octave sparse() requires double indices, not uint32)
+  for k = 1:size(cst_base, 1)
+    if ~isempty(cst_base{k, 4}) && ~isempty(cst_base{k, 4}{1})
+      cst_base{k, 4}{1} = double(cst_base{k, 4}{1}(:));
+    end
+  end
+
   % Convert HU -> relative electron density using matRad default HLUT
   hlut = matRad_loadHLUT(ct);
   ct.cube{1} = interp1(hlut(:, 1), hlut(:, 2), double(ct.cubeHU{1}), 'linear', 'extrap');
@@ -123,13 +130,22 @@ function summary = run_ailats_e04_plan_pair(input_mat_path, output_dir, matrad_r
   summary.plan_a_seconds = plan_a_sec;
   summary.plan_b_seconds = plan_b_sec;
   summary.total_seconds = total_sec;
+  summary.dij_nnz = full(nnz(dij.physicalDose{1}));
+  summary.dij_rows = size(dij.physicalDose{1}, 1);
+  summary.dij_cols = size(dij.physicalDose{1}, 2);
+  summary.octave_int32_safe = (numel(ct.cube{1}) < 2147483647) && (summary.dij_nnz < 2147483647);
   summary.plan_a_max_gy = max(res_a.physicalDose(:));
   summary.plan_b_max_gy = max(res_b.physicalDose(:));
   summary.simulation_disclaimer = 'IN_SILICO_RESEARCH_SIMULATION_NOT_FOR_CLINICAL_TREATMENT';
 
   fid = fopen(fullfile(output_dir, 'e04_run_summary.json'), 'w');
-  fprintf(fid, '%s\n', jsonencode(summary));
+  try
+    fprintf(fid, '%s\n', jsonencode(summary));
+  catch
+    fprintf(fid, '{"case_code":"%s","engine":"matRad v3.2.3","dij_seconds":%.3f,"plan_a_seconds":%.3f,"plan_b_seconds":%.3f,"total_seconds":%.3f,"dij_nnz":%d,"plan_a_max_gy":%.4f,"plan_b_max_gy":%.4f}\n', ...
+            cfg.case_code, dij_sec, plan_a_sec, plan_b_sec, total_sec, summary.dij_nnz, summary.plan_a_max_gy, summary.plan_b_max_gy);
+  end
   fclose(fid);
-  fprintf('[AI-LATS] Paired E04 optimization complete in %.2f s (Plan A max=%.2f Gy, Plan B max=%.2f Gy)\n', ...
-          total_sec, summary.plan_a_max_gy, summary.plan_b_max_gy);
+  fprintf('[AI-LATS] Paired E04 optimization complete in %.2f s (Dij nnz=%d, Plan A max=%.2f Gy, Plan B max=%.2f Gy)\n', ...
+          total_sec, summary.dij_nnz, summary.plan_a_max_gy, summary.plan_b_max_gy);
 end

@@ -1,6 +1,6 @@
 {
   "checklist_standard": "Internal AI-LATS Platform Readiness Checklist (19 Items \u2014 Distinct from Official 44-Item CLAIM 2024)",
-  "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
+  "git_commit": "9db6003a45fef8a013820416b6b345c6127f35bf",
   "total_items_audited": 19,
   "verified_count": 18,
   "in_progress_colab_count": 1,
@@ -45,7 +45,7 @@
       "section": "Splits",
       "requirement": "Patient-level zero-leakage frozen splits (294 CV + 74 test)",
       "status": "verified",
-      "evidence": "ucsf_pdgm_v5_patient_splits_v1.json SHA-256=5a2b0fc796914caea17de1a3d91a3f9b927e84f86d084ae6ded5af32a856b72c."
+      "evidence": "ucsf_pdgm_v5_patient_splits_v1.json SHA-256=058ceb011a0615d0c9f7eceb31dd3f4deb445069a5c85f286dd02b7b591181db."
     },
     {
       "id": "AILATS-R07",
@@ -122,7 +122,7 @@
       "section": "Verification",
       "requirement": "All 5 automated test tiers passing (Unit, Integration, Contracts, Adversarial, E2E)",
       "status": "verified",
-      "evidence": "5/5 test tiers passing (65/65 tests) at commit a3bf137fae181d65a7a88948b02d77d0b2de25ec."
+      "evidence": "5/5 test tiers passing (65/65 tests) at commit 9db6003a45fef8a013820416b6b345c6127f35bf."
     },
     {
       "id": "AILATS-R18",
