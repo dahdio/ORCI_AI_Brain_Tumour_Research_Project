@@ -42,6 +42,23 @@ export interface CacheStats {
   file_count: number;
 }
 
+export interface CaseAdcHabitatResponse {
+  case_id: string;
+  case_code: string;
+  calibration_status: string;
+  calibration_verified: boolean;
+  scale_factor?: number | null;
+  adc_unit?: string | null;
+  analyses: Array<Record<string, unknown>>;
+}
+
+export interface CaseBtvResponse {
+  case_id: string;
+  case_code: string;
+  stale_rt_plans_count: number;
+  btvs: Array<Record<string, unknown>>;
+}
+
 export interface CaseCreate {
   subject_id: string;
   case_code: string;
@@ -343,6 +360,28 @@ export interface PaginatedWorklistResponse {
   items: Array<EnrichedCaseItem>;
 }
 
+export interface PhantomE03DemoResponse {
+  phantom_id: string;
+  domain: string;
+  calibration_status: string;
+  scale_factor: number;
+  adc_unit: string;
+  histogram: Record<string, unknown>;
+  distribution_stats: Record<string, unknown>;
+  percentiles_mm2s: Record<string, unknown>;
+  kmeans_centroids_mm2s: Array<number>;
+  q25_stats: Record<string, unknown>;
+  q20_stats: Record<string, unknown>;
+  q10_stats: Record<string, unknown>;
+  kmeans_h1_stats: Record<string, unknown>;
+  kmeans_h2_stats: Record<string, unknown>;
+  kmeans_h3_stats: Record<string, unknown>;
+  inter_method_agreement: Record<string, unknown>;
+  btv_validation: Record<string, unknown>;
+  tumour_mesh: Record<string, unknown>;
+  btv_mesh: Record<string, unknown>;
+}
+
 export interface PhantomInfoResponse {
   phantom_id: string;
   shape: Array<number>;
@@ -380,6 +419,14 @@ export interface ResultManifestImport {
   completed_at_utc: string;
   hmac_key_id: string;
   hmac_signature: string;
+}
+
+export interface RunAdcBtvRequest {
+  segmentation_id?: string | null;
+  domain?: "whole_tumour" | "tumour_core" | "enhancing_tumour" | "necrosis_excluded_core";
+  btv_source_method?: "Q25" | "Q20" | "Q10" | "KMEANS_H1";
+  min_component_cm3?: number;
+  random_seed?: number;
 }
 
 export interface SegmentationEditVersionRequest {

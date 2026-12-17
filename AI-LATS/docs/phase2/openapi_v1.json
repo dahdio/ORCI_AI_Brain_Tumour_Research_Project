@@ -1332,6 +1332,319 @@
           }
         }
       }
+    },
+    "/api/v1/cases/{case_id}/adc-analyses": {
+      "get": {
+        "tags": [
+          "adc_btv"
+        ],
+        "summary": "Get Case Adc Analyses",
+        "operationId": "get_case_adc_analyses_api_v1_cases__case_id__adc_analyses_get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseAdcHabitatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/adc-analyses/run": {
+      "post": {
+        "tags": [
+          "adc_btv"
+        ],
+        "summary": "Run Case Adc Habitat And Btv",
+        "operationId": "run_case_adc_habitat_and_btv_api_v1_cases__case_id__adc_analyses_run_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunAdcBtvRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Run Case Adc Habitat And Btv Api V1 Cases  Case Id  Adc Analyses Run Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/adc-analyses/export.csv": {
+      "get": {
+        "tags": [
+          "adc_btv"
+        ],
+        "summary": "Export Case Adc Csv",
+        "operationId": "export_case_adc_csv_api_v1_cases__case_id__adc_analyses_export_csv_get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/btvs": {
+      "get": {
+        "tags": [
+          "adc_btv"
+        ],
+        "summary": "Get Case Btvs",
+        "operationId": "get_case_btvs_api_v1_cases__case_id__btvs_get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseBtvResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/btvs/{btv_id}/meshes": {
+      "get": {
+        "tags": [
+          "adc_btv"
+        ],
+        "summary": "Get Case Btv Meshes",
+        "operationId": "get_case_btv_meshes_api_v1_cases__case_id__btvs__btv_id__meshes_get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "btv_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Btv Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Case Btv Meshes Api V1 Cases  Case Id  Btvs  Btv Id  Meshes Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/phantoms/asymmetric/e03-demo": {
+      "get": {
+        "tags": [
+          "adc_btv"
+        ],
+        "summary": "Get Asymmetric Phantom E03 Demo",
+        "description": "Live calibrated E03 Dual-Habitat + Candidate BTV + VTK.js 3D mesh demo on Asymmetric Phantom.",
+        "operationId": "get_asymmetric_phantom_e03_demo_api_v1_phantoms_asymmetric_e03_demo_get",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "whole_tumour",
+                "tumour_core",
+                "enhancing_tumour",
+                "necrosis_excluded_core"
+              ],
+              "type": "string",
+              "default": "whole_tumour",
+              "title": "Domain"
+            }
+          },
+          {
+            "name": "btv_method",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "Q25",
+                "Q20",
+                "Q10",
+                "KMEANS_H1"
+              ],
+              "type": "string",
+              "default": "Q25",
+              "title": "Btv Method"
+            }
+          },
+          {
+            "name": "min_component_cm3",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 0.05,
+              "title": "Min Component Cm3"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhantomE03DemoResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1590,6 +1903,99 @@
           "file_count"
         ],
         "title": "CacheStats"
+      },
+      "CaseAdcHabitatResponse": {
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Case Id"
+          },
+          "case_code": {
+            "type": "string",
+            "title": "Case Code"
+          },
+          "calibration_status": {
+            "type": "string",
+            "title": "Calibration Status"
+          },
+          "calibration_verified": {
+            "type": "boolean",
+            "title": "Calibration Verified"
+          },
+          "scale_factor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scale Factor"
+          },
+          "adc_unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Adc Unit"
+          },
+          "analyses": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Analyses"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "case_code",
+          "calibration_status",
+          "calibration_verified",
+          "analyses"
+        ],
+        "title": "CaseAdcHabitatResponse"
+      },
+      "CaseBtvResponse": {
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Case Id"
+          },
+          "case_code": {
+            "type": "string",
+            "title": "Case Code"
+          },
+          "stale_rt_plans_count": {
+            "type": "integer",
+            "title": "Stale Rt Plans Count"
+          },
+          "btvs": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Btvs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "case_code",
+          "stale_rt_plans_count",
+          "btvs"
+        ],
+        "title": "CaseBtvResponse"
       },
       "CaseCreate": {
         "properties": {
@@ -3459,6 +3865,129 @@
         ],
         "title": "PaginatedWorklistResponse"
       },
+      "PhantomE03DemoResponse": {
+        "properties": {
+          "phantom_id": {
+            "type": "string",
+            "title": "Phantom Id"
+          },
+          "domain": {
+            "type": "string",
+            "title": "Domain"
+          },
+          "calibration_status": {
+            "type": "string",
+            "title": "Calibration Status"
+          },
+          "scale_factor": {
+            "type": "number",
+            "title": "Scale Factor"
+          },
+          "adc_unit": {
+            "type": "string",
+            "title": "Adc Unit"
+          },
+          "histogram": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Histogram"
+          },
+          "distribution_stats": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Distribution Stats"
+          },
+          "percentiles_mm2s": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Percentiles Mm2S"
+          },
+          "kmeans_centroids_mm2s": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Kmeans Centroids Mm2S"
+          },
+          "q25_stats": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Q25 Stats"
+          },
+          "q20_stats": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Q20 Stats"
+          },
+          "q10_stats": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Q10 Stats"
+          },
+          "kmeans_h1_stats": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Kmeans H1 Stats"
+          },
+          "kmeans_h2_stats": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Kmeans H2 Stats"
+          },
+          "kmeans_h3_stats": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Kmeans H3 Stats"
+          },
+          "inter_method_agreement": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Inter Method Agreement"
+          },
+          "btv_validation": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Btv Validation"
+          },
+          "tumour_mesh": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Tumour Mesh"
+          },
+          "btv_mesh": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Btv Mesh"
+          }
+        },
+        "type": "object",
+        "required": [
+          "phantom_id",
+          "domain",
+          "calibration_status",
+          "scale_factor",
+          "adc_unit",
+          "histogram",
+          "distribution_stats",
+          "percentiles_mm2s",
+          "kmeans_centroids_mm2s",
+          "q25_stats",
+          "q20_stats",
+          "q10_stats",
+          "kmeans_h1_stats",
+          "kmeans_h2_stats",
+          "kmeans_h3_stats",
+          "inter_method_agreement",
+          "btv_validation",
+          "tumour_mesh",
+          "btv_mesh"
+        ],
+        "title": "PhantomE03DemoResponse"
+      },
       "PhantomInfoResponse": {
         "properties": {
           "phantom_id": {
@@ -3688,6 +4217,60 @@
           "hmac_signature"
         ],
         "title": "ResultManifestImport"
+      },
+      "RunAdcBtvRequest": {
+        "properties": {
+          "segmentation_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segmentation Id"
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "whole_tumour",
+              "tumour_core",
+              "enhancing_tumour",
+              "necrosis_excluded_core"
+            ],
+            "title": "Domain",
+            "default": "whole_tumour"
+          },
+          "btv_source_method": {
+            "type": "string",
+            "enum": [
+              "Q25",
+              "Q20",
+              "Q10",
+              "KMEANS_H1"
+            ],
+            "title": "Btv Source Method",
+            "default": "Q25"
+          },
+          "min_component_cm3": {
+            "type": "number",
+            "maximum": 50.0,
+            "minimum": 0.0,
+            "title": "Min Component Cm3",
+            "default": 0.1
+          },
+          "random_seed": {
+            "type": "integer",
+            "maximum": 999999.0,
+            "minimum": 0.0,
+            "title": "Random Seed",
+            "default": 42
+          }
+        },
+        "type": "object",
+        "title": "RunAdcBtvRequest"
       },
       "SegmentationEditVersionRequest": {
         "properties": {

@@ -72,8 +72,8 @@ ORCI_AI_Brain_Tumour_Research_Project/
 | **Phase 3** | Data Governance, TCIA Ingestion (UCSF-PDGM v5 / CFB-GBM v4), Geometry QC, Dual-ADC Calibration, Phantom & Diagram `03` | **Completed** | [`phase3_verification_report.md`](AI-LATS/docs/phase3/phase3_verification_report.md) (`22/22` live tests passed) |
 | **Phase 4** | React Workstation (Soft UI), FastAPI Artifact Streaming, Cornerstone3D 3-Plane MPR Viewer & Diagram `12` (**Milestone 1**) | **Completed** | [`phase4_verification_report.md`](AI-LATS/docs/phase4/phase4_verification_report.md) (Live browser + `23/23` tests passed) |
 | **Phase 5** | Supervised AI Tumour Segmentation — E01 (`nnU-Net V2`), E02 (`MONAI SegResNet`), `Dataset501_Glioma`, Metrics, Review UI & Diagram `04` (**Milestone 2**) | **Completed** | [`phase5_verification_report.md`](AI-LATS/docs/phase5/phase5_verification_report.md) (`30/30` live tests passed) |
-| **Phase 6** | Calibrated ADC Habitat Analysis (`Q25` vs K-means) & Candidate Imaging-Derived BTV (Diagrams `05`, `06`) | Upcoming | — |
-| **Phase 7** | In-Silico Radiotherapy Simulation — E04 (Octave + `matRad v3.2.3`), DVH & TCP & Diagrams `07`, `08` | Planned | — |
+| **Phase 6** | Calibrated ADC Habitat Analysis (`Q25` vs K-Means), Candidate BTV, Plotly.js & VTK.js 3D Views & Diagrams `05`, `06` (**Milestone 3 / E03**) | **Completed** | [`phase6_verification_report.md`](AI-LATS/docs/phase6/phase6_verification_report.md) (Live browser + `38/38` tests passed) |
+| **Phase 7** | In-Silico Radiotherapy Simulation — E04 (Octave + `matRad v3.2.3`), DVH & TCP & Diagrams `07`, `08` | Upcoming | — |
 | **Phase 8** | React Research Workstation (Cornerstone3D, VTK.js, Plotly.js) & Diagram `12` | Planned | — |
 | **Phase 9** | End-to-End Experimental Execution, Reproducibility Audit & Thesis Figures | Planned | — |
 | **Phase 10** | Hardening, Exportable Research Reports & Stage-2 ORCI Governance Readiness | Planned | — |
@@ -91,6 +91,8 @@ ORCI_AI_Brain_Tumour_Research_Project/
   - [`02_system_architecture.drawio`](Docs/Essential%20diagrams/02_system_architecture.drawio)
   - [`03_imaging_acquisition_preprocessing.drawio`](Docs/Essential%20diagrams/03_imaging_acquisition_preprocessing.drawio)
   - [`04_ai_tumour_segmentation_workflow.drawio`](Docs/Essential%20diagrams/04_ai_tumour_segmentation_workflow.drawio)
+  - [`05_adc_habitat_identification_workflow.drawio`](Docs/Essential%20diagrams/05_adc_habitat_identification_workflow.drawio)
+  - [`06_candidate_btv_generation_validation.drawio`](Docs/Essential%20diagrams/06_candidate_btv_generation_validation.drawio)
   - [`09_database_erd_postgresql.drawio`](Docs/Essential%20diagrams/09_database_erd_postgresql.drawio)
   - [`10_background_job_sequence.drawio`](Docs/Essential%20diagrams/10_background_job_sequence.drawio)
   - [`11_experimental_design_validation.drawio`](Docs/Essential%20diagrams/11_experimental_design_validation.drawio)

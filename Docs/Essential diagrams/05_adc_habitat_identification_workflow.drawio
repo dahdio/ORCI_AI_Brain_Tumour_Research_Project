@@ -1,0 +1,121 @@
+<mxfile host="app.diagrams.net" modified="2026-12-17T09:18:00.000Z" agent="AI-LATS Phase 6 Builder" version="24.7.17" type="device">
+  <diagram id="diag05-adc-habitat" name="05 - ADC Habitat Identification Workflow (E03)">
+    <mxGraphModel dx="1500" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title" value="Diagram 05 — AI-LATS Quantitative ADC Habitat Identification Workflow (Experiment E03)&#xa;Strict Separation from Supervised Segmentation (ADR-004) • Calibrated Physical ADC (mm²/s) • Parallel Q25 Thresholding vs. 3-Cluster K-Means • Inter-Method Agreement Only" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#1E293B;fontColor=#F8FAFC;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1590" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Dual Calibrated Inputs -->
+        <mxCell id="in_adc" value="1A. Original Calibrated Physical ADC Volume&#xa;• Artifact kind: adc_calibrated_mm2s&#xa;• Physical unit: mm²/s (0.0 – 5.0×10⁻³)&#xa;• Per-exam scale factor applied once (Phase 3)&#xa;• Normalized ML ADC copies REJECTED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="380" height="115" as="geometry" />
+        </mxCell>
+
+        <mxCell id="in_mask" value="1B. Predicted / Reference Tumour Mask&#xa;• Explicit Analysis Domain Selection:&#xa;  - Whole Tumour (WT: labels 1, 2, 4)&#xa;  - Tumour Core (TC: ET + NCR/NET)&#xa;  - Enhancing Tumour (ET: label 4)&#xa;  - Necrosis-Excluded Core ONLY if dataset&#xa;    explicitly separates necrosis from NET" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="460" y="110" width="380" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- Hard Server-Side Gate -->
+        <mxCell id="gate_cal" value="2. Server-Side Calibration &amp; Affine Gate&#xa;• calibration_status == 'verified'?&#xa;• Exact 4×4 affine, shape &amp; orientation match?&#xa;• Finite intratumoral ADC voxels &gt; 0?&#xa;• Domain policy permitted for dataset?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontColor=#78350F;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="920" y="98" width="340" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gate_reject" value="REJECTED (HTTP 403 / Policy Error)&#xa;• Log QC/policy reason in PostgreSQL&#xa;• Block uncalibrated or normalized ADC&#xa;• Block necrosis_excluded_core on&#xa;  combined NCR/NET datasets (UCSF-PDGM)&#xa;• Never fabricate metrics or zero-fill" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;fontColor=#7F1D1D;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="110" width="310" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- Intratumoral Extraction & Distribution -->
+        <mxCell id="s3_extract" value="3. Intratumoral ADC Extraction &amp; Distribution Statistics (ml/adc_analysis/)&#xa;• Extract finite calibrated ADC voxels strictly inside selected tumour domain mask&#xa;• Compute min, Q10, Q20, Q25, median (Q50), mean, std, Q75, max (mm²/s) &amp; histogram bins&#xa;• Preserve full traceability: adc_artifact_id, segmentation_id, domain_name, voxel_count, voxel_volume_mm3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#166534;fontColor=#14532D;fontSize=11;align=left;spacingLeft=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="275" width="930" height="82" as="geometry" />
+        </mxCell>
+
+        <!-- Parallel Quantitative Branch A: Percentile Thresholding -->
+        <mxCell id="grp_q25" value="Method A — Relative Percentile Thresholding (Primary Q25 + Sensitivity Sweep)" style="swimlane;startSize=28;fillColor=#F0FDF4;strokeColor=#166534;fontColor=#14532D;fontSize=12;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="395" width="760" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="q25_primary" value="Primary Q25 Thresholding&#xa;• Threshold: T_Q25 = 25th percentile&#xa;  of intratumoral calibrated ADC&#xa;• Mask: (DomainMask) ∧ (ADC ≤ T_Q25)&#xa;• Output: Candidate Low-ADC Mask (Q25)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#166534;fontColor=#14532D;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="grp_q25">
+          <mxGeometry x="20" y="45" width="340" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="q25_sens" value="Threshold Sensitivity Sweep&#xa;• Q10 (strictest lowest-ADC decile)&#xa;• Q20 (stricter quintile)&#xa;• Records volume (cm³ &amp; % of domain),&#xa;  mean/median ADC, 26-CC count &amp; centroid&#xa;• Exposed as Plotly.js marker lines" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#166534;fontColor=#14532D;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_q25">
+          <mxGeometry x="395" y="45" width="345" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- Parallel Quantitative Branch B: Deterministic 3-Cluster K-Means -->
+        <mxCell id="grp_km" value="Method B — Deterministic 3-Cluster K-Means Habitat Partitioning (Fixed Seed)" style="swimlane;startSize=28;fillColor=#EFF6FF;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=12;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="850" y="395" width="770" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="km_fit" value="1D Calibrated ADC K-Means (k = 3)&#xa;• Deterministic random_state = 42, n_init = 20&#xa;• Fit strictly on intratumoral ADC voxels&#xa;• Relabel clusters in ASCENDING order of&#xa;  centroid mean ADC (eliminates label flip)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="grp_km">
+          <mxGeometry x="20" y="45" width="350" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="km_classes" value="Ordered ADC Habitat Classes&#xa;• H1 (Lowest centroid ADC): Candidate Low-ADC&#xa;• H2 (Intermediate centroid ADC): Mid Habitat&#xa;• H3 (Highest centroid ADC): High-ADC / Cystic&#xa;• Guarantees: μ(H1) &lt; μ(H2) &lt; μ(H3)&#xa;• Output: Candidate Low-ADC Mask (K-Means H1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_km">
+          <mxGeometry x="400" y="45" width="350" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- Convergence: Inter-Method Agreement & Repeatability -->
+        <mxCell id="s4_agree" value="4. E03 Inter-Method Agreement &amp; Repeatability Evaluation (Purple — Strictly Quantitative Agreement, NOT Histological Validation)&#xa;• Q25 vs. K-Means H1 Spatial Overlap: 3D Dice, Jaccard/IoU, Volume Difference (cm³ &amp; %), Centroid Shift (mm), 26-Connected-Component Fragmentation&#xa;• Optional QIN-GBM Test-Retest Repeatability Module: Within-Subject Coefficient of Variation (wCV), Repeatability Coefficient (RC), Repeatability Dice&#xa;• Persisted to PostgreSQL evaluation_results with reference_standard = 'inter_method_agreement'" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;align=left;spacingLeft=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="655" width="1070" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- Output Handoff & Visualization -->
+        <mxCell id="s5_handoff" value="5. Candidate Low-ADC Habitat Handoff&#xa;• Approved terminology ONLY:&#xa;  &quot;Candidate Low-ADC Habitat&quot;&#xa;  (NEVER &quot;confirmed high cellularity&quot;)&#xa;• Feeds Diagram 06 (Candidate BTV)&#xa;• Plotly.js Histogram + CSV/JSON Export" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B45309;fontColor=#78350F;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="655" width="470" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- PostgreSQL & Storage Persistence Footer -->
+        <mxCell id="s6_store" value="PostgreSQL 19 Provenance &amp; Immutable Storage Layer (ADR-002 / ADR-003)&#xa;adc_analyses  •  habitat_results (Q25, Q20, Q10, H1, H2, H3)  •  artifacts (SHA-256 NIfTI masks, composite (case_id, artifact_id) FKs)  •  artifact_lineage  •  evaluation_results" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#1E293B;fontSize=11;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="810" width="1580" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend" value="Colour Convention:  Blue = Calibrated Imaging &amp; K-Means  |  Green = Quantitative ADC Extraction &amp; Q25  |  Amber = Candidate BTV Handoff &amp; Gate  |  Purple = Inter-Method Agreement  |  Grey = PostgreSQL/Storage  |  Red = Calibration/Policy Rejection" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="895" width="1580" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="in_adc" target="gate_cal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="in_mask" target="gate_cal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="FAIL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B91C1C;strokeWidth=2;endArrow=classic;fontColor=#B91C1C;fontStyle=1;" edge="1" parent="1" source="gate_cal" target="gate_reject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="PASS (Verified mm²/s + Affine Match)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=2;endArrow=classic;fontColor=#166534;fontStyle=1;" edge="1" parent="1" source="gate_cal" target="s3_extract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s3_extract" target="grp_q25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s3_extract" target="grp_km">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=2;endArrow=classic;" edge="1" parent="grp_q25" source="q25_primary" target="q25_sens">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=2;endArrow=classic;" edge="1" parent="grp_km" source="km_fit" target="km_classes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="Q25 Low-ADC Mask" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#6B21A8;strokeWidth=2;endArrow=classic;fontColor=#6B21A8;fontStyle=1;" edge="1" parent="1" source="grp_q25" target="s4_agree">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="K-Means H1 Mask" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#6B21A8;strokeWidth=2;endArrow=classic;fontColor=#6B21A8;fontStyle=1;" edge="1" parent="1" source="grp_km" target="s4_agree">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B45309;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s4_agree" target="s5_handoff">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#475569;strokeWidth=2;dashed=1;endArrow=classic;" edge="1" parent="1" source="s4_agree" target="s6_store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#475569;strokeWidth=2;dashed=1;endArrow=classic;" edge="1" parent="1" source="s5_handoff" target="s6_store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

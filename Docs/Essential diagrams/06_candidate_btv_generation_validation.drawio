@@ -1,0 +1,115 @@
+<mxfile host="app.diagrams.net" modified="2026-12-17T09:18:00.000Z" agent="AI-LATS Phase 6 Builder" version="24.7.17" type="device">
+  <diagram id="diag06-candidate-btv" name="06 - Candidate BTV Generation &amp; Spatial Validation">
+    <mxGraphModel dx="1500" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title" value="Diagram 06 — AI-LATS Candidate BTV Generation, Geometric Containment Validation &amp; VTK.js Display Derivative Workflow&#xa;Imaging-Derived Candidate Target (BTV = TumourMask ∩ LowADCMask) • Pre/Post-Filter Preservation • 100% Spatial Containment Gate • Stale-Downstream RT Alerting" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#1E293B;fontColor=#F8FAFC;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1590" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Step 1: Dual Spatial Inputs -->
+        <mxCell id="in_tumour" value="1A. Tumour Domain Mask&#xa;• Predicted (nnU-Net/SegResNet) or Reference&#xa;• Explicit domain: WT, TC, ET&#xa;  (or necrosis-excluded if dataset supports)&#xa;• Source 4×4 affine &amp; voxel spacing (mm)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="115" width="350" height="115" as="geometry" />
+        </mxCell>
+
+        <mxCell id="in_lowadc" value="1B. Candidate Low-ADC Habitat Mask&#xa;• From Diagram 05 (E03):&#xa;  - Q25 (Primary) or Q20 / Q10&#xa;  - K-Means H1 (Lowest Centroid ADC)&#xa;• Derived strictly from verified mm²/s ADC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#166534;fontColor=#14532D;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="275" width="350" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- Step 2: Spatial Alignment & Intersection -->
+        <mxCell id="s2_align" value="2. Spatial Alignment Check&#xa;• Exact shape equality&#xa;• 4×4 affine tolerance ≤ 10⁻⁴ mm&#xa;• Identical RAS/LPS orientation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="440" y="195" width="250" height="115" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3_intersect" value="3. Explicit BTV Derivation Rule&#xa;BTV_raw = TumourMask ∩ LowADCMask&#xa;• Preserves exact pre-filter mask &amp; volume (cm³)&#xa;• Counts pre-filter 26-connected components&#xa;• Records percentage of tumour domain" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B45309;fontColor=#78350F;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="185" width="340" height="135" as="geometry" />
+        </mxCell>
+
+        <!-- Dual Preservation: Pre-Filter Archive vs Post-Filter Morphologic Cleanup -->
+        <mxCell id="s4_prefilter" value="4A. Immutable Pre-Filter Archive&#xa;• Saved as derived_output NIfTI&#xa;• pre_filter_volume_cm3 logged in PostgreSQL&#xa;• Prevents silent removal of small foci&#xa;• Full sensitivity auditability" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="110" width="480" height="105" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4_filter" value="4B. Documented Component Filtering (ml/btv/generator.py)&#xa;• 26-connected component labelling&#xa;• Retain components ≥ min_component_volume_cm3 (e.g. 0.05 cm³)&#xa;• Safeguard: if all components &lt; threshold, retain largest component &amp; log&#xa;• Output: Post-Filter Candidate BTV Mask + post_filter_volume_cm3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B45309;fontColor=#78350F;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="250" width="480" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Step 5: Spatial Validation Branch (Mandatory Gate) -->
+        <mxCell id="gate_contain" value="5. Geometric Spatial Validation Gate&#xa;Is BTV_post ⊆ TumourMask (100% contained,&#xa;0 voxels outside tumour domain) AND&#xa;identical affine &amp; non-empty volume?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="420" width="390" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gate_fail" value="CONTAINMENT VIOLATION (REJECTED)&#xa;• Raise BtvContainmentError&#xa;• Block persistence &amp; RT handoff&#xa;• Log geometric failure in PostgreSQL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;fontColor=#7F1D1D;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="438" width="340" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- Step 6: Three Downstream Outputs after Containment Pass -->
+        <mxCell id="out_sci" value="6A. Authoritative Scientific Voxel Mask&#xa;• Purpose: derived_output (SHA-256 NIfTI)&#xa;• Label: Candidate Low-ADC Habitat /&#xa;  Imaging-Derived BTV&#xa;• NEVER pathology-confirmed biological target&#xa;• Exact grid input for Cornerstone3D &amp; E04 matRad" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B45309;fontColor=#78350F;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="610" width="490" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="out_mesh" value="6B. Lightweight VTK.js Display Derivative Mesh&#xa;• Purpose: display_derivative (JSON PolyData)&#xa;• Generated via marching_cubes in world RAS mm&#xa;• Strictly SEPARATE from scientific voxel mask&#xa;• Renders translucent Tumour Shell + Candidate BTV&#xa;  in browser WebGL with strict GPU disposal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="575" y="610" width="490" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="out_stale" value="6C. Downstream RT Plan Stale-Flagging Guard&#xa;• Whenever habitat or BTV parameters change:&#xa;  UPDATE rt_plans SET is_stale = TRUE&#xa;• Prevents evaluating outdated dose distributions&#xa;  against a newly regenerated Candidate BTV&#xa;• Displayed as Amber/Red badge on RT &amp; BTV pages" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;fontColor=#7F1D1D;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="610" width="510" height="135" as="geometry" />
+        </mxCell>
+
+        <!-- PostgreSQL Provenance Footer -->
+        <mxCell id="db_footer" value="PostgreSQL 19 Provenance &amp; Composite Integrity (ADR-002 / ADR-003)&#xa;btv_results (pre_filter_artifact_id, post_filter_artifact_id, containment_verified, evidence_label='candidate_low_adc_imaging_btv')  •  artifact_lineage  •  rt_plans.is_stale" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#1E293B;fontSize=11;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="790" width="1580" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend" value="Colour Convention:  Blue = Anatomical Mask &amp; Alignment  |  Green = Candidate Low-ADC Mask  |  Amber = Candidate BTV Derivation &amp; Scientific Output  |  Purple = Geometric Validation Gate  |  Grey = Display Derivatives &amp; Storage  |  Red = Violations &amp; Stale RT Alerts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="875" width="1580" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="c1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="in_tumour" target="s2_align">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="in_lowadc" target="s2_align">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B45309;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s2_align" target="s3_intersect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Preserve Raw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#475569;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s3_intersect" target="s4_prefilter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="26-CC Filter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B45309;strokeWidth=2;endArrow=classic;fontColor=#B45309;fontStyle=1;" edge="1" parent="1" source="s3_intersect" target="s4_filter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#6B21A8;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s4_filter" target="gate_contain">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="FAIL (&gt;0 outside)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B91C1C;strokeWidth=2;endArrow=classic;fontColor=#B91C1C;fontStyle=1;" edge="1" parent="1" source="gate_contain" target="gate_fail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="PASS (100% Contained)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=2;endArrow=classic;fontColor=#166534;fontStyle=1;" edge="1" parent="1" source="gate_contain" target="out_sci">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#475569;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="gate_contain" target="out_mesh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B91C1C;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="gate_contain" target="out_stale">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#475569;strokeWidth=2;dashed=1;endArrow=classic;" edge="1" parent="1" source="out_sci" target="db_footer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#475569;strokeWidth=2;dashed=1;endArrow=classic;" edge="1" parent="1" source="out_mesh" target="db_footer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#475569;strokeWidth=2;dashed=1;endArrow=classic;" edge="1" parent="1" source="out_stale" target="db_footer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

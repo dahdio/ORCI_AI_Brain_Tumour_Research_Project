@@ -7,6 +7,8 @@ import { CasesPage } from "./features/cases/CasesPage";
 import { CaseOverviewPage } from "./features/cases/CaseOverviewPage";
 import { ImagingWorkstationPage } from "./features/imaging/ImagingWorkstationPage";
 import { SegmentationWorkspacePage } from "./features/segmentation/SegmentationWorkspacePage";
+import { AdcHabitatPage } from "./features/adc/AdcHabitatPage";
+import { CandidateBtvPage } from "./features/btv/CandidateBtvPage";
 import { ExperimentsPage } from "./features/experiments/ExperimentsPage";
 import { ModelRegistryPage } from "./features/models/ModelRegistryPage";
 import { CohortsPage } from "./features/cohorts/CohortsPage";
@@ -25,8 +27,8 @@ export const App: React.FC = () => {
             <Route path="/cases/:caseId" element={<CaseOverviewPage />} />
             <Route path="/imaging" element={<ImagingWorkstationPage />} />
             <Route path="/segmentation" element={<SegmentationWorkspacePage />} />
-            <Route path="/adc-analysis" element={<WorkflowModulePage kind="adc" />} />
-            <Route path="/btv" element={<WorkflowModulePage kind="btv" />} />
+            <Route path="/adc-analysis" element={<AdcHabitatPage />} />
+            <Route path="/btv" element={<CandidateBtvPage />} />
             <Route path="/radiotherapy" element={<WorkflowModulePage kind="radiotherapy" />} />
             <Route path="/comparison" element={<WorkflowModulePage kind="comparison" />} />
             <Route path="/cohorts" element={<CohortsPage />} />

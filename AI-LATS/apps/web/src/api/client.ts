@@ -1,6 +1,8 @@
 /** Typed API client for the AI-LATS FastAPI v1 modular monolith. */
 
 import type {
+  CaseAdcHabitatResponse,
+  CaseBtvResponse,
   CaseDetailResponse,
   CaseSegmentationItem,
   DashboardSummaryResponse,
@@ -9,6 +11,7 @@ import type {
   JobRead,
   ModelVersionItem,
   PaginatedWorklistResponse,
+  PhantomE03DemoResponse,
   PhantomInfoResponse,
 } from "../types/api.generated";
 
@@ -99,4 +102,42 @@ export const apiClient = {
       method: "POST",
       body: JSON.stringify(payload),
     }),
+
+  getCaseAdcAnalyses: (caseId: string) =>
+    fetchJson<CaseAdcHabitatResponse>(`/cases/${caseId}/adc-analyses`),
+
+  runCaseAdcAnalysis: (
+    caseId: string,
+    payload: {
+      segmentation_id?: string | null;
+      domain: string;
+      btv_source_method: string;
+      min_component_cm3: number;
+      random_seed: number;
+    }
+  ) =>
+    fetchJson<Record<string, unknown>>(`/cases/${caseId}/adc-analyses/run`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  getCaseBtvs: (caseId: string) => fetchJson<CaseBtvResponse>(`/cases/${caseId}/btvs`),
+
+  getCaseBtvMeshes: (caseId: string, btvId: string) =>
+    fetchJson<{ tumour_mesh: unknown; btv_mesh: unknown }>(
+      `/cases/${caseId}/btvs/${btvId}/meshes`
+    ),
+
+  getPhantomE03Demo: (params: {
+    domain?: string;
+    btv_method?: string;
+    min_component_cm3?: number;
+  }) => {
+    const qs = new URLSearchParams();
+    if (params.domain) qs.set("domain", params.domain);
+    if (params.btv_method) qs.set("btv_method", params.btv_method);
+    if (params.min_component_cm3 !== undefined)
+      qs.set("min_component_cm3", String(params.min_component_cm3));
+    return fetchJson<PhantomE03DemoResponse>(`/phantoms/asymmetric/e03-demo?${qs.toString()}`);
+  },
 };
