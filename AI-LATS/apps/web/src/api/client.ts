@@ -3,11 +3,13 @@
 import type {
   CaseAdcHabitatResponse,
   CaseBtvResponse,
+  CaseComparisonResponse,
   CaseDetailResponse,
   CaseRtStudiesResponse,
   CaseSegmentationItem,
   DashboardSummaryResponse,
   E04BrainPhantomDemoResponse,
+  E04FullComparisonDemoResponse,
   ExperimentEvalSummary,
   HealthResponse,
   JobRead,
@@ -151,4 +153,10 @@ export const apiClient = {
 
   getE04BrainPhantomDemo: () =>
     fetchJson<E04BrainPhantomDemoResponse>("/radiotherapy/demo/e04-brain-phantom"),
+
+  getCaseComparison: (caseId: string) =>
+    fetchJson<CaseComparisonResponse>(`/comparison/cases/${caseId}`),
+
+  getPhase8FullComparisonDemo: () =>
+    fetchJson<E04FullComparisonDemoResponse>("/comparison/demo/e04-full"),
 };

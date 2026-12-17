@@ -1239,6 +1239,127 @@
         }
       }
     },
+    "/api/v1/comparison/cases/{case_id}": {
+      "get": {
+        "tags": [
+          "comparison"
+        ],
+        "summary": "Get Case Plan Comparison",
+        "operationId": "get_case_plan_comparison_api_v1_comparison_cases__case_id__get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseComparisonResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/comparison/dose-results/{dose_result_id}/slicerrt-crosscheck": {
+      "post": {
+        "tags": [
+          "comparison"
+        ],
+        "summary": "Run Slicerrt Dvh Crosscheck",
+        "description": "Cross-check persisted AI-LATS DoseResult metrics against 3D Slicer / SlicerRT reference export.",
+        "operationId": "run_slicerrt_dvh_crosscheck_api_v1_comparison_dose_results__dose_result_id__slicerrt_crosscheck_post",
+        "parameters": [
+          {
+            "name": "dose_result_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Dose Result Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlicerRtCrossCheckRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Run Slicerrt Dvh Crosscheck Api V1 Comparison Dose Results  Dose Result Id  Slicerrt Crosscheck Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/comparison/demo/e04-full": {
+      "get": {
+        "tags": [
+          "comparison"
+        ],
+        "summary": "Get Phase8 Full Comparison Demo",
+        "description": "Interactive Phase 8 Comparative Analytics Demo (Locked DVH, TCP Sensitivity, Validated NTCP & Dose Diff).",
+        "operationId": "get_phase8_full_comparison_demo_api_v1_comparison_demo_e04_full_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/E04FullComparisonDemoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/models": {
       "get": {
         "tags": [
@@ -2139,6 +2260,83 @@
           "btvs"
         ],
         "title": "CaseBtvResponse"
+      },
+      "CaseComparisonResponse": {
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Case Id"
+          },
+          "case_code": {
+            "type": "string",
+            "title": "Case Code"
+          },
+          "has_paired_plans": {
+            "type": "boolean",
+            "title": "Has Paired Plans"
+          },
+          "simulation_disclaimer": {
+            "type": "string",
+            "title": "Simulation Disclaimer"
+          },
+          "entity1_clinical_reference": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entity1 Clinical Reference"
+          },
+          "plan_a": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan A"
+          },
+          "plan_b": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan B"
+          },
+          "safety_violation_detected": {
+            "type": "boolean",
+            "title": "Safety Violation Detected",
+            "default": false
+          },
+          "safety_banners": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Safety Banners"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "case_code",
+          "has_paired_plans",
+          "simulation_disclaimer"
+        ],
+        "title": "CaseComparisonResponse"
       },
       "CaseCreate": {
         "properties": {
@@ -3180,6 +3378,62 @@
           "e04b_synthetic_oar_stress"
         ],
         "title": "E04BrainPhantomDemoResponse"
+      },
+      "E04FullComparisonDemoResponse": {
+        "properties": {
+          "phantom_id": {
+            "type": "string",
+            "title": "Phantom Id"
+          },
+          "simulation_disclaimer": {
+            "type": "string",
+            "title": "Simulation Disclaimer"
+          },
+          "evidence_label": {
+            "type": "string",
+            "title": "Evidence Label"
+          },
+          "entity1_clinical_reference": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Entity1 Clinical Reference"
+          },
+          "e04a_feasible": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "E04A Feasible"
+          },
+          "e04b_oar_stress": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "E04B Oar Stress"
+          },
+          "slicerrt_demo_crosscheck": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Slicerrt Demo Crosscheck"
+          },
+          "paired_dot_plot_demo": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Paired Dot Plot Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "phantom_id",
+          "simulation_disclaimer",
+          "evidence_label",
+          "entity1_clinical_reference",
+          "e04a_feasible",
+          "e04b_oar_stress",
+          "slicerrt_demo_crosscheck",
+          "paired_dot_plot_demo"
+        ],
+        "title": "E04FullComparisonDemoResponse"
       },
       "EnrichedCaseItem": {
         "properties": {
@@ -4686,6 +4940,54 @@
           "reviewer_id"
         ],
         "title": "SegmentationReviewRequest"
+      },
+      "SlicerRtCrossCheckRequest": {
+        "properties": {
+          "slicerrt_csv": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slicerrt Csv"
+          },
+          "slicerrt_metrics": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "additionalProperties": {
+                    "type": "number"
+                  },
+                  "type": "object"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slicerrt Metrics"
+          },
+          "dose_tolerance_gy": {
+            "type": "number",
+            "maximum": 5.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Dose Tolerance Gy",
+            "default": 0.5
+          },
+          "volume_tolerance_pct": {
+            "type": "number",
+            "maximum": 10.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Volume Tolerance Pct",
+            "default": 1.0
+          }
+        },
+        "type": "object",
+        "title": "SlicerRtCrossCheckRequest"
       },
       "SubjectCreate": {
         "properties": {

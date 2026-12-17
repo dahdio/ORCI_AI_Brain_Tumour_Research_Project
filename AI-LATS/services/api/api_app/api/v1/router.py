@@ -6,6 +6,7 @@ from api_app.api.v1.endpoints import (
     adc_btv,
     artifacts,
     cases,
+    comparison,
     datasets,
     health,
     jobs,
@@ -22,5 +23,6 @@ api_v1_router.include_router(artifacts.router)
 api_v1_router.include_router(jobs.router)
 api_v1_router.include_router(adc_btv.router)
 api_v1_router.include_router(radiotherapy.router)
+api_v1_router.include_router(comparison.router)
 api_v1_router.include_router(segmentation.router)
 api_v1_router.include_router(workstation.router)

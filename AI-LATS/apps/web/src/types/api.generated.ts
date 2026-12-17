@@ -59,6 +59,18 @@ export interface CaseBtvResponse {
   btvs: Array<Record<string, unknown>>;
 }
 
+export interface CaseComparisonResponse {
+  case_id: string;
+  case_code: string;
+  has_paired_plans: boolean;
+  simulation_disclaimer: string;
+  entity1_clinical_reference?: Record<string, unknown> | null;
+  plan_a?: Record<string, unknown> | null;
+  plan_b?: Record<string, unknown> | null;
+  safety_violation_detected?: boolean;
+  safety_banners?: Array<string>;
+}
+
 export interface CaseCreate {
   subject_id: string;
   case_code: string;
@@ -234,6 +246,17 @@ export interface E04BrainPhantomDemoResponse {
   entity2_plan_a: Record<string, unknown>;
   entity3_plan_b: Record<string, unknown>;
   e04b_synthetic_oar_stress: Record<string, unknown>;
+}
+
+export interface E04FullComparisonDemoResponse {
+  phantom_id: string;
+  simulation_disclaimer: string;
+  evidence_label: string;
+  entity1_clinical_reference: Record<string, unknown>;
+  e04a_feasible: Record<string, unknown>;
+  e04b_oar_stress: Record<string, unknown>;
+  slicerrt_demo_crosscheck: Record<string, unknown>;
+  paired_dot_plot_demo: Array<Record<string, unknown>>;
 }
 
 export interface EnrichedCaseItem {
@@ -479,6 +502,13 @@ export interface SegmentationReviewRequest {
   review_status: "unreviewed" | "approved" | "flagged" | "rejected";
   reviewer_id: string;
   notes?: string | null;
+}
+
+export interface SlicerRtCrossCheckRequest {
+  slicerrt_csv?: string | null;
+  slicerrt_metrics?: Record<string, unknown> | null;
+  dose_tolerance_gy?: number;
+  volume_tolerance_pct?: number;
 }
 
 export interface SubjectCreate {

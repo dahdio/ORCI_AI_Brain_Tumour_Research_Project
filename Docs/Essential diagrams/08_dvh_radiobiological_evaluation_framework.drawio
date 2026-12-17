@@ -1,0 +1,136 @@
+<mxfile host="app.diagrams.net" modified="2026-12-17T10:02:00.000Z" agent="AI-LATS Phase 8 Builder" version="24.7.17" type="device">
+  <diagram id="diag08-dvh-radiobiology" name="08 - DVH &amp; Radiobiological Evaluation Framework">
+    <mxGraphModel dx="1520" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title" value="Diagram 08 — AI-LATS DVH, OAR Constraint &amp; Sensitivity-Bounded Radiobiological Evaluation Framework (Phase 8 / Milestone 4b)&#xa;Locked DVH Binning (% &amp; cm³) • Hard OAR Infeasibility Safety Gate • Paired LQ+Poisson TCP (Low/Central/High) • Validated-Only LKB NTCP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#1E293B;fontColor=#F8FAFC;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1620" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Entity 1 Clinical Reference (Explicitly Separated Sidebar) -->
+        <mxCell id="e1_sep" value="Entity 1 — Clinical RTDOSE&#xa;(Strictly Separated Reference)&#xa;• Retrospective BTV baseline&#xa;• Never silently mixed into&#xa;  paired Plan A vs Plan B&#xa;• Distinct provenance badge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="108" width="235" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- Left Branch: Conventional Plan A -->
+        <mxCell id="grp_a" value="Branch A — Conventional Plan A (matrad_conventional_plan_a · 60 Gy / 30 fx)" style="swimlane;startSize=28;fillColor=#EFF6FF;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=12;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="295" y="105" width="640" height="395" as="geometry" />
+        </mxCell>
+        <mxCell id="a_dose" value="1A. Plan A Physical Dose Grid (Gy)&#xa;• Verified SHA-256 NIfTI aligned to CT&#xa;• Uniform anatomical PTV prescription" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_a">
+          <mxGeometry x="20" y="42" width="285" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="a_targ" value="2A. Target &amp; Normal Brain Metrics&#xa;• PTV / BTV: D98, D95, D50, Dmean, D2&#xa;• Paddick CI · ICRU HI · GI / R50% spill&#xa;• NormalBrain (BODY−PTV): Dmean, Vx (% &amp; cm³)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_a">
+          <mxGeometry x="325" y="42" width="295" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="a_oar" value="3A. Critical OAR Dose Audit&#xa;• Brainstem, Optic Chiasm, Optic Nerves L/R&#xa;• Dmax &amp; D0.03cc vs QUANTEC/RTOG ≤ 54 Gy&#xa;• Explicit PASS / FAIL &amp; dose margin (Gy)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B45309;fontColor=#78350F;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_a">
+          <mxGeometry x="20" y="140" width="285" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="a_dvh" value="4A. Locked-Bin DVH (0–85 Gy @ 0.25 Gy)&#xa;• Cumulative (% &amp; cm³) + Differential DVH&#xa;• Exact shared dose axis with Plan B" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_a">
+          <mxGeometry x="325" y="145" width="295" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a_bio" value="5A. Plan A Radiobiology (Identical Assumptions)&#xa;• Model-Estimated LQ + Poisson TCP (Low / Central / High bounds)&#xa;• Validated-Only LKB EQD2-gEUD NTCP (Brainstem, Chiasm, Optic Nerves);&#xa;  Unvalidated organs (NormalBrain, Cochlea) → Future Extension" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#166534;fontColor=#14532D;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="grp_a">
+          <mxGeometry x="20" y="255" width="600" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- Right Branch: ADC-Guided SIB Plan B -->
+        <mxCell id="grp_b" value="Branch B — ADC-Guided SIB Plan B (matrad_adc_sib_plan_b · PTV 60 Gy / Candidate BTV 70 Gy)" style="swimlane;startSize=28;fillColor=#FFFBEB;strokeColor=#B45309;fontColor=#78350F;fontSize=12;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="965" y="105" width="685" height="395" as="geometry" />
+        </mxCell>
+        <mxCell id="b_dose" value="1B. Plan B Physical Dose Grid (Gy)&#xa;• Verified SHA-256 NIfTI aligned to CT&#xa;• Identical machine/grid/OARs + BTV SIB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B45309;fontColor=#78350F;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_b">
+          <mxGeometry x="20" y="42" width="305" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="b_targ" value="2B. Target &amp; Normal Brain Metrics&#xa;• PTV / BTV: D98, D95, D50, Dmean, D2&#xa;• Paddick CI · ICRU HI · GI / R50% spill&#xa;• NormalBrain (BODY−PTV): Dmean, Vx (% &amp; cm³)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B45309;fontColor=#78350F;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_b">
+          <mxGeometry x="345" y="42" width="320" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="b_oar" value="3B. Critical OAR Dose Audit&#xa;• Brainstem, Optic Chiasm, Optic Nerves L/R&#xa;• Dmax &amp; D0.03cc vs QUANTEC/RTOG ≤ 54 Gy&#xa;• Any critical FAIL → infeasible_oar_violation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;fontColor=#7F1D1D;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="grp_b">
+          <mxGeometry x="20" y="140" width="305" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="b_dvh" value="4B. Locked-Bin DVH (0–85 Gy @ 0.25 Gy)&#xa;• Cumulative (% &amp; cm³) + Differential DVH&#xa;• Exact shared dose axis with Plan A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="grp_b">
+          <mxGeometry x="345" y="145" width="320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="b_bio" value="5B. Plan B Radiobiology (Identical Assumptions)&#xa;• Model-Estimated LQ + Poisson TCP (Low / Central / High bounds)&#xa;• Validated-Only LKB EQD2-gEUD NTCP (Brainstem, Chiasm, Optic Nerves);&#xa;  Unvalidated organs (NormalBrain, Cochlea) → Future Extension" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#166534;fontColor=#14532D;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="grp_b">
+          <mxGeometry x="20" y="255" width="645" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- SlicerRT Independent DVH Cross-Check Box -->
+        <mxCell id="slicer_dvh" value="Independent DVH Verification&#xa;3D Slicer + SlicerRT&#xa;• Compare D98, D95, D50,&#xa;  Dmean, Dmax vs CSV export&#xa;• Tolerance: ≤ 0.5 Gy / ≤ 1.0%&#xa;• Updates slicerrt_cross_checked" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="295" width="235" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- Hard Safety Gate -->
+        <mxCell id="gate_safety" value="6. Hard OAR Safety Gate&#xa;Do ALL critical serial OARs pass&#xa;QUANTEC / RTOG constraints?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontColor=#78350F;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="535" width="290" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="safety_fail" value="SAFETY BLOCK — INFEASIBLE PLAN&#xa;• Prominent red OAR violation banner&#xa;• feasibility_status = 'infeasible_oar_violation'&#xa;• BLOCKED from ever being labelled 'feasible'&#xa;• Reported transparently in E04a / E04b tables" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;fontColor=#7F1D1D;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="705" width="290" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- Final Comparative Evaluation Convergence -->
+        <mxCell id="s7_compare" value="7. Final Paired Comparative Evaluation &amp; Workstation Analytics (apps/web/src/features/comparison/)&#xa;• Overlaid Cumulative &amp; Differential DVH (Locked 0–85 Gy axis, % vs cm³ volume toggle, Plan A solid vs Plan B dashed)&#xa;• Side-by-Side 2D Axial Dose &amp; Dose-Difference Maps: ΔDose = Plan B − Plan A (diverging Gy colourmap + target/OAR contours)&#xa;• Paired ΔTCP = TCP(Plan B) − TCP(Plan A) with Mandatory Low / Central / High Uncertainty Bands &amp; Cited Literature Provenance&#xa;• Paired Cohort Dot-Plots (Plan A → Plan B) + Validated-Only NTCP Table (Unvalidated organs marked 'Future Extension')" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;align=left;spacingLeft=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="535" width="1290" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- PostgreSQL Provenance Footer -->
+        <mxCell id="s8_db" value="PostgreSQL 19 Authoritative Evaluation Records (ADR-002)&#xa;dose_results (dvh_jsonb, target_metrics_jsonb, oar_constraints_status_jsonb, tcp_estimates_jsonb, ntcp_estimates_jsonb, slicerrt_cross_checked)  •  evaluation_results (paired_in_silico_plan)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#1E293B;fontSize=11;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="715" width="1290" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend" value="Colour Convention:  Blue = Conventional Plan A  |  Amber = ADC-Guided SIB Plan B &amp; Safety Gate  |  Green = Radiobiology (TCP/NTCP)  |  Purple = DVH, SlicerRT &amp; Comparative Evaluation  |  Grey = Clinical Reference &amp; Postgres  |  Red = OAR Violation Block" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="30" y="855" width="1620" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="c1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=2;endArrow=classic;" edge="1" parent="grp_a" source="a_dose" target="a_targ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=2;endArrow=classic;" edge="1" parent="grp_a" source="a_dose" target="a_oar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#6B21A8;strokeWidth=2;endArrow=classic;" edge="1" parent="grp_a" source="a_targ" target="a_dvh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=2;endArrow=classic;" edge="1" parent="grp_a" source="a_dvh" target="a_bio">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B45309;strokeWidth=2;endArrow=classic;" edge="1" parent="grp_b" source="b_dose" target="b_targ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B91C1C;strokeWidth=2;endArrow=classic;" edge="1" parent="grp_b" source="b_dose" target="b_oar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#6B21A8;strokeWidth=2;endArrow=classic;" edge="1" parent="grp_b" source="b_targ" target="b_dvh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=2;endArrow=classic;" edge="1" parent="grp_b" source="b_dvh" target="b_bio">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#6B21A8;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="grp_a" target="s7_compare">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#6B21A8;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="grp_b" target="s7_compare">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#6B21A8;strokeWidth=2;dashed=1;endArrow=classic;" edge="1" parent="1" source="slicer_dvh" target="grp_a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B45309;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="grp_a" target="gate_safety">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="FAIL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B91C1C;strokeWidth=2;endArrow=classic;fontColor=#B91C1C;fontStyle=1;" edge="1" parent="1" source="gate_safety" target="safety_fail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="PASS (Feasible)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=2;endArrow=classic;fontColor=#166534;fontStyle=1;" edge="1" parent="1" source="gate_safety" target="s7_compare">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#475569;strokeWidth=2;dashed=1;endArrow=classic;" edge="1" parent="1" source="s7_compare" target="s8_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
