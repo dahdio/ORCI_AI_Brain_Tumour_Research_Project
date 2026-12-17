@@ -60,11 +60,17 @@ def import_smoke_directory(smoke_dir: Path) -> dict:
                 "dataset": "Dataset501_Glioma",
                 "trainer": e01["trainer"],
                 "train_sec": e01["train_sec"],
+                "resume_flag_verified": e01.get("resume_flag_verified", False),
                 "run_mode": "pilot_smoke",
+                "pilot_weights_discard_policy": data.get(
+                    "pilot_weights_discard_policy",
+                    "OPERATIONAL_SMOKE_ONLY — discard before full 368-patient CV training",
+                ),
             },
             compute_environment=env,
             validation_metrics={"run_mode": "pilot_smoke"},
             storage_provider="google_drive",
+            external_file_id=e01.get("checkpoint_drive_file_id"),
         )
         for out in e01["outputs"]:
             case = session.scalar(select(Case).where(Case.case_code == out["case_code"]))
@@ -105,10 +111,15 @@ def import_smoke_directory(smoke_dir: Path) -> dict:
                 "train_sec": e02["train_sec"],
                 "peak_vram_gib": e02.get("peak_vram_gib"),
                 "run_mode": "pilot_smoke",
+                "pilot_weights_discard_policy": data.get(
+                    "pilot_weights_discard_policy",
+                    "OPERATIONAL_SMOKE_ONLY — discard before full 368-patient CV training",
+                ),
             },
             compute_environment=env,
             validation_metrics={"run_mode": "pilot_smoke"},
             storage_provider="google_drive",
+            external_file_id=e02.get("checkpoint_drive_file_id"),
         )
         for out in e02["outputs"]:
             case = session.scalar(select(Case).where(Case.case_code == out["case_code"]))
