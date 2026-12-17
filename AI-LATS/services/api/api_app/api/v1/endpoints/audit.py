@@ -21,13 +21,14 @@ AILATS_ROOT = Path(__file__).resolve().parents[6]
 
 class Phase9AuditSummaryResponse(BaseModel):
     frozen_experiments: list[dict[str, Any]]
+    official_claim_2024_44items: dict[str, Any] | None
     claim_2024: dict[str, Any] | None
     failure_case_audit: dict[str, Any] | None
 
 
 @router.get("/audit/phase9-summary", response_model=Phase9AuditSummaryResponse)
 def get_phase9_audit_summary(db: Session = Depends(provide_db)) -> Phase9AuditSummaryResponse:
-    """Return live PostgreSQL 19 frozen E01-E04 metadata, CLAIM 2024 compliance & failure audit."""
+    """Return live PostgreSQL 19 frozen E01-E04 metadata, Official 44-item CLAIM 2024, Internal 19-item readiness & failure audit."""
     exps = list(db.scalars(select(Experiment).order_by(Experiment.code.asc())).all())
     exp_items = [
         {
@@ -42,14 +43,17 @@ def get_phase9_audit_summary(db: Session = Depends(provide_db)) -> Phase9AuditSu
         for e in exps
     ]
 
+    official_p = AILATS_ROOT / "experiments" / "audit" / "official_claim_2024_44items.json"
     claim_p = AILATS_ROOT / "experiments" / "audit" / "claim_2024_checklist.json"
     fail_p = AILATS_ROOT / "experiments" / "audit" / "phase9_failure_case_audit.json"
 
+    official_data = json.loads(official_p.read_text(encoding="utf-8")) if official_p.is_file() else None
     claim_data = json.loads(claim_p.read_text(encoding="utf-8")) if claim_p.is_file() else None
     fail_data = json.loads(fail_p.read_text(encoding="utf-8")) if fail_p.is_file() else None
 
     return Phase9AuditSummaryResponse(
         frozen_experiments=exp_items,
+        official_claim_2024_44items=official_data,
         claim_2024=claim_data,
         failure_case_audit=fail_data,
     )

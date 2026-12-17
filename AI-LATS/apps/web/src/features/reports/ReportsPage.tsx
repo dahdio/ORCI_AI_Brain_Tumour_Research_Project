@@ -31,6 +31,7 @@ export const ReportsPage: React.FC = () => {
   const { activeCaseId, activeCaseDetail } = useCaseContext();
   const [audit, setAudit] = useState<Phase9AuditSummaryResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [checklistTab, setChecklistTab] = useState<"official44" | "internal19">("official44");
 
   useEffect(() => {
     let cancelled = false;
@@ -47,7 +48,26 @@ export const ReportsPage: React.FC = () => {
     };
   }, []);
 
-  const claim = audit?.claim_2024 as
+  const officialClaim = audit?.official_claim_2024_44items as
+    | {
+        checklist_standard: string;
+        total_items: number;
+        verified_count: number;
+        pending_scientific_execution_count: number;
+        not_applicable_stage1_count: number;
+        items: Array<{
+          id: string;
+          item_number: number;
+          section: string;
+          requirement: string;
+          status: string;
+          evidence: string;
+        }>;
+      }
+    | null
+    | undefined;
+
+  const internalReadiness = audit?.claim_2024 as
     | {
         verified_count: number;
         total_items_audited: number;
@@ -57,6 +77,8 @@ export const ReportsPage: React.FC = () => {
       }
     | null
     | undefined;
+
+  const activeItems = checklistTab === "official44" ? officialClaim?.items ?? [] : internalReadiness?.items ?? [];
 
   return (
     <div className="space-y-4">
@@ -74,7 +96,10 @@ export const ReportsPage: React.FC = () => {
             model-estimated TCP sensitivity intervals.
           </p>
         </div>
-        <StatusBadge label="5/5 Verification Tiers Passing (65/65)" tone="ready" />
+        <div className="flex flex-wrap items-center gap-2">
+          <StatusBadge label="Engineering Platform: Complete (65/65 Tests)" tone="ready" />
+          <StatusBadge label="Scientific Execution (E01–E04): Colab Pending" tone="warning" />
+        </div>
       </div>
 
       {error && (
@@ -176,22 +201,55 @@ export const ReportsPage: React.FC = () => {
       {/* Row 2: CLAIM 2024 Compliance Summary + 12-Step Supervisor Live Demo Checklist */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         <section className="xl:col-span-7 neu-card rounded-2xl p-4 space-y-2.5">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <ClipboardCheck className="h-4 w-4 text-[#167D83]" />
               <h2 className="text-sm font-semibold text-[#1B2938]">
-                CLAIM 2024 Compliance Verification
+                {checklistTab === "official44"
+                  ? "Official CLAIM 2024 Checklist (44 Items)"
+                  : "Internal AI-LATS Platform Readiness (19 Items)"}
               </h2>
             </div>
-            {claim && (
-              <StatusBadge
-                compact
-                label={`${claim.verified_count}/${claim.total_items_audited} Verified`}
-                tone="ready"
-              />
-            )}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setChecklistTab("official44")}
+                className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
+                  checklistTab === "official44"
+                    ? "btn-primary-teal"
+                    : "neu-btn text-[#1B2938]"
+                }`}
+              >
+                Official CLAIM 2024 (44)
+              </button>
+              <button
+                type="button"
+                onClick={() => setChecklistTab("internal19")}
+                className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
+                  checklistTab === "internal19"
+                    ? "btn-primary-teal"
+                    : "neu-btn text-[#1B2938]"
+                }`}
+              >
+                Internal Readiness (19)
+              </button>
+              {checklistTab === "official44" && officialClaim && (
+                <StatusBadge
+                  compact
+                  label={`${officialClaim.verified_count}/44 Verified · ${officialClaim.pending_scientific_execution_count} Pending · ${officialClaim.not_applicable_stage1_count} N/A`}
+                  tone="info"
+                />
+              )}
+              {checklistTab === "internal19" && internalReadiness && (
+                <StatusBadge
+                  compact
+                  label={`${internalReadiness.verified_count}/${internalReadiness.total_items_audited} Verified`}
+                  tone="ready"
+                />
+              )}
+            </div>
           </div>
-          {claim && (
+          {activeItems.length > 0 && (
             <div className="max-h-[340px] overflow-y-auto pr-1">
               <table className="w-full text-left text-[11px]">
                 <thead>
@@ -203,19 +261,21 @@ export const ReportsPage: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E4EBF2]">
-                  {claim.items.map((item) => (
+                  {activeItems.map((item) => (
                     <tr key={item.id}>
-                      <td className="py-1.5 pr-2 font-mono-tech font-semibold text-[#1B2938]">
+                      <td className="py-1.5 pr-2 font-mono-tech font-semibold text-[#1B2938] whitespace-nowrap">
                         {item.id}
                       </td>
                       <td className="py-1.5 pr-2 text-[#526477]">{item.section}</td>
-                      <td className="py-1.5 pr-2">
+                      <td className="py-1.5 pr-2 whitespace-nowrap">
                         {item.status === "verified" ? (
                           <span className="inline-flex items-center gap-1 text-[#15803D] font-semibold">
                             <CheckCircle2 className="h-3 w-3" /> Verified
                           </span>
+                        ) : item.status === "not_applicable_stage1" ? (
+                          <span className="text-[#64748B] font-semibold">N/A (Stage 1)</span>
                         ) : (
-                          <span className="text-[#92400E] font-semibold">Colab Pending</span>
+                          <span className="text-[#92400E] font-semibold">Pending Colab</span>
                         )}
                       </td>
                       <td className="py-1.5 text-[#334155]">{item.evidence}</td>

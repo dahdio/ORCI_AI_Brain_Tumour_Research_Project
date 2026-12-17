@@ -452,6 +452,7 @@ export interface PhantomInfoResponse {
 
 export interface Phase9AuditSummaryResponse {
   frozen_experiments: Array<Record<string, unknown>>;
+  official_claim_2024_44items: Record<string, unknown> | null;
   claim_2024: Record<string, unknown> | null;
   failure_case_audit: Record<string, unknown> | null;
 }

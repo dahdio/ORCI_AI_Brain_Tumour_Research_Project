@@ -66,7 +66,7 @@
     "Model-estimated TCP reflects paired LQ-Poisson sensitivity ranges, never validated clinical survival.",
     "NTCP is computed strictly for validated QUANTEC LKB organs; unvalidated organs defer to OAR dose limits."
   ],
-  "generated_at_utc": "2026-12-17T07:54:02.579607+00:00",
+  "generated_at_utc": "2026-12-17T08:26:43.239845+00:00",
   "modality_availability": [
     {
       "artifact_id": "6c1e2d95-27f3-463a-9b73-af0ff03468b3",
@@ -164,7 +164,7 @@
     "plans": [],
     "studies_count": 0
   },
-  "report_sha256": "222e77d92c6b1098eb8a6dbd5f54b4259f97ab4c7900325b6bc186bbc165f42a",
+  "report_sha256": "1cdabf2f2ca771bd13cb24d27f9a140d1813fd0c6d15d543c36f3d27b6d9898a",
   "report_type": "case_reproducible_research_report",
   "report_version": "1.0.0",
   "segmentation_and_models": {

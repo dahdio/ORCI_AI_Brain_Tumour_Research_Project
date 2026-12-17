@@ -4,7 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from experiments.audit.claim_2024 import build_claim_2024_checklist, render_claim_2024_markdown
+from experiments.audit.claim_2024 import (
+    build_claim_2024_checklist,
+    build_official_claim_2024_44_items,
+    render_claim_2024_markdown,
+    render_official_claim_2024_markdown,
+)
 from experiments.biostatistics.patient_stats import (
     PseudoReplicationError,
     assert_unique_patients,
@@ -60,7 +65,7 @@ def test_failure_case_audit_and_claim_2024_checklist() -> None:
     assert audit["explicit_failures"][0]["case_code"] == "C10"
     assert audit["worst_decile_cases"][0]["case_code"] == "C10"
 
-    claim = build_claim_2024_checklist(
+    internal_cl = build_claim_2024_checklist(
         git_commit="abc1234",
         ucsf_total_rows=501,
         ucsf_included_gbm=368,
@@ -71,6 +76,31 @@ def test_failure_case_audit_and_claim_2024_checklist() -> None:
         split_sha256="f" * 64,
         test_tiers_passed=5,
     )
-    assert claim["verified_count"] >= 18
-    md = render_claim_2024_markdown(claim)
-    assert "CLAIM-01" in md and "CLAIM-19" in md and "368 adult IDH-wt GBM" in md
+    assert internal_cl["total_items_audited"] == 19
+    assert internal_cl["verified_count"] >= 18
+    md_internal = render_claim_2024_markdown(internal_cl)
+    assert "AILATS-R01" in md_internal and "AILATS-R19" in md_internal and "368 unique adult IDH-wt GBM" in md_internal
+
+    official_cl = build_official_claim_2024_44_items(
+        git_commit="abc1234",
+        ucsf_total_subjects=495,
+        ucsf_total_exams=501,
+        ucsf_included_unique_patients=368,
+        ucsf_excluded_unique_patients=127,
+        ucsf_excluded_followup_exams=6,
+        cfb_total_patients=264,
+        cfb_dose_inspection_ready=194,
+        cfb_rt_reopt_ready=0,
+        cfb_clinical_plan_recon_ready=0,
+        split_sha256="f" * 64,
+    )
+    assert official_cl["total_items"] == 44
+    assert len(official_cl["items"]) == 44
+    assert (
+        official_cl["verified_count"]
+        + official_cl["pending_scientific_execution_count"]
+        + official_cl["not_applicable_stage1_count"]
+        == 44
+    )
+    md_official = render_official_claim_2024_markdown(official_cl)
+    assert "CLAIM-2024-01" in md_official and "CLAIM-2024-44" in md_official

@@ -8,7 +8,7 @@
 AI-LATS requires strict relational integrity across `datasets → subjects → cases → imaging_series → image_files`, concurrent writes from FastAPI and background workers, flexible `JSONB` storage for DICOM/geometry/DVH/TCP payloads, and reliable job dispatch—without burning 4–8 GB of the laptop's 15.78 GB RAM on Docker Desktop, WSL2, or Hyper-V virtual machines.
 
 The local hardware audit confirmed:
-- **PostgreSQL 19.0** is already installed and running natively as Windows service `postgresql-x64-19` with `PGDATA` at `C:\Program Files\PostgreSQL\19\data`.
+- **PostgreSQL 19.0** (officially released November 19, 2026; supported through November 2031) is already installed and running natively as Windows service `postgresql-x64-19` with `PGDATA` at `C:\Program Files\PostgreSQL\19\data`. Verified via `SELECT version();` → `PostgreSQL 19.0 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit`.
 - **Memurai Developer 4.3.2** (Valkey API 7.2.7 / Redis API 7.2.4) is installed and running natively as Windows service `Memurai` on `127.0.0.1:6379`, passing `PING`, `SET`/`GET`/`DEL`, and all Redis Streams commands (`XADD`, `XGROUP CREATE`, `XREADGROUP`, `XPENDING`, `XACK`, `XAUTOCLAIM`).
 
 ## Decision

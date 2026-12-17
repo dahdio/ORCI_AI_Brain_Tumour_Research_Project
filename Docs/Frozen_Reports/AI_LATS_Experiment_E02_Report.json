@@ -1,27 +1,23 @@
 {
-  "claim_2024_summary": {
-    "in_progress_colab_count": 1,
-    "total_items_audited": 19,
-    "verified_count": 18
-  },
   "database_record": {
-    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+    "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
     "id": "75649685-e006-4be6-a27e-4e3073c6854b",
     "name": "MONAI SegResNet 3D Controlled Comparison",
-    "split_manifest_sha256": "2b02103885543099aae7e70a6eeb12481878328e0e23e2dc10848801c4ac030b",
+    "split_manifest_sha256": "5a2b0fc796914caea17de1a3d91a3f9b927e84f86d084ae6ded5af32a856b72c",
     "status": "configured"
   },
   "disclaimer": "RESEARCH PROTOTYPE / IN-SILICO SIMULATION ONLY \u2014 NOT FOR CLINICAL DIAGNOSIS OR TREATMENT DELIVERY",
   "experiment_code": "E02",
   "explicit_limitations": [
     "Stage-1 retrospective TCIA in-silico evaluation only; zero clinical treatment delivery claims.",
-    "Full 368-patient Colab GPU training & matched CFB-GBM batch optimization tracked honestly without fabricating interim patient scores.",
+    "Software platform implementation is verified complete; real-cohort scientific execution (Colab GPU/CPU) is tracked honestly without fabricating interim patient scores.",
     "Candidate Low-ADC habitats represent quantitative imaging subregions, not histologically confirmed high cellularity."
   ],
   "failure_case_audit": {
     "cfb_gbm_rt_intake_gaps": {
+      "clinical_plan_reconstruction_ready": 0,
       "dose_inspection_ready": 194,
-      "explanation": "RT re-optimization requires verified planning CT + OAR RTSTRUCT + rigid MRI-CT fusion + calibrated Candidate BTV; never fabricated or silently imputed.",
+      "explanation": "194 dose_inspection_ready cases are NOT automatically rt_reopt_ready; RT re-optimization requires verified planning CT + OAR RTSTRUCT + rigid MRI-CT fusion + calibrated Candidate BTV.",
       "rt_reopt_ready_at_intake": 0,
       "total_patients": 264
     },
@@ -32,16 +28,20 @@
       "observed_feasibility_status": "infeasible_oar_violation",
       "scenario": "Brainstem-abutting synthetic BTV stress-test"
     },
-    "generated_at_utc": "2026-12-17T07:06:07.042497+00:00",
-    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
-    "ucsf_pdgm_cohort_exclusions": {
-      "excluded_total": 133,
+    "generated_at_utc": "2026-12-17T08:26:22.580405+00:00",
+    "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
+    "ucsf_pdgm_cohort_accounting": {
+      "excluded_followup_examinations": 6,
+      "excluded_unique_patients": 127,
       "exclusion_reasons": {
         "FOLLOWUP_SCAN": 6,
         "NON_GBM_DIAGNOSIS": 127
       },
-      "included_adult_idh_wt_gbm": 368,
-      "total_rows": 501
+      "repeated_examinations_subjects_count": 6,
+      "total_excluded_examinations": 133,
+      "total_mri_examinations": 501,
+      "total_unique_subjects": 495,
+      "unique_eligible_adult_idh_wt_gbm_patients": 368
     }
   },
   "frozen_manifest": {
@@ -51,25 +51,43 @@
       "0002=T2",
       "0003=FLAIR"
     ],
-    "colab_notebook": "AI-LATS/scripts/phase5/03_colab_gpu_e02_segresnet_runner.ipynb",
+    "colab_notebook": "AI-LATS/scripts/phase5/02_colab_gpu_e02_segresnet_train.ipynb",
     "dataset": {
-      "included_gbm_cases": 368,
+      "included_unique_gbm_patients": 368,
       "name": "UCSF-PDGM",
       "version": "v5"
     },
-    "execution_status": "frozen_ready_for_colab_gpu_batch",
     "experiment_code": "E02",
-    "frozen_at_utc": "2026-12-17T07:06:07.042497+00:00",
-    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+    "frozen_at_utc": "2026-12-17T08:26:22.580405+00:00",
+    "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
     "identical_splits_to_e01": true,
+    "platform_status": "implemented_and_verified",
+    "scientific_execution_status": "pending_10case_pilot_then_full368_colab_gpu",
     "split_manifests": {
-      "gbm368_sha256": null,
-      "pilot10_sha256": null
+      "nnunet_splits_final_full368_sha256": "2012eb27a7ce28ed8ed35293a4aa288f2ad074015f353a3d1453086aabc44e2a",
+      "nnunet_splits_final_pilot10_sha256": "9408260b64bd796f0fc2390eed586618f74540e62d7303a56e7bc7cf7f1517c3",
+      "ucsf_pdgm_v5_patient_splits_v1_sha256": "5a2b0fc796914caea17de1a3d91a3f9b927e84f86d084ae6ded5af32a856b72c"
     },
     "title": "Architectural Baseline Comparison \u2014 MONAI 1.6.2 SegResNet 3D"
   },
-  "generated_at_utc": "2026-12-17T07:54:02.644798+00:00",
-  "report_sha256": "897fe790400173b5201d5f0a562178172261069a4b53b7b5763f837c70822727",
+  "generated_at_utc": "2026-12-17T08:26:43.371914+00:00",
+  "internal_platform_readiness_19items_summary": {
+    "in_progress_colab_count": 1,
+    "total_items_audited": 19,
+    "verified_count": 18
+  },
+  "official_claim_2024_44items_summary": {
+    "not_applicable_stage1_count": 1,
+    "pending_scientific_execution_count": 8,
+    "standard": "Official CLAIM 2024 Checklist (44 Items \u2014 Tejani et al., Radiology: AI 2024)",
+    "total_items": 44,
+    "verified_count": 35
+  },
+  "program_status_distinction": {
+    "engineering_platform": "COMPLETE & VERIFIED (Phases 1-10 software platform, DB, workers, UI & 5-tier tests)",
+    "scientific_execution": "PENDING COLAB EXECUTION (real-cohort E01/E02 GPU training, real E03 ADC & matched E04a matRad)"
+  },
+  "report_sha256": "8aa9ea854154eac81b74fdf56e3864a1ddedd6098117c504a098d39f84817d24",
   "report_type": "experiment_reproducible_research_report",
-  "report_version": "1.0.0"
+  "report_version": "1.1.0"
 }

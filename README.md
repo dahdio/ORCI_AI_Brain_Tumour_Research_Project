@@ -63,20 +63,40 @@ ORCI_AI_Brain_Tumour_Research_Project/
 
 ---
 
-## 10-Phase Development Roadmap & Live Progress
+## Project Status: Software Platform Complete vs. Scientific Execution Pending
 
-| Phase | Milestone | Status | Verification Evidence |
+> **Important Research Distinction:** The **AI-LATS software engineering platform** (Phases 1–10: PostgreSQL 19 schema, Memurai Redis Streams worker, FastAPI API, React/Cornerstone3D/VTK.js/Plotly.js workstation, scientific pipelines, reporting, and 5-tier automated verification) is **complete and verified**. The **scientific experimental programme** (real Colab GPU training for E01/E02, real-cohort E03 ADC analysis, matched E04a matRad optimization, and final held-out statistical tables) is **pending Colab execution** — no experimental results have been fabricated.
+
+### Verified Pre-Training Cohort & Governance Accounting (PostgreSQL 19.0)
+
+| Cohort / Governance Metric | Verified Count | Notes |
+| :--- | :---: | :--- |
+| **UCSF-PDGM v5 — Total Unique Subjects** | **495** | Official TCIA v5 subject count |
+| **UCSF-PDGM v5 — Total MRI Examinations** | **501** | 6 subjects have 2 exams (`_FU` follow-ups) |
+| **UCSF-PDGM v5 — Unique Eligible Adult IDH-wt GBM Patients** | **368** | 100% `Glioblastoma, IDH-wildtype`, WHO Grade 4, **0 repeated exams** (`294` 5-fold CV / `74` held-out test) |
+| **UCSF-PDGM v5 — Excluded Unique Non-GBM Patients** | **127** | `368 + 127 = 495` unique subjects |
+| **UCSF-PDGM v5 — Excluded Follow-Up Examinations** | **6** | `UCSF-PDGM-0391, 0396, 0409, 0429, 0431, 0433` (`127 + 6 = 133` excluded exams) |
+| **CFB-GBM v4 — `dose_inspection_ready`** | **194** | Clinical `RTDOSE` retrospective inspection only (**not** replanning cases) |
+| **CFB-GBM v4 — `rt_reopt_ready` / `clinical_plan_reconstruction_ready`** | **0 / 0** | Pending OAR RTSTRUCT, planning CT density & rigid MRI-CT fusion verification |
+| **Official CLAIM 2024 Checklist (44 Items)** | **35 / 44 Verified** | `8 / 44` pending scientific execution · `1 / 44` N/A (Stage 1) |
+| **Internal AI-LATS Platform Readiness Checklist (19 Items)** | **18 / 19 Verified** | `1 / 19` awaiting Colab GPU training |
+
+---
+
+## 10-Phase Software Platform Roadmap & Live Verification
+
+| Phase | Software Platform Milestone | Engineering Status | Verification Evidence |
 | :---: | :--- | :---: | :--- |
-| **Phase 1** | Environment Audit, Scientific Protocol Lock, ADRs (`001`–`005`), Colab CPU/GPU Verification & Diagrams `01`, `02`, `11` | **Completed** | [`phase1_verification_report.md`](AI-LATS/docs/phase1/phase1_verification_report.md) |
-| **Phase 2** | PostgreSQL 19 Schema (22 tables), Composite FKs, Transactional Outbox, Memurai Worker, FastAPI API, Colab Manifest Bridge & Diagrams `09`, `10` | **Completed** | [`phase2_verification_report.md`](AI-LATS/docs/phase2/phase2_verification_report.md) (`11/11` live tests passed) |
-| **Phase 3** | Data Governance, TCIA Ingestion (UCSF-PDGM v5 / CFB-GBM v4), Geometry QC, Dual-ADC Calibration, Phantom & Diagram `03` | **Completed** | [`phase3_verification_report.md`](AI-LATS/docs/phase3/phase3_verification_report.md) (`22/22` live tests passed) |
-| **Phase 4** | React Workstation (Soft UI), FastAPI Artifact Streaming, Cornerstone3D 3-Plane MPR Viewer & Diagram `12` (**Milestone 1**) | **Completed** | [`phase4_verification_report.md`](AI-LATS/docs/phase4/phase4_verification_report.md) (Live browser + `23/23` tests passed) |
-| **Phase 5** | Supervised AI Tumour Segmentation — E01 (`nnU-Net V2`), E02 (`MONAI SegResNet`), `Dataset501_Glioma`, Metrics, Review UI & Diagram `04` (**Milestone 2**) | **Completed** | [`phase5_verification_report.md`](AI-LATS/docs/phase5/phase5_verification_report.md) (`30/30` live tests passed) |
-| **Phase 6** | Calibrated ADC Habitat Analysis (`Q25` vs K-Means), Candidate BTV, Plotly.js & VTK.js 3D Views & Diagrams `05`, `06` (**Milestone 3 / E03**) | **Completed** | [`phase6_verification_report.md`](AI-LATS/docs/phase6/phase6_verification_report.md) (Live browser + `38/38` tests passed) |
-| **Phase 7** | `matRad v3.2.3` Octave Adapter, MRI-CT Fusion, DICOM RTSTRUCT, 3-Entity E04a/E04b Planning & Diagram `07` (**Milestone 4a**) | **Completed** | [`phase7_verification_report.md`](AI-LATS/docs/phase7/phase7_verification_report.md) (Live browser + `45/45` tests passed) |
-| **Phase 8** | DVH (`%`/`cm³`), OAR Safety Gate, Sensitivity-Bounded TCP, Validated-Only NTCP, Comparative UI & Diagram `08` (**Milestone 4b**) | **Completed** | [`phase8_verification_report.md`](AI-LATS/docs/phase8/phase8_verification_report.md) (Live browser + `51/51` tests passed) |
-| **Phase 9** | 5-Tier Verification (Unit, Integration, Data Contracts, Adversarial, Golden E2E), Patient Biostatistics, Frozen E01–E04 & CLAIM 2024 Audit | **Completed** | [`phase9_verification_report.md`](AI-LATS/docs/phase9/phase9_verification_report.md) (`63/63` 5-tier tests passed + Drive archive) |
-| **Phase 10** | Reproducible PDF+JSON Reports, 12 Diagram SVG/300-DPI PNG Exports, 5 Thesis Figures, 12-Step Live Demo & Stage-2 ORCI Protocol | **Completed** | [`phase10_verification_report.md`](AI-LATS/docs/phase10/phase10_verification_report.md) (Live 12-step demo + `65/65` 5-tier tests passed) |
+| **Phase 1** | Environment Audit, Scientific Protocol Lock, ADRs (`001`–`005`), Colab CPU/GPU Verification & Diagrams `01`, `02`, `11` | **Platform Complete** | [`phase1_verification_report.md`](AI-LATS/docs/phase1/phase1_verification_report.md) |
+| **Phase 2** | PostgreSQL 19 Schema (22 tables), Composite FKs, Transactional Outbox, Memurai Worker, FastAPI API, Colab Manifest Bridge & Diagrams `09`, `10` | **Platform Complete** | [`phase2_verification_report.md`](AI-LATS/docs/phase2/phase2_verification_report.md) (`11/11` live tests passed) |
+| **Phase 3** | Data Governance, TCIA Ingestion (UCSF-PDGM v5 / CFB-GBM v4), Geometry QC, Dual-ADC Calibration, Phantom & Diagram `03` | **Platform Complete** | [`phase3_verification_report.md`](AI-LATS/docs/phase3/phase3_verification_report.md) (`22/22` live tests passed) |
+| **Phase 4** | React Workstation (Soft UI), FastAPI Artifact Streaming, Cornerstone3D 3-Plane MPR Viewer & Diagram `12` (**Milestone 1**) | **Platform Complete** | [`phase4_verification_report.md`](AI-LATS/docs/phase4/phase4_verification_report.md) (Live browser + `23/23` tests passed) |
+| **Phase 5** | Supervised AI Tumour Segmentation Pipeline — E01 (`nnU-Net V2`), E02 (`MONAI SegResNet`), `Dataset501_Glioma`, Metrics, Review UI & Diagram `04` (**Milestone 2**) | **Platform Ready · GPU Runs Pending** | [`phase5_verification_report.md`](AI-LATS/docs/phase5/phase5_verification_report.md) (`30/30` live tests passed) |
+| **Phase 6** | Calibrated ADC Habitat Analysis Engine (`Q25` vs K-Means), Candidate BTV, Plotly.js & VTK.js 3D Views & Diagrams `05`, `06` (**Milestone 3 / E03**) | **Platform Ready · Cohort Runs Pending** | [`phase6_verification_report.md`](AI-LATS/docs/phase6/phase6_verification_report.md) (Live browser + `38/38` tests passed) |
+| **Phase 7** | `matRad v3.2.3` Octave Adapter, MRI-CT Fusion, DICOM RTSTRUCT, 3-Entity E04a/E04b Engine & Diagram `07` (**Milestone 4a**) | **Platform Ready · CT Gate & Runs Pending** | [`phase7_verification_report.md`](AI-LATS/docs/phase7/phase7_verification_report.md) (Live browser + `45/45` tests passed) |
+| **Phase 8** | DVH (`%`/`cm³`), OAR Safety Gate, Sensitivity-Bounded TCP, Validated-Only NTCP, Comparative UI & Diagram `08` (**Milestone 4b**) | **Platform Complete** | [`phase8_verification_report.md`](AI-LATS/docs/phase8/phase8_verification_report.md) (Live browser + `51/51` tests passed) |
+| **Phase 9** | 5-Tier Verification (Unit, Integration, Data Contracts, Adversarial, Golden E2E), Patient Biostatistics, Frozen Protocols & Official 44-Item CLAIM 2024 | **Platform Complete** | [`phase9_verification_report.md`](AI-LATS/docs/phase9/phase9_verification_report.md) (`63/63` 5-tier tests passed + Drive archive) |
+| **Phase 10** | Reproducible PDF+JSON Reports, 12 Diagram SVG/300-DPI PNG Exports, 5 Thesis Figures, 12-Step Live Demo & Stage-2 ORCI Protocol | **Platform Complete** | [`phase10_verification_report.md`](AI-LATS/docs/phase10/phase10_verification_report.md) (Live 12-step demo + `65/65` 5-tier tests passed) |
 
 ---
 

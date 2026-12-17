@@ -1,15 +1,20 @@
 {
   "calibration_gate_enforced": true,
   "evidence_boundary": "inter_method_agreement_not_histological_validation",
-  "execution_status": "verified_on_calibrated_phantom_ready_for_tcia_adc_cohort",
   "experiment_code": "E03",
-  "frozen_at_utc": "2026-12-17T07:06:07.042497+00:00",
-  "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+  "frozen_at_utc": "2026-12-17T08:26:22.580405+00:00",
+  "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
+  "mask_provenance_tracks": [
+    "E03-ref: Dataset reference tumour mask (can run prior to E01/E02 completion)",
+    "E03-ai: Selected E01/E02 AI-predicted tumour mask (strictly tracked separately)"
+  ],
   "methods": [
     "percentile_threshold (Q25 primary; Q20/Q10 sensitivity)",
     "kmeans (k=3, seed=42, H1<H2<H3)"
   ],
   "necrosis_excluded_core_blocked_on_combined_ncr_net": true,
+  "platform_status": "implemented_and_verified",
   "required_adc_unit": "mm2/s",
+  "scientific_execution_status": "pending_real_tcia_adc_cohort",
   "title": "Calibrated Intratumoral ADC Habitat Comparison (Q25/Q20/Q10 vs 3-Cluster K-Means) & Candidate BTV"
 }

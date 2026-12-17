@@ -1,27 +1,23 @@
 {
-  "claim_2024_summary": {
-    "in_progress_colab_count": 1,
-    "total_items_audited": 19,
-    "verified_count": 18
-  },
   "database_record": {
-    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+    "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
     "id": "a385c33f-fbd3-4417-9063-78ca374d507d",
     "name": "nnU-Net V2 3D Full-Resolution Tumour Segmentation",
-    "split_manifest_sha256": "2b02103885543099aae7e70a6eeb12481878328e0e23e2dc10848801c4ac030b",
+    "split_manifest_sha256": "5a2b0fc796914caea17de1a3d91a3f9b927e84f86d084ae6ded5af32a856b72c",
     "status": "configured"
   },
   "disclaimer": "RESEARCH PROTOTYPE / IN-SILICO SIMULATION ONLY \u2014 NOT FOR CLINICAL DIAGNOSIS OR TREATMENT DELIVERY",
   "experiment_code": "E01",
   "explicit_limitations": [
     "Stage-1 retrospective TCIA in-silico evaluation only; zero clinical treatment delivery claims.",
-    "Full 368-patient Colab GPU training & matched CFB-GBM batch optimization tracked honestly without fabricating interim patient scores.",
+    "Software platform implementation is verified complete; real-cohort scientific execution (Colab GPU/CPU) is tracked honestly without fabricating interim patient scores.",
     "Candidate Low-ADC habitats represent quantitative imaging subregions, not histologically confirmed high cellularity."
   ],
   "failure_case_audit": {
     "cfb_gbm_rt_intake_gaps": {
+      "clinical_plan_reconstruction_ready": 0,
       "dose_inspection_ready": 194,
-      "explanation": "RT re-optimization requires verified planning CT + OAR RTSTRUCT + rigid MRI-CT fusion + calibrated Candidate BTV; never fabricated or silently imputed.",
+      "explanation": "194 dose_inspection_ready cases are NOT automatically rt_reopt_ready; RT re-optimization requires verified planning CT + OAR RTSTRUCT + rigid MRI-CT fusion + calibrated Candidate BTV.",
       "rt_reopt_ready_at_intake": 0,
       "total_patients": 264
     },
@@ -32,16 +28,20 @@
       "observed_feasibility_status": "infeasible_oar_violation",
       "scenario": "Brainstem-abutting synthetic BTV stress-test"
     },
-    "generated_at_utc": "2026-12-17T07:06:07.042497+00:00",
-    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
-    "ucsf_pdgm_cohort_exclusions": {
-      "excluded_total": 133,
+    "generated_at_utc": "2026-12-17T08:26:22.580405+00:00",
+    "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
+    "ucsf_pdgm_cohort_accounting": {
+      "excluded_followup_examinations": 6,
+      "excluded_unique_patients": 127,
       "exclusion_reasons": {
         "FOLLOWUP_SCAN": 6,
         "NON_GBM_DIAGNOSIS": 127
       },
-      "included_adult_idh_wt_gbm": 368,
-      "total_rows": 501
+      "repeated_examinations_subjects_count": 6,
+      "total_excluded_examinations": 133,
+      "total_mri_examinations": 501,
+      "total_unique_subjects": 495,
+      "unique_eligible_adult_idh_wt_gbm_patients": 368
     }
   },
   "frozen_manifest": {
@@ -52,29 +52,52 @@
       "0002=T2",
       "0003=FLAIR"
     ],
-    "colab_notebook": "AI-LATS/scripts/phase5/02_colab_gpu_e01_nnunetv2_runner.ipynb",
+    "colab_notebook": "AI-LATS/scripts/phase5/01_colab_gpu_e01_nnunetv2_train.ipynb",
     "dataset": {
-      "included_gbm_cases": 368,
+      "excluded_followup_exams": 6,
+      "excluded_unique_patients": 127,
+      "included_unique_gbm_patients": 368,
       "name": "UCSF-PDGM",
+      "total_mri_exams": 501,
+      "total_unique_subjects": 495,
       "version": "v5"
     },
-    "execution_status": "frozen_ready_for_colab_gpu_batch",
     "experiment_code": "E01",
-    "frozen_at_utc": "2026-12-17T07:06:07.042497+00:00",
-    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+    "frozen_at_utc": "2026-12-17T08:26:22.580405+00:00",
+    "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
     "pinned_versions": {
       "monai": "1.6.2",
       "nnunetv2": "2.8.1"
     },
+    "platform_status": "implemented_and_verified",
+    "scientific_execution_status": "pending_10case_pilot_then_full368_colab_gpu",
     "split_manifests": {
-      "gbm368_sha256": null,
+      "nnunet_splits_final_full368_sha256": "2012eb27a7ce28ed8ed35293a4aa288f2ad074015f353a3d1453086aabc44e2a",
+      "nnunet_splits_final_pilot10_sha256": "9408260b64bd796f0fc2390eed586618f74540e62d7303a56e7bc7cf7f1517c3",
       "patient_level_zero_leakage_verified": true,
-      "pilot10_sha256": null
+      "pilot_isolation_rule": "10-case pilot smoke weights are discarded after operational verification; full-cohort training starts from scratch strictly on the 294-patient CV pool.",
+      "ucsf_pdgm_v5_patient_splits_v1_sha256": "5a2b0fc796914caea17de1a3d91a3f9b927e84f86d084ae6ded5af32a856b72c"
     },
     "title": "Primary 3D Anatomical Glioma Segmentation \u2014 nnU-Net V2 (3d_fullres)"
   },
-  "generated_at_utc": "2026-12-17T07:54:02.613933+00:00",
-  "report_sha256": "796d0c45c75dbbed48132a956d0f2f9ae9acd8ed8917ed87fd0997f6b9dfa539",
+  "generated_at_utc": "2026-12-17T08:26:43.314315+00:00",
+  "internal_platform_readiness_19items_summary": {
+    "in_progress_colab_count": 1,
+    "total_items_audited": 19,
+    "verified_count": 18
+  },
+  "official_claim_2024_44items_summary": {
+    "not_applicable_stage1_count": 1,
+    "pending_scientific_execution_count": 8,
+    "standard": "Official CLAIM 2024 Checklist (44 Items \u2014 Tejani et al., Radiology: AI 2024)",
+    "total_items": 44,
+    "verified_count": 35
+  },
+  "program_status_distinction": {
+    "engineering_platform": "COMPLETE & VERIFIED (Phases 1-10 software platform, DB, workers, UI & 5-tier tests)",
+    "scientific_execution": "PENDING COLAB EXECUTION (real-cohort E01/E02 GPU training, real E03 ADC & matched E04a matRad)"
+  },
+  "report_sha256": "82ffd9f1c2eae1daebd4bdd655e9ed9751f88736ca3fec568ea37cd71f52664e",
   "report_type": "experiment_reproducible_research_report",
-  "report_version": "1.0.0"
+  "report_version": "1.1.0"
 }

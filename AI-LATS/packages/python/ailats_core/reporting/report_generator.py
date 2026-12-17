@@ -238,6 +238,8 @@ def build_experiment_report_payload(session: Session, exp_code: str) -> dict[str
 
     manifest_p = AILATS_ROOT / "experiments" / file_key / f"{file_key}_frozen_manifest.json"
     manifest_data = json.loads(manifest_p.read_text(encoding="utf-8")) if manifest_p.is_file() else {}
+    official_p = AILATS_ROOT / "experiments" / "audit" / "official_claim_2024_44items.json"
+    official_data = json.loads(official_p.read_text(encoding="utf-8")) if official_p.is_file() else {}
     claim_p = AILATS_ROOT / "experiments" / "audit" / "claim_2024_checklist.json"
     claim_data = json.loads(claim_p.read_text(encoding="utf-8")) if claim_p.is_file() else {}
     fail_p = AILATS_ROOT / "experiments" / "audit" / "phase9_failure_case_audit.json"
@@ -249,10 +251,14 @@ def build_experiment_report_payload(session: Session, exp_code: str) -> dict[str
 
     payload: dict[str, Any] = {
         "report_type": "experiment_reproducible_research_report",
-        "report_version": "1.0.0",
+        "report_version": "1.1.0",
         "experiment_code": code_norm,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "disclaimer": PERSISTENT_DISCLAIMER,
+        "program_status_distinction": {
+            "engineering_platform": "COMPLETE & VERIFIED (Phases 1-10 software platform, DB, workers, UI & 5-tier tests)",
+            "scientific_execution": "PENDING COLAB EXECUTION (real-cohort E01/E02 GPU training, real E03 ADC & matched E04a matRad)",
+        },
         "database_record": {
             "id": str(db_exp.id) if db_exp else None,
             "name": db_exp.name if db_exp else manifest_data.get("title"),
@@ -261,7 +267,14 @@ def build_experiment_report_payload(session: Session, exp_code: str) -> dict[str
             "split_manifest_sha256": db_exp.split_manifest_sha256 if db_exp else None,
         },
         "frozen_manifest": manifest_data,
-        "claim_2024_summary": {
+        "official_claim_2024_44items_summary": {
+            "standard": official_data.get("checklist_standard"),
+            "total_items": official_data.get("total_items", 44),
+            "verified_count": official_data.get("verified_count"),
+            "pending_scientific_execution_count": official_data.get("pending_scientific_execution_count"),
+            "not_applicable_stage1_count": official_data.get("not_applicable_stage1_count"),
+        },
+        "internal_platform_readiness_19items_summary": {
             "verified_count": claim_data.get("verified_count"),
             "total_items_audited": claim_data.get("total_items_audited"),
             "in_progress_colab_count": claim_data.get("in_progress_colab_count"),
@@ -269,7 +282,7 @@ def build_experiment_report_payload(session: Session, exp_code: str) -> dict[str
         "failure_case_audit": fail_data,
         "explicit_limitations": [
             "Stage-1 retrospective TCIA in-silico evaluation only; zero clinical treatment delivery claims.",
-            "Full 368-patient Colab GPU training & matched CFB-GBM batch optimization tracked honestly without fabricating interim patient scores.",
+            "Software platform implementation is verified complete; real-cohort scientific execution (Colab GPU/CPU) is tracked honestly without fabricating interim patient scores.",
             "Candidate Low-ADC habitats represent quantitative imaging subregions, not histologically confirmed high cellularity.",
         ],
     }
@@ -435,7 +448,8 @@ def render_report_pdf_bytes(report_payload: dict[str, Any]) -> bytes:
     else:
         db_rec = report_payload["database_record"]
         fm = report_payload.get("frozen_manifest", {})
-        cl = report_payload.get("claim_2024_summary", {})
+        ocl = report_payload.get("official_claim_2024_44items_summary", {})
+        icl = report_payload.get("internal_platform_readiness_19items_summary", {})
         story.append(Paragraph("1. Frozen Experiment Metadata & Provenance", h2))
         story.append(
             _kv_table(
@@ -446,7 +460,17 @@ def render_report_pdf_bytes(report_payload: dict[str, Any]) -> bytes:
                     ["Git Commit SHA", str(db_rec.get("git_commit") or fm.get("git_commit"))],
                     ["Split Manifest SHA-256", str(db_rec.get("split_manifest_sha256") or "N/A")],
                     ["Execution Status", str(fm.get("execution_status", "frozen"))],
-                    ["CLAIM 2024 Compliance", f"{cl.get('verified_count')}/{cl.get('total_items_audited')} verified ({cl.get('in_progress_colab_count')} in_progress_colab_execution)"],
+                    [
+                        "Official CLAIM 2024 (44 Items)",
+                        f"{ocl.get('verified_count')}/{ocl.get('total_items', 44)} verified | "
+                        f"{ocl.get('pending_scientific_execution_count')} pending scientific execution | "
+                        f"{ocl.get('not_applicable_stage1_count')} N/A (Stage 1)",
+                    ],
+                    [
+                        "Internal Platform Readiness (19 Items)",
+                        f"{icl.get('verified_count')}/{icl.get('total_items_audited')} verified "
+                        f"({icl.get('in_progress_colab_count')} awaiting Colab execution)",
+                    ],
                 ],
                 [52 * mm, 126 * mm],
             )

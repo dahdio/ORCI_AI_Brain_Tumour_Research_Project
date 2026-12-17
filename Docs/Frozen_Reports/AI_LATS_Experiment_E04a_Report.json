@@ -1,11 +1,6 @@
 {
-  "claim_2024_summary": {
-    "in_progress_colab_count": 1,
-    "total_items_audited": 19,
-    "verified_count": 18
-  },
   "database_record": {
-    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+    "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
     "id": null,
     "name": "In-Silico 3-Entity Radiotherapy Optimization (matRad v3.2.3 + GNU Octave 8.4) & Sensitivity-Bounded TCP/NTCP",
     "split_manifest_sha256": null,
@@ -15,13 +10,14 @@
   "experiment_code": "E04A",
   "explicit_limitations": [
     "Stage-1 retrospective TCIA in-silico evaluation only; zero clinical treatment delivery claims.",
-    "Full 368-patient Colab GPU training & matched CFB-GBM batch optimization tracked honestly without fabricating interim patient scores.",
+    "Software platform implementation is verified complete; real-cohort scientific execution (Colab GPU/CPU) is tracked honestly without fabricating interim patient scores.",
     "Candidate Low-ADC habitats represent quantitative imaging subregions, not histologically confirmed high cellularity."
   ],
   "failure_case_audit": {
     "cfb_gbm_rt_intake_gaps": {
+      "clinical_plan_reconstruction_ready": 0,
       "dose_inspection_ready": 194,
-      "explanation": "RT re-optimization requires verified planning CT + OAR RTSTRUCT + rigid MRI-CT fusion + calibrated Candidate BTV; never fabricated or silently imputed.",
+      "explanation": "194 dose_inspection_ready cases are NOT automatically rt_reopt_ready; RT re-optimization requires verified planning CT + OAR RTSTRUCT + rigid MRI-CT fusion + calibrated Candidate BTV.",
       "rt_reopt_ready_at_intake": 0,
       "total_patients": 264
     },
@@ -32,16 +28,20 @@
       "observed_feasibility_status": "infeasible_oar_violation",
       "scenario": "Brainstem-abutting synthetic BTV stress-test"
     },
-    "generated_at_utc": "2026-12-17T07:06:07.042497+00:00",
-    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
-    "ucsf_pdgm_cohort_exclusions": {
-      "excluded_total": 133,
+    "generated_at_utc": "2026-12-17T08:26:22.580405+00:00",
+    "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
+    "ucsf_pdgm_cohort_accounting": {
+      "excluded_followup_examinations": 6,
+      "excluded_unique_patients": 127,
       "exclusion_reasons": {
         "FOLLOWUP_SCAN": 6,
         "NON_GBM_DIAGNOSIS": 127
       },
-      "included_adult_idh_wt_gbm": 368,
-      "total_rows": 501
+      "repeated_examinations_subjects_count": 6,
+      "total_excluded_examinations": 133,
+      "total_mri_examinations": 501,
+      "total_unique_subjects": 495,
+      "unique_eligible_adult_idh_wt_gbm_patients": 368
     }
   },
   "frozen_manifest": {
@@ -56,7 +56,9 @@
       3.0
     ],
     "e04a_cfb_gbm_counts": {
+      "clinical_plan_reconstruction_ready": 0,
       "dose_inspection_ready": 194,
+      "note": "194 dose_inspection_ready cases are NOT automatically rt_reopt_ready; each case requires CT + target + OAR RTSTRUCT + verified MRI-CT fusion + Candidate BTV.",
       "rt_reopt_ready": 0,
       "total_patients": 264
     },
@@ -71,18 +73,35 @@
       "Entity 2: matrad_conventional_plan_a (60 Gy / 30 fx)",
       "Entity 3: matrad_adc_sib_plan_b (PTV 60 Gy + Candidate BTV 70 Gy SIB)"
     ],
-    "execution_status": "verified_5tier_ready_for_colab_cpu_batch",
     "experiment_code": "E04a / E04b",
-    "frozen_at_utc": "2026-12-17T07:06:07.042497+00:00",
-    "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+    "frozen_at_utc": "2026-12-17T08:26:22.580405+00:00",
+    "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
+    "platform_status": "implemented_and_verified",
     "radiobiology": {
       "ntcp": "Validated QUANTEC LKB only (Brainstem/Chiasm/OpticNerves); unvalidated deferred to Future Extension",
       "tcp": "Paired LQ+Poisson with Low/Central/High literature sensitivity bounds"
     },
+    "scientific_execution_status": "pending_brain_ct_gate_and_eligible_cfb_gbm_runs",
     "title": "In-Silico 3-Entity Radiotherapy Optimization (matRad v3.2.3 + GNU Octave 8.4) & Sensitivity-Bounded TCP/NTCP"
   },
-  "generated_at_utc": "2026-12-17T07:54:02.697920+00:00",
-  "report_sha256": "a3ff82c0a6bbfb7a43cdf5bfcdab6538af44cbfc99a0c68b07fe2ffae329c51e",
+  "generated_at_utc": "2026-12-17T08:26:43.443599+00:00",
+  "internal_platform_readiness_19items_summary": {
+    "in_progress_colab_count": 1,
+    "total_items_audited": 19,
+    "verified_count": 18
+  },
+  "official_claim_2024_44items_summary": {
+    "not_applicable_stage1_count": 1,
+    "pending_scientific_execution_count": 8,
+    "standard": "Official CLAIM 2024 Checklist (44 Items \u2014 Tejani et al., Radiology: AI 2024)",
+    "total_items": 44,
+    "verified_count": 35
+  },
+  "program_status_distinction": {
+    "engineering_platform": "COMPLETE & VERIFIED (Phases 1-10 software platform, DB, workers, UI & 5-tier tests)",
+    "scientific_execution": "PENDING COLAB EXECUTION (real-cohort E01/E02 GPU training, real E03 ADC & matched E04a matRad)"
+  },
+  "report_sha256": "875a836c6b62df6dfbf63e9f8fb2b501f630a47d41b48643fff6c35369e6e44e",
   "report_type": "experiment_reproducible_research_report",
-  "report_version": "1.0.0"
+  "report_version": "1.1.0"
 }

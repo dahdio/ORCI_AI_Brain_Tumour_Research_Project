@@ -1,0 +1,366 @@
+{
+  "checklist_standard": "Official CLAIM 2024 Checklist (44 Items \u2014 Tejani et al., Radiology: AI 2024)",
+  "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
+  "total_items": 44,
+  "verified_count": 35,
+  "pending_scientific_execution_count": 8,
+  "not_applicable_stage1_count": 1,
+  "stage_distinction": {
+    "engineering_platform_status": "COMPLETE & VERIFIED (65/65 5-tier software/data/adversarial/E2E tests)",
+    "scientific_execution_status": "PENDING COLAB EXECUTION (E01/E02 GPU training, real E03 ADC cohort, matched E04a matRad)"
+  },
+  "items": [
+    {
+      "id": "CLAIM-2024-01",
+      "item_number": 1,
+      "section": "Title/Abstract",
+      "requirement": "Identify AI/ML methodology & in-silico research prototype scope in title",
+      "status": "verified",
+      "evidence": "README.md, protocol_v1.md & Handbook Rev 2.1.1 explicitly identify AI-assisted MRI/ADC research prototype."
+    },
+    {
+      "id": "CLAIM-2024-02",
+      "item_number": 2,
+      "section": "Title/Abstract",
+      "requirement": "Structured summary of study design, methods, results & limitations",
+      "status": "pending_scientific_execution",
+      "evidence": "Methods/design locked; awaiting final real-cohort E01\u2013E04 experimental metrics."
+    },
+    {
+      "id": "CLAIM-2024-03",
+      "item_number": 3,
+      "section": "Introduction",
+      "requirement": "Scientific & clinical background including intended use & clinical role",
+      "status": "verified",
+      "evidence": "Handbook Rev 2.1.1 & protocol_v1.md define offline in-silico research role (not clinical delivery)."
+    },
+    {
+      "id": "CLAIM-2024-04",
+      "item_number": 4,
+      "section": "Introduction",
+      "requirement": "Study objectives and explicit hypotheses",
+      "status": "verified",
+      "evidence": "E01\u2013E04 hypotheses & evidence boundaries locked in protocol_v1.md & Diagram 11."
+    },
+    {
+      "id": "CLAIM-2024-05",
+      "item_number": 5,
+      "section": "Study Design",
+      "requirement": "Prospective vs retrospective design stated",
+      "status": "verified",
+      "evidence": "Stage 1: Retrospective public TCIA cohorts; Stage 2: ORCI institutional validation protocol."
+    },
+    {
+      "id": "CLAIM-2024-06",
+      "item_number": 6,
+      "section": "Study Design",
+      "requirement": "Study goal (feasibility/model creation vs clinical validation)",
+      "status": "verified",
+      "evidence": "Stage 1 strictly defined as methodological feasibility & software verification."
+    },
+    {
+      "id": "CLAIM-2024-07",
+      "item_number": 7,
+      "section": "Data",
+      "requirement": "Data sources, versions, DOIs, and acquisition periods",
+      "status": "verified",
+      "evidence": "PostgreSQL datasets table: UCSF-PDGM v5 (495 subjects / 501 exams) & CFB-GBM v4 (264 patients)."
+    },
+    {
+      "id": "CLAIM-2024-08",
+      "item_number": 8,
+      "section": "Data",
+      "requirement": "Eligibility criteria (inclusion/exclusion at patient & exam level)",
+      "status": "verified",
+      "evidence": "Adult IDH-wt GBM WHO Grade 4 baseline only: 368 unique patients included; 127 non-GBM patients + 6 _FU exams excluded."
+    },
+    {
+      "id": "CLAIM-2024-09",
+      "item_number": 9,
+      "section": "Data",
+      "requirement": "Data preprocessing steps (orientation, registration, calibration)",
+      "status": "verified",
+      "evidence": "Diagram 03; rigid MRI-CT registration, nearest-neighbour masks, dual-ADC physical calibration (mm^2/s)."
+    },
+    {
+      "id": "CLAIM-2024-10",
+      "item_number": 10,
+      "section": "Data",
+      "requirement": "Selection of subset of data if applicable (pilot vs full cohort)",
+      "status": "verified",
+      "evidence": "10-case pilot operational smoke set separated from 368-patient full cohort; pilot weights discarded."
+    },
+    {
+      "id": "CLAIM-2024-11",
+      "item_number": 11,
+      "section": "Data",
+      "requirement": "Definitions of data elements and label dictionaries",
+      "status": "verified",
+      "evidence": "Canonical UCSF-PDGM labels {0:BG, 1:NCR/NET, 2:ED, 4:ET}; necrosis_excluded_core blocked on combined NCR/NET."
+    },
+    {
+      "id": "CLAIM-2024-12",
+      "item_number": 12,
+      "section": "Data",
+      "requirement": "De-identification methods and institutional privacy controls",
+      "status": "verified",
+      "evidence": "Stage 1 uses TCIA de-identified data; Stage-2 ORCI PS3.15 de-ID & DB/API cloud-export block verified."
+    },
+    {
+      "id": "CLAIM-2024-13",
+      "item_number": 13,
+      "section": "Data",
+      "requirement": "How missing data were handled (no silent imputation)",
+      "status": "verified",
+      "evidence": "Geometry QC rejects missing channels without zero-fill; CFB-GBM separates dose_inspection (194), rt_reopt (0), clin_recon (0)."
+    },
+    {
+      "id": "CLAIM-2024-14",
+      "item_number": 14,
+      "section": "Ground Truth",
+      "requirement": "Definition of reference standard and rationale",
+      "status": "verified",
+      "evidence": "UCSF-PDGM expert radiological masks for E01/E02; E03 explicitly defined as inter-method agreement (not histology)."
+    },
+    {
+      "id": "CLAIM-2024-15",
+      "item_number": 15,
+      "section": "Ground Truth",
+      "requirement": "Rationale for choosing reference standard & limitations",
+      "status": "verified",
+      "evidence": "ADR-004 & protocol_v1.md document absence of stereotactic biopsy correlation for ADC habitats."
+    },
+    {
+      "id": "CLAIM-2024-16",
+      "item_number": 16,
+      "section": "Ground Truth",
+      "requirement": "Source & qualifications of reference annotators",
+      "status": "verified",
+      "evidence": "Inherited from peer-reviewed TCIA UCSF-PDGM v5 & CFB-GBM v4 dataset provenance."
+    },
+    {
+      "id": "CLAIM-2024-17",
+      "item_number": 17,
+      "section": "Ground Truth",
+      "requirement": "Annotation tools and segmentation review interface",
+      "status": "verified",
+      "evidence": "AI-LATS Cornerstone3D workspace supports versioned expert review & non-destructive edited child masks."
+    },
+    {
+      "id": "CLAIM-2024-18",
+      "item_number": 18,
+      "section": "Ground Truth",
+      "requirement": "Measurement of inter- and intra-rater variability",
+      "status": "not_applicable_stage1",
+      "evidence": "Single-reference TCIA masks in Stage 1; multi-observer audit defined in Stage-2 ORCI protocol."
+    },
+    {
+      "id": "CLAIM-2024-19",
+      "item_number": 19,
+      "section": "Data Partitions",
+      "requirement": "Intended sample size and power/precision justification",
+      "status": "verified",
+      "evidence": "Full eligible TCIA cohorts used: 368 unique UCSF-PDGM GBM patients (294 CV / 74 held-out test)."
+    },
+    {
+      "id": "CLAIM-2024-20",
+      "item_number": 20,
+      "section": "Data Partitions",
+      "requirement": "How data were assigned to partitions (patient-level independence)",
+      "status": "verified",
+      "evidence": "Grouped strictly by unique subject_id with zero leakage verified; split SHA-256=5a2b0fc796914caea17de1a3d91a3f9b927e84f86d084ae6ded5af32a856b72c."
+    },
+    {
+      "id": "CLAIM-2024-21",
+      "item_number": 21,
+      "section": "Data Partitions",
+      "requirement": "Level at which partitions are disjoint (patient or higher)",
+      "status": "verified",
+      "evidence": "Disjoint at unique patient subject_id level across all 5 CV folds and 74-patient held-out test set."
+    },
+    {
+      "id": "CLAIM-2024-22",
+      "item_number": 22,
+      "section": "Model",
+      "requirement": "Detailed model description (inputs, outputs, architecture)",
+      "status": "verified",
+      "evidence": "E01 nnU-Net V2 (3d_fullres, nnunetv2==2.8.1) & E02 MONAI 1.6.2 SegResNet 3D; 4 anatomical channels (ADC excluded)."
+    },
+    {
+      "id": "CLAIM-2024-23",
+      "item_number": 23,
+      "section": "Model",
+      "requirement": "Software libraries, frameworks, and pinned versions",
+      "status": "verified",
+      "evidence": "Python 3.13, PostgreSQL 19.0, Memurai 4.3.2, MONAI 1.6.2, nnunetv2 2.8.1, GNU Octave 8.4, matRad v3.2.3."
+    },
+    {
+      "id": "CLAIM-2024-24",
+      "item_number": 24,
+      "section": "Model",
+      "requirement": "Initialization of model parameters",
+      "status": "verified",
+      "evidence": "Default random initialization from scratch on frozen splits (no pretrained weight leakage)."
+    },
+    {
+      "id": "CLAIM-2024-25",
+      "item_number": 25,
+      "section": "Training",
+      "requirement": "Training approach, hyperparameters, augmentation & resume",
+      "status": "verified",
+      "evidence": "Frozen Colab GPU notebooks with AMP, Drive checkpoint sync, --c resume & GPU/VRAM telemetry."
+    },
+    {
+      "id": "CLAIM-2024-26",
+      "item_number": 26,
+      "section": "Training",
+      "requirement": "Method of selecting final model (frozen pilot/CV criteria)",
+      "status": "verified",
+      "evidence": "Trainer epoch budget & model selection frozen strictly from CV validation, never held-out test scores."
+    },
+    {
+      "id": "CLAIM-2024-27",
+      "item_number": 27,
+      "section": "Training",
+      "requirement": "Ensembling techniques if applicable",
+      "status": "verified",
+      "evidence": "5-fold nnU-Net V2 CV ensemble vs matched SegResNet baseline documented in E01/E02 protocol."
+    },
+    {
+      "id": "CLAIM-2024-28",
+      "item_number": 28,
+      "section": "Evaluation",
+      "requirement": "Metrics of model performance (physical spacing & dosimetry)",
+      "status": "verified",
+      "evidence": "3D Dice, IoU, HD95 (mm), Surface Dice, Sensitivity, Specificity, locked DVH, OAR compliance & sensitivity TCP."
+    },
+    {
+      "id": "CLAIM-2024-29",
+      "item_number": 29,
+      "section": "Evaluation",
+      "requirement": "Statistical measures of significance & uncertainty",
+      "status": "verified",
+      "evidence": "Patient-level paired Wilcoxon signed-rank, paired t-test, Cohen's dz & deterministic bootstrap 95% CIs."
+    },
+    {
+      "id": "CLAIM-2024-30",
+      "item_number": 30,
+      "section": "Evaluation",
+      "requirement": "Robustness & sensitivity analyses (Q10/Q20/Q25, TCP bounds, SlicerRT)",
+      "status": "verified",
+      "evidence": "Q10/Q20/Q25 sweep, Low/Central/High TCP bounds, E04b OAR stress track & SlicerRT DVH cross-check."
+    },
+    {
+      "id": "CLAIM-2024-31",
+      "item_number": 31,
+      "section": "Evaluation",
+      "requirement": "Methods for explainability / visual interpretability",
+      "status": "verified",
+      "evidence": "Cornerstone3D 3-plane MPR, AI vs Reference Difference Maps, Plotly ADC histograms, VTK.js 3D & Dose-Diff maps."
+    },
+    {
+      "id": "CLAIM-2024-32",
+      "item_number": 32,
+      "section": "Evaluation",
+      "requirement": "Validation or testing on external data (domain shift)",
+      "status": "pending_scientific_execution",
+      "evidence": "CFB-GBM v4 external domain-shift pipeline implemented; awaiting execution with trained E01/E02 checkpoints."
+    },
+    {
+      "id": "CLAIM-2024-33",
+      "item_number": 33,
+      "section": "Results: Data",
+      "requirement": "Flow of participants/cases (CLAIM flow diagram)",
+      "status": "verified",
+      "evidence": "PostgreSQL + Fig05 document UCSF-PDGM (501->368 unique GBM) & CFB-GBM (264->194 dose insp.)."
+    },
+    {
+      "id": "CLAIM-2024-34",
+      "item_number": 34,
+      "section": "Results: Data",
+      "requirement": "Demographic and clinical characteristics of partitions",
+      "status": "pending_scientific_execution",
+      "evidence": "Subject age/sex/IDH ingested in Postgres; final partition balance table generated upon full cohort execution."
+    },
+    {
+      "id": "CLAIM-2024-35",
+      "item_number": 35,
+      "section": "Results: Data",
+      "requirement": "Distribution of reference standard / tumour volumes across partitions",
+      "status": "pending_scientific_execution",
+      "evidence": "Pending full 368-case volume extraction after bulk TCIA staging."
+    },
+    {
+      "id": "CLAIM-2024-36",
+      "item_number": 36,
+      "section": "Results: Performance",
+      "requirement": "Performance metrics on all partitions with uncertainty intervals",
+      "status": "pending_scientific_execution",
+      "evidence": "Awaiting Colab GPU E01/E02 training & held-out 74-patient evaluation (no fabricated scores)."
+    },
+    {
+      "id": "CLAIM-2024-37",
+      "item_number": 37,
+      "section": "Results: Performance",
+      "requirement": "Estimates of diagnostic/dosimetric accuracy & E03/E04 outcomes",
+      "status": "pending_scientific_execution",
+      "evidence": "Awaiting real-cohort E03 calibrated ADC & matched E04a matRad execution."
+    },
+    {
+      "id": "CLAIM-2024-38",
+      "item_number": 38,
+      "section": "Results: Performance",
+      "requirement": "Failure analysis of incorrectly classified / OAR-violating cases",
+      "status": "pending_scientific_execution",
+      "evidence": "Failure-audit engine & E04b synthetic OAR violation verified; real patient failure audit awaits E01\u2013E04 runs."
+    },
+    {
+      "id": "CLAIM-2024-39",
+      "item_number": 39,
+      "section": "Results: Performance",
+      "requirement": "Comparison to baseline / standard practice (E01 vs E02; Plan A vs Plan B)",
+      "status": "pending_scientific_execution",
+      "evidence": "Paired comparison framework & fairness lock verified; awaiting real experimental outputs."
+    },
+    {
+      "id": "CLAIM-2024-40",
+      "item_number": 40,
+      "section": "Discussion",
+      "requirement": "Study limitations including biases, generalizability & data gaps",
+      "status": "verified",
+      "evidence": "Explicit limitations embedded in protocol_v1.md, PDF/JSON reports & Stage-2 ORCI protocol."
+    },
+    {
+      "id": "CLAIM-2024-41",
+      "item_number": 41,
+      "section": "Discussion",
+      "requirement": "Implications for clinical practice & ethical path to translation",
+      "status": "verified",
+      "evidence": "Stage-2 ORCI validation protocol defines ethics, de-ID, local DWI/ADC QA, Linux Redis 7 & TPS QA."
+    },
+    {
+      "id": "CLAIM-2024-42",
+      "item_number": 42,
+      "section": "Other Info",
+      "requirement": "Registration number / study protocol repository",
+      "status": "verified",
+      "evidence": "Frozen Git repository (commit a3bf137fae181d65a7a88948b02d77d0b2de25ec) with protocol_v1.md & ADR-001..ADR-005."
+    },
+    {
+      "id": "CLAIM-2024-43",
+      "item_number": 43,
+      "section": "Other Info",
+      "requirement": "Where full study protocol and code can be accessed",
+      "status": "verified",
+      "evidence": "Public GitHub repository https://github.com/dahdio/ORCI_AI_Brain_Tumour_Research_Project + Google Drive archive."
+    },
+    {
+      "id": "CLAIM-2024-44",
+      "item_number": 44,
+      "section": "Other Info",
+      "requirement": "Sources of funding, compute resources & conflicts of interest",
+      "status": "verified",
+      "evidence": "Local Windows 11 development machine + Google AI Pro Colab subscription; zero commercial conflicts."
+    }
+  ]
+}

@@ -5,20 +5,22 @@
     "0002=T2",
     "0003=FLAIR"
   ],
-  "colab_notebook": "AI-LATS/scripts/phase5/03_colab_gpu_e02_segresnet_runner.ipynb",
+  "colab_notebook": "AI-LATS/scripts/phase5/02_colab_gpu_e02_segresnet_train.ipynb",
   "dataset": {
-    "included_gbm_cases": 368,
+    "included_unique_gbm_patients": 368,
     "name": "UCSF-PDGM",
     "version": "v5"
   },
-  "execution_status": "frozen_ready_for_colab_gpu_batch",
   "experiment_code": "E02",
-  "frozen_at_utc": "2026-12-17T07:06:07.042497+00:00",
-  "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+  "frozen_at_utc": "2026-12-17T08:26:22.580405+00:00",
+  "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
   "identical_splits_to_e01": true,
+  "platform_status": "implemented_and_verified",
+  "scientific_execution_status": "pending_10case_pilot_then_full368_colab_gpu",
   "split_manifests": {
-    "gbm368_sha256": null,
-    "pilot10_sha256": null
+    "nnunet_splits_final_full368_sha256": "2012eb27a7ce28ed8ed35293a4aa288f2ad074015f353a3d1453086aabc44e2a",
+    "nnunet_splits_final_pilot10_sha256": "9408260b64bd796f0fc2390eed586618f74540e62d7303a56e7bc7cf7f1517c3",
+    "ucsf_pdgm_v5_patient_splits_v1_sha256": "5a2b0fc796914caea17de1a3d91a3f9b927e84f86d084ae6ded5af32a856b72c"
   },
   "title": "Architectural Baseline Comparison \u2014 MONAI 1.6.2 SegResNet 3D"
 }

@@ -1,10 +1,14 @@
 {
-  "generated_at_utc": "2026-12-17T07:06:07.042497+00:00",
-  "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
-  "ucsf_pdgm_cohort_exclusions": {
-    "total_rows": 501,
-    "included_adult_idh_wt_gbm": 368,
-    "excluded_total": 133,
+  "generated_at_utc": "2026-12-17T08:26:22.580405+00:00",
+  "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
+  "ucsf_pdgm_cohort_accounting": {
+    "total_unique_subjects": 495,
+    "total_mri_examinations": 501,
+    "unique_eligible_adult_idh_wt_gbm_patients": 368,
+    "excluded_unique_patients": 127,
+    "excluded_followup_examinations": 6,
+    "total_excluded_examinations": 133,
+    "repeated_examinations_subjects_count": 6,
     "exclusion_reasons": {
       "FOLLOWUP_SCAN": 6,
       "NON_GBM_DIAGNOSIS": 127
@@ -14,7 +18,8 @@
     "total_patients": 264,
     "dose_inspection_ready": 194,
     "rt_reopt_ready_at_intake": 0,
-    "explanation": "RT re-optimization requires verified planning CT + OAR RTSTRUCT + rigid MRI-CT fusion + calibrated Candidate BTV; never fabricated or silently imputed."
+    "clinical_plan_reconstruction_ready": 0,
+    "explanation": "194 dose_inspection_ready cases are NOT automatically rt_reopt_ready; RT re-optimization requires verified planning CT + OAR RTSTRUCT + rigid MRI-CT fusion + calibrated Candidate BTV."
   },
   "e04b_synthetic_oar_violation_verification": {
     "scenario": "Brainstem-abutting synthetic BTV stress-test",

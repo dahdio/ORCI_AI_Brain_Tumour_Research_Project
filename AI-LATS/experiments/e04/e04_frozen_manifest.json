@@ -10,7 +10,9 @@
     3.0
   ],
   "e04a_cfb_gbm_counts": {
+    "clinical_plan_reconstruction_ready": 0,
     "dose_inspection_ready": 194,
+    "note": "194 dose_inspection_ready cases are NOT automatically rt_reopt_ready; each case requires CT + target + OAR RTSTRUCT + verified MRI-CT fusion + Candidate BTV.",
     "rt_reopt_ready": 0,
     "total_patients": 264
   },
@@ -25,13 +27,14 @@
     "Entity 2: matrad_conventional_plan_a (60 Gy / 30 fx)",
     "Entity 3: matrad_adc_sib_plan_b (PTV 60 Gy + Candidate BTV 70 Gy SIB)"
   ],
-  "execution_status": "verified_5tier_ready_for_colab_cpu_batch",
   "experiment_code": "E04a / E04b",
-  "frozen_at_utc": "2026-12-17T07:06:07.042497+00:00",
-  "git_commit": "974d5bc9e0cb134ecddc5c7bf67f9286dba92d57",
+  "frozen_at_utc": "2026-12-17T08:26:22.580405+00:00",
+  "git_commit": "a3bf137fae181d65a7a88948b02d77d0b2de25ec",
+  "platform_status": "implemented_and_verified",
   "radiobiology": {
     "ntcp": "Validated QUANTEC LKB only (Brainstem/Chiasm/OpticNerves); unvalidated deferred to Future Extension",
     "tcp": "Paired LQ+Poisson with Low/Central/High literature sensitivity bounds"
   },
+  "scientific_execution_status": "pending_brain_ct_gate_and_eligible_cfb_gbm_runs",
   "title": "In-Silico 3-Entity Radiotherapy Optimization (matRad v3.2.3 + GNU Octave 8.4) & Sensitivity-Bounded TCP/NTCP"
 }
