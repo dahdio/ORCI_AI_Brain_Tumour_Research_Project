@@ -1,0 +1,12 @@
+{
+  "v2_split_manifest_sha256": "f16da43aec864bf69332239bba35b83ec371701e4be1fc59378f7c6be2a55302",
+  "source_mirror": "MedOtter/UCSF-PDGM",
+  "cv294_staged_patients": 294,
+  "cv294_total_gb": 3.685,
+  "test74_locked_staged_patients": 74,
+  "test74_images_gb": 0.922,
+  "test74_labels_mb": 4.731,
+  "physical_isolation_verified": true,
+  "qc_failures_count": 0,
+  "qc_failures": []
+}
