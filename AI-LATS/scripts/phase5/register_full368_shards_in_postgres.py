@@ -33,7 +33,11 @@ def upsert_global_artifact(
     external_file_id: str | None = None,
 ) -> Artifact:
     art = session.scalar(
-        select(Artifact).where(Artifact.scope == "global", Artifact.storage_key == storage_key)
+        select(Artifact).where(
+            Artifact.scope == "global",
+            Artifact.storage_provider == storage_provider,
+            Artifact.storage_key == storage_key,
+        )
     )
     if art is None:
         art = Artifact(
@@ -51,10 +55,6 @@ def upsert_global_artifact(
             metadata_jsonb=metadata,
         )
         session.add(art)
-    else:
-        if external_file_id and not art.external_file_id:
-            art.external_file_id = external_file_id
-        art.storage_provider = storage_provider
     session.flush()
     return art
 
@@ -75,7 +75,7 @@ def main() -> None:
     audit = json.loads(audit_p.read_text(encoding="utf-8"))
     gdrive_ids: dict[str, str] = {}
     if gdrive_map_p.is_file():
-        gdrive_ids = json.loads(gdrive_map_p.read_text(encoding="utf-8")).get("files", {})
+        gdrive_ids = json.loads(gdrive_map_p.read_text(encoding="utf-8-sig")).get("files", {})
 
     assert cv_m["total_patients"] == 294 and test_m["total_patients"] == 74
     assert cv_m["held_out_test74_excluded"] is True and test_m["do_not_mount_during_training"] is True

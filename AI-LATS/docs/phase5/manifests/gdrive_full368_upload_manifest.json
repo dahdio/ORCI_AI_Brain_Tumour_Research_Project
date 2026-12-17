@@ -1,0 +1,21 @@
+{
+  "files": {
+    "AI-LATS/nnunet/held_out_test74_LOCKED/Dataset501_Glioma_test74_images_LOCKED_part001of002.tar": "1PXG1tKifNIRwwEPg3AQeJm6Ij1sN2QFF",
+    "AI-LATS/nnunet/datasets_cv294/Dataset501_Glioma_cv294_part003of008.tar": "1Mj_BVFvvVldSpVWy0AcOZw_tjCxBGHde",
+    "AI-LATS/nnunet/datasets_cv294/Dataset501_Glioma_cv294_part001of008.tar": "1x3DkMWYdd5uXEb3yEqPj1P5EVrsVGeSQ",
+    "AI-LATS/nnunet/datasets_cv294/Dataset501_Glioma_cv294_part002of008.tar": "1salkDYGve307zWjN25nwtrsEPGeZAOeZ",
+    "AI-LATS/nnunet/datasets_cv294/Dataset501_Glioma_cv294_part006of008.tar": "1AnPnVgV1T88C0bCiSq_lb-Dzi9M-ENNO",
+    "AI-LATS/nnunet/held_out_test74_LOCKED/Dataset501_Glioma_test74_labels_LOCKED_part002of002.tar": "1upsRImduuVFGrcm84d_daDeNyVj8I5AE",
+    "AI-LATS/nnunet/held_out_test74_LOCKED/Dataset501_Glioma_test74_LOCKED_manifest.json": "1NrXyqzKxGwW_rjaRAEz_87OV9rTPk-Us",
+    "AI-LATS/nnunet/held_out_test74_LOCKED/Dataset501_Glioma_test74_images_LOCKED_part002of002.tar": "1SDamU8DpQKo81Shv-2lZTao9Pz_4_3mJ",
+    "AI-LATS/nnunet/datasets_cv294/Dataset501_Glioma_cv294_part004of008.tar": "1YIINVzTlAu7dUGy4FNSxTBUkwUVEVMmQ",
+    "AI-LATS/nnunet/datasets_cv294/Dataset501_Glioma_cv294_tar_manifest.json": "1Xts2CnJVKKKJm7Xg6o1Ed7Ro_9dKwj6L",
+    "AI-LATS/nnunet/datasets_cv294/nnunet_splits_final_cv294_v2.json": "1v8YPDZ4kf6n2bnuqtc7TUogXVbjIfzAC",
+    "AI-LATS/nnunet/datasets_cv294/Dataset501_Glioma_cv294_part007of008.tar": "1y2C0uB_i6jANPQXaQJyiSUpFnnyvHaB8",
+    "AI-LATS/nnunet/datasets_cv294/Dataset501_Glioma_cv294_part005of008.tar": "1jQS0jrTtUklDW58QiVM0oCnZn5uhYHfs",
+    "AI-LATS/nnunet/held_out_test74_LOCKED/Dataset501_Glioma_test74_labels_LOCKED_part001of002.tar": "1BajtOaCRq_ps676N-90-TzXfI8nykXEe",
+    "AI-LATS/nnunet/datasets_cv294/Dataset501_Glioma_cv294_part008of008.tar": "1QfVum-KI4l6a-wO20htqikn5po_t4j6O"
+  },
+  "held_out_test74_LOCKED_folder_id": "1azq8CA7tfMh3KBjzXZxSPJUbFP35Qgt9",
+  "datasets_cv294_folder_id": "1vm28Qp-_pvdtyj30wkIX-bhD4Tx5bXHN"
+}
