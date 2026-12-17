@@ -105,8 +105,13 @@ function summary = run_ailats_e04_plan_pair(input_mat_path, output_dir, matrad_r
   cst_a = attach_objectives(cst_base, false);
   res_a = matRad_fluenceOptimization(dij, cst_a, pln);
   plan_a_sec = toc(t_a);
-  physicalDose = double(res_a.physicalDose);
-  save('-v7', fullfile(output_dir, 'plan_a_dose.mat'), 'physicalDose');
+  % matRad v3.2.3 res.physicalDose is Gy PER FRACTION; scale by numOfFractions for total course physical Gy
+  numOfFractions = double(pln.numOfFractions);
+  physicalDosePerFraction = double(res_a.physicalDose);
+  physicalDose = physicalDosePerFraction * numOfFractions;
+  save('-v7', fullfile(output_dir, 'plan_a_dose.mat'), 'physicalDose', 'physicalDosePerFraction', 'numOfFractions');
+  plan_a_max_per_fx = max(physicalDosePerFraction(:));
+  plan_a_max_total_gy = max(physicalDose(:));
 
   % 5. Optimize Entity 3 — Plan B (ADC-Guided Candidate BTV SIB)
   fprintf('[AI-LATS] Optimizing Plan B (ADC-Guided SIB: PTV %.1f Gy + BTV %.1f Gy / %d fx)...\n', ...
@@ -115,8 +120,11 @@ function summary = run_ailats_e04_plan_pair(input_mat_path, output_dir, matrad_r
   cst_b = attach_objectives(cst_base, true);
   res_b = matRad_fluenceOptimization(dij, cst_b, pln);
   plan_b_sec = toc(t_b);
-  physicalDose = double(res_b.physicalDose);
-  save('-v7', fullfile(output_dir, 'plan_b_dose.mat'), 'physicalDose');
+  physicalDosePerFraction = double(res_b.physicalDose);
+  physicalDose = physicalDosePerFraction * numOfFractions;
+  save('-v7', fullfile(output_dir, 'plan_b_dose.mat'), 'physicalDose', 'physicalDosePerFraction', 'numOfFractions');
+  plan_b_max_per_fx = max(physicalDosePerFraction(:));
+  plan_b_max_total_gy = max(physicalDose(:));
 
   total_sec = toc(t_total);
   summary = struct();
@@ -126,6 +134,8 @@ function summary = run_ailats_e04_plan_pair(input_mat_path, output_dir, matrad_r
   summary.engine_version = 'v3.2.3';
   summary.octave_version = version();
   summary.dose_grid_mm = dg;
+  summary.num_fractions = numOfFractions;
+  summary.dose_unit = 'total_course_Gy';
   summary.dij_seconds = dij_sec;
   summary.plan_a_seconds = plan_a_sec;
   summary.plan_b_seconds = plan_b_sec;
@@ -134,18 +144,20 @@ function summary = run_ailats_e04_plan_pair(input_mat_path, output_dir, matrad_r
   summary.dij_rows = size(dij.physicalDose{1}, 1);
   summary.dij_cols = size(dij.physicalDose{1}, 2);
   summary.octave_int32_safe = (numel(ct.cube{1}) < 2147483647) && (summary.dij_nnz < 2147483647);
-  summary.plan_a_max_gy = max(res_a.physicalDose(:));
-  summary.plan_b_max_gy = max(res_b.physicalDose(:));
+  summary.plan_a_max_gy_per_fx = plan_a_max_per_fx;
+  summary.plan_a_max_gy = plan_a_max_total_gy;
+  summary.plan_b_max_gy_per_fx = plan_b_max_per_fx;
+  summary.plan_b_max_gy = plan_b_max_total_gy;
   summary.simulation_disclaimer = 'IN_SILICO_RESEARCH_SIMULATION_NOT_FOR_CLINICAL_TREATMENT';
 
   fid = fopen(fullfile(output_dir, 'e04_run_summary.json'), 'w');
   try
     fprintf(fid, '%s\n', jsonencode(summary));
   catch
-    fprintf(fid, '{"case_code":"%s","engine":"matRad v3.2.3","dij_seconds":%.3f,"plan_a_seconds":%.3f,"plan_b_seconds":%.3f,"total_seconds":%.3f,"dij_nnz":%d,"plan_a_max_gy":%.4f,"plan_b_max_gy":%.4f}\n', ...
-            cfg.case_code, dij_sec, plan_a_sec, plan_b_sec, total_sec, summary.dij_nnz, summary.plan_a_max_gy, summary.plan_b_max_gy);
+    fprintf(fid, '{"case_code":"%s","engine":"matRad v3.2.3","dose_unit":"total_course_Gy","dij_seconds":%.3f,"plan_a_seconds":%.3f,"plan_b_seconds":%.3f,"total_seconds":%.3f,"dij_nnz":%d,"plan_a_max_gy":%.4f,"plan_b_max_gy":%.4f}\n', ...
+            cfg.case_code, dij_sec, plan_a_sec, plan_b_sec, total_sec, summary.dij_nnz, plan_a_max_total_gy, plan_b_max_total_gy);
   end
   fclose(fid);
-  fprintf('[AI-LATS] Paired E04 optimization complete in %.2f s (Dij nnz=%d, Plan A max=%.2f Gy, Plan B max=%.2f Gy)\n', ...
-          total_sec, summary.dij_nnz, summary.plan_a_max_gy, summary.plan_b_max_gy);
+  fprintf('[AI-LATS] Paired E04 optimization complete in %.2f s (Dij nnz=%d, Plan A max=%.2f Gy total, Plan B max=%.2f Gy total)\n', ...
+          total_sec, summary.dij_nnz, plan_a_max_total_gy, plan_b_max_total_gy);
 end

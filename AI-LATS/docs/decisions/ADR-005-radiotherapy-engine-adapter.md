@@ -1,7 +1,7 @@
 # ADR-005: Isolated `matRad v3.2.3` Radiotherapy Adapter on GNU Octave (Colab CPU) with MATLAB Fallback
 
-- **Status:** Accepted (Rev 2.1.1 Baseline — Pending Phase 1 TG119 Verification)
-- **Date:** 16 December 2026
+- **Status:** Accepted & Verified — **Gate 1 (Phase 1 TG119) & Gate 2 (Phase 7 Real Cranial CT `HEAD_AND_NECK.mat` 3.0 mm) PASSED on Colab CPU (`GNU Octave 8.4.0 + matRad v3.2.3 + IPOPT 3.14.17`) — No MATLAB License Required**
+- **Date:** 16 December 2026 (Gate 2 Verified: 17 December 2026 — see [`phase7_brain_ct_gate_report.md`](../phase7/phase7_brain_ct_gate_report.md))
 - **Deciders:** AI-LATS Research & Engineering Team
 
 ## Context
