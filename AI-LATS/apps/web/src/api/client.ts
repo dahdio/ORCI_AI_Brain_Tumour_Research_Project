@@ -4,8 +4,10 @@ import type {
   CaseAdcHabitatResponse,
   CaseBtvResponse,
   CaseDetailResponse,
+  CaseRtStudiesResponse,
   CaseSegmentationItem,
   DashboardSummaryResponse,
+  E04BrainPhantomDemoResponse,
   ExperimentEvalSummary,
   HealthResponse,
   JobRead,
@@ -13,6 +15,7 @@ import type {
   PaginatedWorklistResponse,
   PhantomE03DemoResponse,
   PhantomInfoResponse,
+  RtTracksSummaryResponse,
 } from "../types/api.generated";
 
 const API_BASE = "/api/v1";
@@ -140,4 +143,12 @@ export const apiClient = {
       qs.set("min_component_cm3", String(params.min_component_cm3));
     return fetchJson<PhantomE03DemoResponse>(`/phantoms/asymmetric/e03-demo?${qs.toString()}`);
   },
+
+  getCaseRtStudies: (caseId: string) =>
+    fetchJson<CaseRtStudiesResponse>(`/cases/${caseId}/rt-studies`),
+
+  getRtTracks: () => fetchJson<RtTracksSummaryResponse>("/radiotherapy/tracks"),
+
+  getE04BrainPhantomDemo: () =>
+    fetchJson<E04BrainPhantomDemoResponse>("/radiotherapy/demo/e04-brain-phantom"),
 };

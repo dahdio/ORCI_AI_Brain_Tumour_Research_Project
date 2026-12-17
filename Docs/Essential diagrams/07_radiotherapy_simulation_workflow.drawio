@@ -1,0 +1,116 @@
+<mxfile host="app.diagrams.net" modified="2026-12-17T09:42:00.000Z" agent="AI-LATS Phase 7 Builder" version="24.7.17" type="device">
+  <diagram id="diag07-rt-simulation" name="07 - Radiotherapy Simulation Workflow (E04)">
+    <mxGraphModel dx="1520" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title" value="Diagram 07 — AI-LATS In-Silico Radiotherapy Simulation Workflow (Experiment E04: matRad v3.2.3 + GNU Octave 8.4)&#xa;IN-SILICO RESEARCH SIMULATION ONLY — NOT FOR CLINICAL TREATMENT DELIVERY • Strict 3-Entity Separation &amp; Paired Fairness Controls" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#1E293B;fontColor=#F8FAFC;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1620" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 1: Planning Inputs & MRI-CT Fusion -->
+        <mxCell id="in_plan" value="1. Compatible Planning Inputs &amp; MRI→CT Fusion&#xa;• Planning CT (HU→Relative Electron Density HLUT)&#xa;• Anatomical Structures (BODY, PTV, Brainstem,&#xa;  Optic Chiasm, Optic Nerves L/R)&#xa;• Rigid 3D MRI→CT Transform (.tfm provenance)&#xa;• Candidate Low-ADC BTV resampled strictly via&#xa;  Nearest-Neighbour to CT grid&#xa;• Machine / 9-Beam Photon Model (3 mm baseline)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="108" width="380" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- Hard Input Gate -->
+        <mxCell id="gate_rt" value="2. Hard RT Eligibility &amp; Preflight Gate&#xa;• Planning CT + OARs + BTV aligned?&#xa;• Cropped CT preserves 100% BODY + 20 mm margin?&#xa;• Octave 32-bit index &amp; Colab RAM preflight OK?&#xa;• cloud_export_allowed == TRUE?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontColor=#78350F;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="102" width="360" height="155" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gate_reject" value="BLOCKED / REJECTED (HTTP 403 / QC)&#xa;• ADC volume alone CANNOT supply CT HU/ED&#xa;  for physical radiotherapy dose calculation&#xa;• Missing CT, OARs, or failed 32-bit preflight&#xa;• Institutional restricted datasets blocked&#xa;  from cloud Colab export (ADR-002)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;fontColor=#7F1D1D;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="110" width="340" height="138" as="geometry" />
+        </mxCell>
+
+        <!-- Independent 3D Slicer + SlicerRT Verification Branch -->
+        <mxCell id="slicer_qc" value="Independent Geometric Cross-Check&#xa;3D Slicer + SlicerRT (3-Plane LPS)&#xa;• Python DICOM RTSTRUCT Export (.dcm)&#xa;• Verify Planning CT + BTV + OARs +&#xa;  matRad Physical Dose (Gy) alignment&#xa;• Updates dose_results.slicerrt_cross_checked" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="110" width="380" height="138" as="geometry" />
+        </mxCell>
+
+        <!-- Entity 1: Retrospective Clinical RTDOSE Reference (Separate Lane) -->
+        <mxCell id="entity1" value="Entity 1 — Clinical RTDOSE Reference (Retrospective Only)&#xa;• Original delivered clinical DICOM RTDOSE (CFB-GBM)&#xa;• Alignment check &amp; descriptive coverage of Candidate BTV&#xa;• STRICTLY SEPARATED — NEVER substituted for matRad Plan A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="295" width="460" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- Python-to-matRad Adapter & Colab Manifest Exchange -->
+        <mxCell id="adapter" value="3. Validated Python→.mat Adapter &amp; Signed Colab Manifest Bridge (ADR-005)&#xa;• Build matRad v3.2.3 .mat (ct [Y,X,Z] + cst 1-based Fortran indices) + SHA-256&#xa;• Export HMAC-signed job_manifest.json → Google Drive → Colab CPU (/content/work/)&#xa;• GNU Octave 8.4 validate_ailats_mat.m verifies dims/bounds vs native matRad schema" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#166534;fontColor=#14532D;fontSize=11;align=left;spacingLeft=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="540" y="295" width="680" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- Separate E04b Optional OAR Stress Track -->
+        <mxCell id="e04b_lane" value="E04b Optional OAR Stress-Test Track (Burdenko)&#xa;• Strictly separated in PostgreSQL &amp; thesis tables&#xa;• Uses LABELLED synthetic BTV (never ADC-derived)&#xa;• Tests Brainstem / Chiasm / Optic Nerve constraints&#xa;  &amp; honest infeasible_oar_violation reporting" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;fontColor=#7F1D1D;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="295" width="380" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- Core Two-Branch matRad v3.2.3 In-Silico Comparison (Entities 2 & 3) -->
+        <mxCell id="grp_matrad" value="4. Isolated matRad v3.2.3 In-Silico Fluence Optimization (Shared Photon Dij, 3 mm Baseline, Identical Machine/Beams/OAR Limits/IPOPT Budget)" style="swimlane;startSize=30;fillColor=#FFFBEB;strokeColor=#B45309;fontColor=#78350F;fontSize=12;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="1610" height="205" as="geometry" />
+        </mxCell>
+
+        <mxCell id="plan_a" value="Entity 2 — Plan A: Conventional Reference (matrad_conventional_plan_a)&#xa;• Fresh uniform anatomical PTV prescription (60 Gy / 30 fx)&#xa;• Candidate BTV set to IGNORED (no boost objective)&#xa;• Hard QUANTEC-aligned OAR constraints:&#xa;  Brainstem ≤ 54 Gy · Chiasm ≤ 54 Gy · Optic Nerves ≤ 54 Gy&#xa;• Output: plan_a_dose.mat → physical_dose_gy.nii.gz (SHA-256)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1E40AF;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="grp_matrad">
+          <mxGeometry x="25" y="48" width="540" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fairness_lock" value="PAIRED FAIRNESS&#xa;INVARIANT LOCK&#xa;• Identical CT &amp; HLUT&#xa;• Identical 9-Beam Dij&#xa;• Identical 3 mm Grid&#xa;• Identical OAR Limits&#xa;• Identical IPOPT Budget&#xa;Δ = BTV Boost ONLY" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontColor=#78350F;fontSize=10;fontStyle=1;align=center;" vertex="1" parent="grp_matrad">
+          <mxGeometry x="615" y="48" width="380" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="plan_b" value="Entity 3 — Plan B: ADC-Guided SIB (matrad_adc_sib_plan_b)&#xa;• Identical anatomical PTV base prescription (60 Gy / 30 fx)&#xa;• ADDS ONLY experimental Candidate Low-ADC BTV SIB boost (70 Gy)&#xa;• Identical hard OAR constraints (≤ 54 Gy); reports&#xa;  feasible / limited / infeasible_oar_violation honestly&#xa;• Output: plan_b_dose.mat → physical_dose_gy.nii.gz (SHA-256)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B45309;fontColor=#78350F;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="grp_matrad">
+          <mxGeometry x="1045" y="48" width="540" height="135" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 5: Plan Comparison & Evaluation Handoff -->
+        <mxCell id="s5_compare" value="5. Signed Result Manifest Import &amp; Comparative Evaluation (Feeds Diagram 08 / Phase 8)&#xa;• Verify HMAC signature &amp; physical dose (Gy) SHA-256 → Import to PostgreSQL 19 (rt_studies, rt_plans, dose_results, evaluation_results)&#xa;• Compare Cumulative DVH · PTV/BTV D98/D95/V95% · OAR Dmax/D0.03cc compliance · Feasibility status · Model-Estimated TCP (Phase 8, parameterized)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#6B21A8;fontColor=#581C87;fontSize=11;align=left;spacingLeft=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="685" width="1610" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- PostgreSQL & Storage Footer -->
+        <mxCell id="s6_db" value="PostgreSQL 19 Provenance &amp; Stale-Plan Integrity (ADR-002 / ADR-003)&#xa;rt_studies (track='e04a_matched' | 'e04b_synthetic_stress')  •  rt_plans (is_stale auto-flagged on BTV change)  •  dose_results (slicerrt_cross_checked)  •  artifact_lineage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#1E293B;fontSize=11;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="815" width="1610" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend" value="Colour Convention:  Blue = CT/Fusion &amp; Plan A  |  Green = matRad Adapter &amp; Colab Bridge  |  Amber = Gate, Plan B SIB &amp; Fairness Lock  |  Purple = SlicerRT &amp; DVH Evaluation  |  Grey = Clinical Reference &amp; Postgres  |  Red = Blocked / E04b OAR Violation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="900" width="1610" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="in_plan" target="gate_rt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="FAIL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B91C1C;strokeWidth=2;endArrow=classic;fontColor=#B91C1C;fontStyle=1;" edge="1" parent="1" source="gate_rt" target="gate_reject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="PASS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#166534;strokeWidth=2;endArrow=classic;fontColor=#166534;fontStyle=1;" edge="1" parent="1" source="gate_rt" target="adapter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#475569;strokeWidth=2;dashed=1;endArrow=classic;" edge="1" parent="1" source="in_plan" target="entity1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#6B21A8;strokeWidth=2;dashed=1;endArrow=classic;" edge="1" parent="1" source="adapter" target="slicer_qc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1E40AF;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="adapter" target="plan_a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B45309;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="adapter" target="plan_b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#B91C1C;strokeWidth=2;dashed=1;endArrow=classic;" edge="1" parent="1" source="e04b_lane" target="plan_b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#6B21A8;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="grp_matrad" target="s5_compare">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#475569;strokeWidth=2;dashed=1;endArrow=classic;" edge="1" parent="1" source="entity1" target="s5_compare">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#475569;strokeWidth=2;dashed=1;endArrow=classic;" edge="1" parent="1" source="s5_compare" target="s6_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

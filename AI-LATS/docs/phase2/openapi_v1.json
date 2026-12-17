@@ -783,6 +783,686 @@
         }
       }
     },
+    "/api/v1/cases/{case_id}/adc-analyses": {
+      "get": {
+        "tags": [
+          "adc_btv"
+        ],
+        "summary": "Get Case Adc Analyses",
+        "operationId": "get_case_adc_analyses_api_v1_cases__case_id__adc_analyses_get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseAdcHabitatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/adc-analyses/run": {
+      "post": {
+        "tags": [
+          "adc_btv"
+        ],
+        "summary": "Run Case Adc Habitat And Btv",
+        "operationId": "run_case_adc_habitat_and_btv_api_v1_cases__case_id__adc_analyses_run_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunAdcBtvRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Run Case Adc Habitat And Btv Api V1 Cases  Case Id  Adc Analyses Run Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/adc-analyses/export.csv": {
+      "get": {
+        "tags": [
+          "adc_btv"
+        ],
+        "summary": "Export Case Adc Csv",
+        "operationId": "export_case_adc_csv_api_v1_cases__case_id__adc_analyses_export_csv_get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/btvs": {
+      "get": {
+        "tags": [
+          "adc_btv"
+        ],
+        "summary": "Get Case Btvs",
+        "operationId": "get_case_btvs_api_v1_cases__case_id__btvs_get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseBtvResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/btvs/{btv_id}/meshes": {
+      "get": {
+        "tags": [
+          "adc_btv"
+        ],
+        "summary": "Get Case Btv Meshes",
+        "operationId": "get_case_btv_meshes_api_v1_cases__case_id__btvs__btv_id__meshes_get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "btv_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Btv Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Case Btv Meshes Api V1 Cases  Case Id  Btvs  Btv Id  Meshes Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/phantoms/asymmetric/e03-demo": {
+      "get": {
+        "tags": [
+          "adc_btv"
+        ],
+        "summary": "Get Asymmetric Phantom E03 Demo",
+        "description": "Live calibrated E03 Dual-Habitat + Candidate BTV + VTK.js 3D mesh demo on Asymmetric Phantom.",
+        "operationId": "get_asymmetric_phantom_e03_demo_api_v1_phantoms_asymmetric_e03_demo_get",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "whole_tumour",
+                "tumour_core",
+                "enhancing_tumour",
+                "necrosis_excluded_core"
+              ],
+              "type": "string",
+              "default": "whole_tumour",
+              "title": "Domain"
+            }
+          },
+          {
+            "name": "btv_method",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "Q25",
+                "Q20",
+                "Q10",
+                "KMEANS_H1"
+              ],
+              "type": "string",
+              "default": "Q25",
+              "title": "Btv Method"
+            }
+          },
+          {
+            "name": "min_component_cm3",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 0.05,
+              "title": "Min Component Cm3"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhantomE03DemoResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/rt-studies": {
+      "get": {
+        "tags": [
+          "radiotherapy"
+        ],
+        "summary": "Get Case Rt Studies",
+        "operationId": "get_case_rt_studies_api_v1_cases__case_id__rt_studies_get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseRtStudiesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/rt-studies/export-manifest": {
+      "post": {
+        "tags": [
+          "radiotherapy"
+        ],
+        "summary": "Gate Case Rt Manifest Export",
+        "description": "Server-side eligibility & dataset cloud-export gate before generating Colab matRad manifests.",
+        "operationId": "gate_case_rt_manifest_export_api_v1_cases__case_id__rt_studies_export_manifest_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportRtManifestRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Gate Case Rt Manifest Export Api V1 Cases  Case Id  Rt Studies Export Manifest Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/radiotherapy/tracks": {
+      "get": {
+        "tags": [
+          "radiotherapy"
+        ],
+        "summary": "Get Radiotherapy Tracks Summary",
+        "description": "Strictly separated E04a (matched CFB-GBM) vs E04b (Burdenko synthetic OAR stress-test) summary.",
+        "operationId": "get_radiotherapy_tracks_summary_api_v1_radiotherapy_tracks_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RtTracksSummaryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/radiotherapy/demo/e04-brain-phantom": {
+      "get": {
+        "tags": [
+          "radiotherapy"
+        ],
+        "summary": "Get E04 Brain Phantom Demo",
+        "description": "Interactive In-Silico 3-Entity E04a + E04b OAR Stress-Test Verification Phantom Demo.",
+        "operationId": "get_e04_brain_phantom_demo_api_v1_radiotherapy_demo_e04_brain_phantom_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/E04BrainPhantomDemoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models": {
+      "get": {
+        "tags": [
+          "segmentation"
+        ],
+        "summary": "List Model Versions",
+        "operationId": "list_model_versions_api_v1_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ModelVersionItem"
+                  },
+                  "type": "array",
+                  "title": "Response List Model Versions Api V1 Models Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/experiments": {
+      "get": {
+        "tags": [
+          "segmentation"
+        ],
+        "summary": "List Experiments",
+        "operationId": "list_experiments_api_v1_experiments_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ExperimentEvalSummary"
+                  },
+                  "type": "array",
+                  "title": "Response List Experiments Api V1 Experiments Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/segmentations": {
+      "get": {
+        "tags": [
+          "segmentation"
+        ],
+        "summary": "List Case Segmentations",
+        "operationId": "list_case_segmentations_api_v1_cases__case_id__segmentations_get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CaseSegmentationItem"
+                  },
+                  "title": "Response List Case Segmentations Api V1 Cases  Case Id  Segmentations Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/segmentations/{segmentation_id}/review": {
+      "post": {
+        "tags": [
+          "segmentation"
+        ],
+        "summary": "Review Case Segmentation",
+        "operationId": "review_case_segmentation_api_v1_cases__case_id__segmentations__segmentation_id__review_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "segmentation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Segmentation Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentationReviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseSegmentationItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/segmentations/{segmentation_id}/create-edited-version": {
+      "post": {
+        "tags": [
+          "segmentation"
+        ],
+        "summary": "Create Edited Segmentation Version",
+        "description": "Create a new versioned `expert_edited` Segmentation pointing to its immutable parent.",
+        "operationId": "create_edited_segmentation_version_api_v1_cases__case_id__segmentations__segmentation_id__create_edited_version_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "segmentation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Segmentation Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentationEditVersionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseSegmentationItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/dashboard/summary": {
       "get": {
         "tags": [
@@ -1093,543 +1773,6 @@
             "content": {
               "application/json": {
                 "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/models": {
-      "get": {
-        "tags": [
-          "segmentation"
-        ],
-        "summary": "List Model Versions",
-        "operationId": "list_model_versions_api_v1_models_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/ModelVersionItem"
-                  },
-                  "type": "array",
-                  "title": "Response List Model Versions Api V1 Models Get"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/experiments": {
-      "get": {
-        "tags": [
-          "segmentation"
-        ],
-        "summary": "List Experiments",
-        "operationId": "list_experiments_api_v1_experiments_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/ExperimentEvalSummary"
-                  },
-                  "type": "array",
-                  "title": "Response List Experiments Api V1 Experiments Get"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/cases/{case_id}/segmentations": {
-      "get": {
-        "tags": [
-          "segmentation"
-        ],
-        "summary": "List Case Segmentations",
-        "operationId": "list_case_segmentations_api_v1_cases__case_id__segmentations_get",
-        "parameters": [
-          {
-            "name": "case_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Case Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/CaseSegmentationItem"
-                  },
-                  "title": "Response List Case Segmentations Api V1 Cases  Case Id  Segmentations Get"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/cases/{case_id}/segmentations/{segmentation_id}/review": {
-      "post": {
-        "tags": [
-          "segmentation"
-        ],
-        "summary": "Review Case Segmentation",
-        "operationId": "review_case_segmentation_api_v1_cases__case_id__segmentations__segmentation_id__review_post",
-        "parameters": [
-          {
-            "name": "case_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Case Id"
-            }
-          },
-          {
-            "name": "segmentation_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Segmentation Id"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SegmentationReviewRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CaseSegmentationItem"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/cases/{case_id}/segmentations/{segmentation_id}/create-edited-version": {
-      "post": {
-        "tags": [
-          "segmentation"
-        ],
-        "summary": "Create Edited Segmentation Version",
-        "description": "Create a new versioned `expert_edited` Segmentation pointing to its immutable parent.",
-        "operationId": "create_edited_segmentation_version_api_v1_cases__case_id__segmentations__segmentation_id__create_edited_version_post",
-        "parameters": [
-          {
-            "name": "case_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Case Id"
-            }
-          },
-          {
-            "name": "segmentation_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Segmentation Id"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SegmentationEditVersionRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CaseSegmentationItem"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/cases/{case_id}/adc-analyses": {
-      "get": {
-        "tags": [
-          "adc_btv"
-        ],
-        "summary": "Get Case Adc Analyses",
-        "operationId": "get_case_adc_analyses_api_v1_cases__case_id__adc_analyses_get",
-        "parameters": [
-          {
-            "name": "case_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Case Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CaseAdcHabitatResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/cases/{case_id}/adc-analyses/run": {
-      "post": {
-        "tags": [
-          "adc_btv"
-        ],
-        "summary": "Run Case Adc Habitat And Btv",
-        "operationId": "run_case_adc_habitat_and_btv_api_v1_cases__case_id__adc_analyses_run_post",
-        "parameters": [
-          {
-            "name": "case_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Case Id"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RunAdcBtvRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Run Case Adc Habitat And Btv Api V1 Cases  Case Id  Adc Analyses Run Post"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/cases/{case_id}/adc-analyses/export.csv": {
-      "get": {
-        "tags": [
-          "adc_btv"
-        ],
-        "summary": "Export Case Adc Csv",
-        "operationId": "export_case_adc_csv_api_v1_cases__case_id__adc_analyses_export_csv_get",
-        "parameters": [
-          {
-            "name": "case_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Case Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/cases/{case_id}/btvs": {
-      "get": {
-        "tags": [
-          "adc_btv"
-        ],
-        "summary": "Get Case Btvs",
-        "operationId": "get_case_btvs_api_v1_cases__case_id__btvs_get",
-        "parameters": [
-          {
-            "name": "case_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Case Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CaseBtvResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/cases/{case_id}/btvs/{btv_id}/meshes": {
-      "get": {
-        "tags": [
-          "adc_btv"
-        ],
-        "summary": "Get Case Btv Meshes",
-        "operationId": "get_case_btv_meshes_api_v1_cases__case_id__btvs__btv_id__meshes_get",
-        "parameters": [
-          {
-            "name": "case_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Case Id"
-            }
-          },
-          {
-            "name": "btv_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Btv Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Get Case Btv Meshes Api V1 Cases  Case Id  Btvs  Btv Id  Meshes Get"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/phantoms/asymmetric/e03-demo": {
-      "get": {
-        "tags": [
-          "adc_btv"
-        ],
-        "summary": "Get Asymmetric Phantom E03 Demo",
-        "description": "Live calibrated E03 Dual-Habitat + Candidate BTV + VTK.js 3D mesh demo on Asymmetric Phantom.",
-        "operationId": "get_asymmetric_phantom_e03_demo_api_v1_phantoms_asymmetric_e03_demo_get",
-        "parameters": [
-          {
-            "name": "domain",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "enum": [
-                "whole_tumour",
-                "tumour_core",
-                "enhancing_tumour",
-                "necrosis_excluded_core"
-              ],
-              "type": "string",
-              "default": "whole_tumour",
-              "title": "Domain"
-            }
-          },
-          {
-            "name": "btv_method",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "enum": [
-                "Q25",
-                "Q20",
-                "Q10",
-                "KMEANS_H1"
-              ],
-              "type": "string",
-              "default": "Q25",
-              "title": "Btv Method"
-            }
-          },
-          {
-            "name": "min_component_cm3",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "number",
-              "default": 0.05,
-              "title": "Min Component Cm3"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PhantomE03DemoResponse"
-                }
               }
             }
           },
@@ -2253,6 +2396,63 @@
           "created_at"
         ],
         "title": "CaseRead"
+      },
+      "CaseRtStudiesResponse": {
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Case Id"
+          },
+          "case_code": {
+            "type": "string",
+            "title": "Case Code"
+          },
+          "dose_inspection_ready": {
+            "type": "boolean",
+            "title": "Dose Inspection Ready"
+          },
+          "rt_reopt_ready": {
+            "type": "boolean",
+            "title": "Rt Reopt Ready"
+          },
+          "clinical_plan_reconstruction_ready": {
+            "type": "boolean",
+            "title": "Clinical Plan Reconstruction Ready"
+          },
+          "simulation_disclaimer": {
+            "type": "string",
+            "title": "Simulation Disclaimer"
+          },
+          "studies": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Studies"
+          },
+          "plans": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Plans"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "case_code",
+          "dose_inspection_ready",
+          "rt_reopt_ready",
+          "clinical_plan_reconstruction_ready",
+          "simulation_disclaimer",
+          "studies",
+          "plans"
+        ],
+        "title": "CaseRtStudiesResponse"
       },
       "CaseSegmentationItem": {
         "properties": {
@@ -2917,6 +3117,70 @@
         ],
         "title": "DatasetSummaryItem"
       },
+      "E04BrainPhantomDemoResponse": {
+        "properties": {
+          "phantom_id": {
+            "type": "string",
+            "title": "Phantom Id"
+          },
+          "simulation_disclaimer": {
+            "type": "string",
+            "title": "Simulation Disclaimer"
+          },
+          "evidence_label": {
+            "type": "string",
+            "title": "Evidence Label"
+          },
+          "engine_target": {
+            "type": "string",
+            "title": "Engine Target"
+          },
+          "octave_preflight_3mm": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Octave Preflight 3Mm"
+          },
+          "fairness_audit": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Fairness Audit"
+          },
+          "entity1_clinical_rtdose": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Entity1 Clinical Rtdose"
+          },
+          "entity2_plan_a": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Entity2 Plan A"
+          },
+          "entity3_plan_b": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Entity3 Plan B"
+          },
+          "e04b_synthetic_oar_stress": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "E04B Synthetic Oar Stress"
+          }
+        },
+        "type": "object",
+        "required": [
+          "phantom_id",
+          "simulation_disclaimer",
+          "evidence_label",
+          "engine_target",
+          "octave_preflight_3mm",
+          "fairness_audit",
+          "entity1_clinical_rtdose",
+          "entity2_plan_a",
+          "entity3_plan_b",
+          "e04b_synthetic_oar_stress"
+        ],
+        "title": "E04BrainPhantomDemoResponse"
+      },
       "EnrichedCaseItem": {
         "properties": {
           "id": {
@@ -3173,6 +3437,54 @@
           "created_at"
         ],
         "title": "ExperimentEvalSummary"
+      },
+      "ExportRtManifestRequest": {
+        "properties": {
+          "track": {
+            "type": "string",
+            "enum": [
+              "e04a_matched",
+              "e04b_synthetic_stress"
+            ],
+            "title": "Track",
+            "default": "e04a_matched"
+          },
+          "btv_is_synthetic": {
+            "type": "boolean",
+            "title": "Btv Is Synthetic",
+            "default": false
+          },
+          "dose_grid_mm": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Dose Grid Mm"
+          },
+          "prescription_gy": {
+            "type": "number",
+            "maximum": 80.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Prescription Gy",
+            "default": 60.0
+          },
+          "boost_gy": {
+            "type": "number",
+            "maximum": 90.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Boost Gy",
+            "default": 70.0
+          },
+          "fractions": {
+            "type": "integer",
+            "maximum": 45.0,
+            "minimum": 1.0,
+            "title": "Fractions",
+            "default": 30
+          }
+        },
+        "type": "object",
+        "title": "ExportRtManifestRequest"
       },
       "HTTPValidationError": {
         "properties": {
@@ -4217,6 +4529,44 @@
           "hmac_signature"
         ],
         "title": "ResultManifestImport"
+      },
+      "RtTracksSummaryResponse": {
+        "properties": {
+          "simulation_disclaimer": {
+            "type": "string",
+            "title": "Simulation Disclaimer"
+          },
+          "engine_target": {
+            "type": "string",
+            "title": "Engine Target"
+          },
+          "dose_grid_baseline_mm": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Dose Grid Baseline Mm"
+          },
+          "e04a_matched": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "E04A Matched"
+          },
+          "e04b_synthetic_stress": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "E04B Synthetic Stress"
+          }
+        },
+        "type": "object",
+        "required": [
+          "simulation_disclaimer",
+          "engine_target",
+          "dose_grid_baseline_mm",
+          "e04a_matched",
+          "e04b_synthetic_stress"
+        ],
+        "title": "RtTracksSummaryResponse"
       },
       "RunAdcBtvRequest": {
         "properties": {

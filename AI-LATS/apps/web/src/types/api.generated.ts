@@ -102,6 +102,17 @@ export interface CaseRead {
   created_at: string;
 }
 
+export interface CaseRtStudiesResponse {
+  case_id: string;
+  case_code: string;
+  dose_inspection_ready: boolean;
+  rt_reopt_ready: boolean;
+  clinical_plan_reconstruction_ready: boolean;
+  simulation_disclaimer: string;
+  studies: Array<Record<string, unknown>>;
+  plans: Array<Record<string, unknown>>;
+}
+
 export interface CaseSegmentationItem {
   id: string;
   case_id: string;
@@ -212,6 +223,19 @@ export interface DatasetSummaryItem {
   metadata_jsonb?: Record<string, unknown>;
 }
 
+export interface E04BrainPhantomDemoResponse {
+  phantom_id: string;
+  simulation_disclaimer: string;
+  evidence_label: string;
+  engine_target: string;
+  octave_preflight_3mm: Record<string, unknown>;
+  fairness_audit: Record<string, unknown>;
+  entity1_clinical_rtdose: Record<string, unknown>;
+  entity2_plan_a: Record<string, unknown>;
+  entity3_plan_b: Record<string, unknown>;
+  e04b_synthetic_oar_stress: Record<string, unknown>;
+}
+
 export interface EnrichedCaseItem {
   id: string;
   case_code: string;
@@ -252,6 +276,15 @@ export interface ExperimentEvalSummary {
   evaluation_count: number;
   evaluations: Array<Record<string, unknown>>;
   created_at: string;
+}
+
+export interface ExportRtManifestRequest {
+  track?: "e04a_matched" | "e04b_synthetic_stress";
+  btv_is_synthetic?: boolean;
+  dose_grid_mm?: Array<number>;
+  prescription_gy?: number;
+  boost_gy?: number;
+  fractions?: number;
 }
 
 export interface HTTPValidationError {
@@ -419,6 +452,14 @@ export interface ResultManifestImport {
   completed_at_utc: string;
   hmac_key_id: string;
   hmac_signature: string;
+}
+
+export interface RtTracksSummaryResponse {
+  simulation_disclaimer: string;
+  engine_target: string;
+  dose_grid_baseline_mm: Array<number>;
+  e04a_matched: Record<string, unknown>;
+  e04b_synthetic_stress: Record<string, unknown>;
 }
 
 export interface RunAdcBtvRequest {

@@ -73,8 +73,8 @@ ORCI_AI_Brain_Tumour_Research_Project/
 | **Phase 4** | React Workstation (Soft UI), FastAPI Artifact Streaming, Cornerstone3D 3-Plane MPR Viewer & Diagram `12` (**Milestone 1**) | **Completed** | [`phase4_verification_report.md`](AI-LATS/docs/phase4/phase4_verification_report.md) (Live browser + `23/23` tests passed) |
 | **Phase 5** | Supervised AI Tumour Segmentation — E01 (`nnU-Net V2`), E02 (`MONAI SegResNet`), `Dataset501_Glioma`, Metrics, Review UI & Diagram `04` (**Milestone 2**) | **Completed** | [`phase5_verification_report.md`](AI-LATS/docs/phase5/phase5_verification_report.md) (`30/30` live tests passed) |
 | **Phase 6** | Calibrated ADC Habitat Analysis (`Q25` vs K-Means), Candidate BTV, Plotly.js & VTK.js 3D Views & Diagrams `05`, `06` (**Milestone 3 / E03**) | **Completed** | [`phase6_verification_report.md`](AI-LATS/docs/phase6/phase6_verification_report.md) (Live browser + `38/38` tests passed) |
-| **Phase 7** | In-Silico Radiotherapy Simulation — E04 (Octave + `matRad v3.2.3`), DVH & TCP & Diagrams `07`, `08` | Upcoming | — |
-| **Phase 8** | React Research Workstation (Cornerstone3D, VTK.js, Plotly.js) & Diagram `12` | Planned | — |
+| **Phase 7** | `matRad v3.2.3` Octave Adapter, MRI-CT Fusion, DICOM RTSTRUCT, 3-Entity E04a/E04b Planning & Diagram `07` (**Milestone 4a**) | **Completed** | [`phase7_verification_report.md`](AI-LATS/docs/phase7/phase7_verification_report.md) (Live browser + `45/45` tests passed) |
+| **Phase 8** | DVH & Radiobiological Evaluation Framework (TCP/NTCP), Comparative Workspace & Diagram `08` (**Milestone 4b**) | Upcoming | — |
 | **Phase 9** | End-to-End Experimental Execution, Reproducibility Audit & Thesis Figures | Planned | — |
 | **Phase 10** | Hardening, Exportable Research Reports & Stage-2 ORCI Governance Readiness | Planned | — |
 
@@ -93,6 +93,7 @@ ORCI_AI_Brain_Tumour_Research_Project/
   - [`04_ai_tumour_segmentation_workflow.drawio`](Docs/Essential%20diagrams/04_ai_tumour_segmentation_workflow.drawio)
   - [`05_adc_habitat_identification_workflow.drawio`](Docs/Essential%20diagrams/05_adc_habitat_identification_workflow.drawio)
   - [`06_candidate_btv_generation_validation.drawio`](Docs/Essential%20diagrams/06_candidate_btv_generation_validation.drawio)
+  - [`07_radiotherapy_simulation_workflow.drawio`](Docs/Essential%20diagrams/07_radiotherapy_simulation_workflow.drawio)
   - [`09_database_erd_postgresql.drawio`](Docs/Essential%20diagrams/09_database_erd_postgresql.drawio)
   - [`10_background_job_sequence.drawio`](Docs/Essential%20diagrams/10_background_job_sequence.drawio)
   - [`11_experimental_design_validation.drawio`](Docs/Essential%20diagrams/11_experimental_design_validation.drawio)

@@ -9,6 +9,7 @@ import { ImagingWorkstationPage } from "./features/imaging/ImagingWorkstationPag
 import { SegmentationWorkspacePage } from "./features/segmentation/SegmentationWorkspacePage";
 import { AdcHabitatPage } from "./features/adc/AdcHabitatPage";
 import { CandidateBtvPage } from "./features/btv/CandidateBtvPage";
+import { RadiotherapyPage } from "./features/radiotherapy/RadiotherapyPage";
 import { ExperimentsPage } from "./features/experiments/ExperimentsPage";
 import { ModelRegistryPage } from "./features/models/ModelRegistryPage";
 import { CohortsPage } from "./features/cohorts/CohortsPage";
@@ -29,7 +30,7 @@ export const App: React.FC = () => {
             <Route path="/segmentation" element={<SegmentationWorkspacePage />} />
             <Route path="/adc-analysis" element={<AdcHabitatPage />} />
             <Route path="/btv" element={<CandidateBtvPage />} />
-            <Route path="/radiotherapy" element={<WorkflowModulePage kind="radiotherapy" />} />
+            <Route path="/radiotherapy" element={<RadiotherapyPage />} />
             <Route path="/comparison" element={<WorkflowModulePage kind="comparison" />} />
             <Route path="/cohorts" element={<CohortsPage />} />
             <Route path="/experiments" element={<ExperimentsPage />} />
