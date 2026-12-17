@@ -33,8 +33,8 @@ function summary = run_ailats_e04_plan_pair(input_mat_path, output_dir, matrad_r
     end
   end
 
-  % Convert HU -> relative electron density using matRad default HLUT
-  hlut = matRad_loadHLUT(ct);
+  % Convert HU -> relative electron density using matRad default HLUT (requires radiationMode in v3.2.3)
+  hlut = matRad_loadHLUT(ct, 'photons');
   ct.cube{1} = interp1(hlut(:, 1), hlut(:, 2), double(ct.cubeHU{1}), 'linear', 'extrap');
   ct.cube{1} = max(ct.cube{1}, 0.0001);
 
