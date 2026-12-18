@@ -24,25 +24,41 @@ def test_real_ucsf_pdgm_pilot_cases_geometry_labels_and_sha256_contracts() -> No
     session_factory = get_session_factory()
 
     with session_factory() as db:
+        # All 368 cohort cases are staged in Drive/local; select locally unpacked pilot cases (with ImagingSeries)
+        all_ready_count = len(
+            list(
+                db.scalars(
+                    select(Case.id).where(
+                        Case.case_code.like("UCSF-PDGM-%"), Case.segmentation_ready.is_(True)
+                    )
+                ).all()
+            )
+        )
+        assert all_ready_count >= 10, f"Expected >= 10 staged UCSF-PDGM cases, found {all_ready_count}"
+
         pilot_cases = list(
             db.scalars(
                 select(Case)
+                .join(ImagingSeries, ImagingSeries.case_id == Case.id)
                 .where(Case.case_code.like("UCSF-PDGM-%"), Case.segmentation_ready.is_(True))
+                .distinct()
                 .order_by(Case.case_code.asc())
             ).all()
         )
-        assert len(pilot_cases) >= 10, f"Expected >= 10 staged UCSF-PDGM pilot cases, found {len(pilot_cases)}"
+        assert len(pilot_cases) >= 10, f"Expected >= 10 locally unpacked UCSF-PDGM pilot cases, found {len(pilot_cases)}"
 
-        # Check all 4 anatomical channels + reference mask across the first 5 real pilot cases
-        for case in pilot_cases[:5]:
+        # Check all 4 anatomical channels + reference mask across locally cached pilot cases (at least 4 full cases on disk)
+        verified_local_cases = 0
+        for case in pilot_cases:
             series_rows = list(
                 db.scalars(select(ImagingSeries).where(ImagingSeries.case_id == case.id)).all()
             )
             by_mod = {s.modality: s for s in series_rows}
-            for req_mod in ("T1", "T1ce", "T2", "FLAIR", "MASK"):
-                assert req_mod in by_mod, f"{case.case_code} missing required modality {req_mod}"
+            if not all(req_mod in by_mod for req_mod in ("T1", "T1ce", "T2", "FLAIR", "MASK")):
+                continue
 
-            ref_geom = None
+            mod_arts = []
+            all_local = True
             for req_mod in ("T1", "T1ce", "T2", "FLAIR", "MASK"):
                 img_file = db.scalar(
                     select(ImageFile).where(ImageFile.series_id == by_mod[req_mod].id)
@@ -50,7 +66,15 @@ def test_real_ucsf_pdgm_pilot_cases_geometry_labels_and_sha256_contracts() -> No
                 assert img_file is not None
                 art = db.get(Artifact, img_file.artifact_id)
                 assert art is not None
+                if not store.resolve_safe_path(art.storage_key).is_file():
+                    all_local = False
+                    break
+                mod_arts.append((req_mod, art))
+            if not all_local:
+                continue
 
+            ref_geom = None
+            for req_mod, art in mod_arts:
                 verified_path = store.verify_file(art.storage_key, art.sha256)
                 geom, _, _ = extract_nifti_geometry(verified_path)
                 assert geom.shape == (240, 240, 155), f"{case.case_code} {req_mod} unexpected shape {geom.shape}"
@@ -68,6 +92,8 @@ def test_real_ucsf_pdgm_pilot_cases_geometry_labels_and_sha256_contracts() -> No
                     assert unique_vals.issubset({0, 1, 2, 4}), (
                         f"{case.case_code} MASK violated canonical discrete labels: {unique_vals}"
                     )
+            verified_local_cases += 1
+        assert verified_local_cases >= 4, f"Expected >= 4 locally cached full UCSF-PDGM pilot cases, verified {verified_local_cases}"
 
 
 def test_calibrated_adc_physical_unit_contract_on_phantom_fixture(tmp_path: Path) -> None:

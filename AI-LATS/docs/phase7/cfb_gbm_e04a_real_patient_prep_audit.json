@@ -1,0 +1,113 @@
+{
+  "generated_at_utc": "2026-12-18T13:42:05.793622+00:00",
+  "evidence_status": "E04A_REAL_PATIENT_PREP_AND_GATE_VERIFICATION_NO_REPLANNING_STARTED",
+  "dataset": "CFB-GBM v4 (TCIA Package 1345, DOI: 10.7937/v9pn-2f72)",
+  "code_and_package1345_findings": {
+    "source_repo_verified": "https://github.com/AurelienCD/CFB-GBM (01_Preprocessing_data.ipynb, 02_CTtoMRI.ipynb, brain_mask_generation.ipynb)",
+    "ct_resampling_provenance": "CT and RTDOSE were rigidly registered and resampled onto T1Gd MRI space via SimpleITK linear interpolation with DefaultPixelValue=-1000 HU (CT) and 0 (RTDOSE). Axial cranial FOV truncation must therefore be verified per patient before matRad photon transport.",
+    "package1345_inspected_cases": {
+      "CFB-GBM-004/t0": {
+        "files": [
+          "4_t0_adc.nii.gz (32.2 MB)",
+          "4_t0_brain_mask.nii.gz (0.20 MB)",
+          "4_t0_ct.nii.gz (121.0 MB)",
+          "4_t0_flair.nii.gz (63.2 MB)",
+          "4_t0_gtv.nii.gz (0.12 MB)",
+          "4_t0_rtdose.nii.gz (407.3 MB)",
+          "4_t0_t1eg.nii.gz (54.4 MB)",
+          "4_t0_t1gd.nii.gz (66.8 MB)",
+          "4_t0_t2tse.nii.gz (50.2 MB)"
+        ],
+        "total_mb": 795.4,
+        "minimal_e04a_subset_mb": 153.5,
+        "dicom_rtstruct_oars_present": false,
+        "dicom_rtplan_present": false
+      },
+      "CFB-GBM-006/t0": {
+        "files": [
+          "6_t0_adc.nii.gz (36.0 MB)",
+          "6_t0_brain_mask.nii.gz (0.21 MB)",
+          "6_t0_ct.nii.gz (117.0 MB)",
+          "6_t0_flair.nii.gz (64.0 MB)",
+          "6_t0_gtv.nii.gz (0.13 MB)",
+          "6_t0_rtdose.nii.gz (137.8 MB)",
+          "6_t0_t1eg.nii.gz (55.7 MB)",
+          "6_t0_t1gd.nii.gz (67.8 MB)",
+          "6_t0_t2star.nii.gz (63.2 MB)",
+          "6_t0_t2tse.nii.gz (51.3 MB)"
+        ],
+        "total_mb": 593.1,
+        "minimal_e04a_subset_mb": 153.3,
+        "dicom_rtstruct_oars_present": false,
+        "dicom_rtplan_present": false
+      }
+    }
+  },
+  "cohort_tiers_from_93_matched": {
+    "total_matched_with_flair": 93,
+    "tier1_stupp_60gy_30fx_primary": 52,
+    "tier2_hypo_40gy_15fx_secondary": 35,
+    "excluded_non_standard_regimen": 6,
+    "currently_rt_reopt_ready": 0,
+    "currently_clinical_plan_reconstruction_ready": 0,
+    "storage_forecast_52_stupp_minimal_gb": 8.06,
+    "storage_forecast_52_stupp_with_rtdose_gb": 21.84
+  },
+  "gate_engine_verification": {
+    "tests_passed": 8,
+    "tests_total": 8,
+    "scenarios": {
+      "valid_complete_case_no_rtplan": {
+        "passed": true,
+        "rt_reopt_ready": true,
+        "clinical_plan_reconstruction_ready": false
+      },
+      "raw_cfb_missing_oars_blocked": {
+        "passed": true,
+        "blockers": [
+          "MISSING_REQUIRED_OARS_OR_TARGETS: BODY, Brainstem, OpticChiasm, OpticNerve_L, OpticNerve_R"
+        ]
+      },
+      "skull_stripped_ct_blocked": {
+        "passed": true,
+        "blockers": [
+          "CT_HU_MAX_IMPLAUSIBLE: max=40.0 HU (expected cranial bone ~ +400..+3071 HU)",
+          "CT_MISSING_CRANIAL_BONE: count=0 (< 200 voxels >= +400 HU; possible skull-stripped CT)"
+        ]
+      },
+      "truncated_axial_fov_blocked": {
+        "passed": true,
+        "blockers": [
+          "CT_FOV_TRUNCATED_IN_BEAM_PLANE: external BODY touches axial FOV borders (x0=312, x1=0, y0=0, y1=0 voxels across z=[9,35])"
+        ]
+      },
+      "normalized_non_hu_ct_blocked": {
+        "passed": true,
+        "blockers": [
+          "CT_HU_AIR_INVALID: min=0.0 HU (expected air background ~ -1000 HU; possible normalized or masked CT)",
+          "CT_HU_MAX_IMPLAUSIBLE: max=1.0 HU (expected cranial bone ~ +400..+3071 HU)",
+          "CT_MISSING_CRANIAL_BONE: count=0 (< 200 voxels >= +400 HU; possible skull-stripped CT)",
+          "CT_FOV_TRUNCATED_IN_BEAM_PLANE: external BODY touches axial FOV borders (x0=1728, x1=1728, y0=1728, y1=1728 voxels across z=[9,35])"
+        ]
+      },
+      "uncalibrated_adc_units_blocked": {
+        "passed": true,
+        "blockers": [
+          "ADC_UNITS_NOT_PHYSICAL_MM2S: median=951.614 outside [0.0002, 0.004] mm^2/s"
+        ]
+      },
+      "affine_mismatched_oar_blocked": {
+        "passed": true,
+        "blockers": [
+          "STRUCTURE_AFFINE_MISMATCH: Brainstem: Spacing mismatch (mm): (2.0, 2.0, 2.0) != (1.0, 1.0, 1.0)"
+        ]
+      },
+      "non_standard_regimen_blocked": {
+        "passed": true,
+        "blockers": [
+          "REGIMEN_NOT_ELIGIBLE_FOR_STANDARD_E04A: track=non_standard_25gy_5fx"
+        ]
+      }
+    }
+  }
+}
