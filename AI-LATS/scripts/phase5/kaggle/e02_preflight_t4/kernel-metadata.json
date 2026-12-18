@@ -1,0 +1,18 @@
+{
+  "id": "dahdio/ailats-e02-preflight-t4",
+  "title": "ailats e02 preflight t4",
+  "code_file": "e02_preflight_t4.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "dahdio/ailats-stage-cv294-preproc"
+  ],
+  "model_sources": []
+}

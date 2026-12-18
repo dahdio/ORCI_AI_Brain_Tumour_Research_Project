@@ -1,0 +1,20 @@
+{
+  "id": "dahdio/ailats-e01-fold0-resume-t4",
+  "title": "ailats e01 fold0 resume t4",
+  "code_file": "e01_fold0_resume_t4.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "dahdio/ailats-e01-fold0-seed-ep23"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "dahdio/ailats-stage-cv294-preproc"
+  ],
+  "model_sources": []
+}
