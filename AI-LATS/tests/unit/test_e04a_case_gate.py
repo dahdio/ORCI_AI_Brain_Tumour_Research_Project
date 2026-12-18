@@ -81,6 +81,12 @@ def test_valid_complete_case_passes_reopt_but_not_clinical_reconstruction(tmp_pa
     assert res.dose_inspection_ready is True
     assert res.clinical_plan_reconstruction_ready is False
     assert res.regimen_track == "stupp_primary_60gy_30fx"
+    assert res.oar_qc["structure_contract_breakdown"] == {
+        "targets": ["GTV"],
+        "external": ["BODY"],
+        "cranial_oars": ["Brain", "Brainstem", "OpticChiasm", "OpticNerve_L", "OpticNerve_R"],
+        "total_required": 7,
+    }
 
 
 def test_raw_cfb_missing_oars_is_hard_blocked(tmp_path: Path) -> None:

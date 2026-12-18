@@ -37,14 +37,17 @@ from pipelines.preprocessing.adc_calibration import (
 
 
 REQUIRED_TARGET_STRUCTURES = ("GTV",)
+REQUIRED_EXTERNAL_STRUCTURES = ("BODY",)
 REQUIRED_OAR_STRUCTURES = (
-    "BODY",
     "Brain",
     "Brainstem",
     "OpticChiasm",
     "OpticNerve_L",
     "OpticNerve_R",
 )
+ALL_REQUIRED_STRUCTURES = (
+    REQUIRED_TARGET_STRUCTURES + REQUIRED_EXTERNAL_STRUCTURES + REQUIRED_OAR_STRUCTURES
+)  # 7 total structures: 1 Target + 1 External BODY + 5 Cranial OARs
 
 
 @dataclass(frozen=True)
@@ -237,7 +240,7 @@ def evaluate_e04a_case_eligibility(
             warnings=warnings,
             ct_qc={},
             fov_qc={},
-            oar_qc={"missing_required": list(REQUIRED_TARGET_STRUCTURES + REQUIRED_OAR_STRUCTURES)},
+            oar_qc={"missing_required": list(ALL_REQUIRED_STRUCTURES)},
             adc_qc={},
         )
 
@@ -250,7 +253,7 @@ def evaluate_e04a_case_eligibility(
     missing_structs: list[str] = []
     affine_failures: list[str] = []
 
-    for name in REQUIRED_TARGET_STRUCTURES + REQUIRED_OAR_STRUCTURES:
+    for name in ALL_REQUIRED_STRUCTURES:
         p = struct_map.get(name)
         if p is None or not p.is_file():
             missing_structs.append(name)
@@ -276,7 +279,13 @@ def evaluate_e04a_case_eligibility(
         blockers.append(f"STRUCTURE_AFFINE_MISMATCH: {'; '.join(affine_failures)}")
 
     oar_qc = {
-        "required_structures": list(REQUIRED_TARGET_STRUCTURES + REQUIRED_OAR_STRUCTURES),
+        "required_structures": list(ALL_REQUIRED_STRUCTURES),
+        "structure_contract_breakdown": {
+            "targets": list(REQUIRED_TARGET_STRUCTURES),
+            "external": list(REQUIRED_EXTERNAL_STRUCTURES),
+            "cranial_oars": list(REQUIRED_OAR_STRUCTURES),
+            "total_required": len(ALL_REQUIRED_STRUCTURES),
+        },
         "present": present_structs,
         "missing": missing_structs,
         "affine_failures": affine_failures,
