@@ -1,0 +1,157 @@
+{
+  "audit_status": "ALL_6_CHECKS_PASSED",
+  "experiment_code": "E01",
+  "fold": 0,
+  "session": 3,
+  "session_dir": "F:\\ailats_data\\kaggle_logs\\e01_fold0_session3\\e01_fold0",
+  "progress_epochs": "100 / 250 (40.0%)",
+  "scientific_honesty_note": "Intermediate Epoch-100 checkpoint verified for continuity only; training-time patch pseudo-Dice is NOT final full-volume validation performance.",
+  "check_1_checkpoint_latest": {
+    "filename": "checkpoint_latest.pth",
+    "size_bytes": 246488443,
+    "sha256": "268f5a432f0c546bf0cf414679cd05a07c1a3330856657cf861f1804f0caa9e7",
+    "zip_integrity": "OK",
+    "zip_entries": 222,
+    "internal_current_epoch": 100,
+    "trainer_name": "nnUNetTrainer_250epochs",
+    "best_ema_patch_pseudo_dice": null,
+    "required_keys_present": [
+      "_best_ema",
+      "current_epoch",
+      "grad_scaler_state",
+      "init_args",
+      "logging",
+      "network_weights",
+      "optimizer_state",
+      "trainer_name"
+    ]
+  },
+  "check_2_checkpoint_best": {
+    "filename": "checkpoint_best.pth",
+    "size_bytes": 246487999,
+    "sha256": "d667347c61daa5467f31c9f29359236a8b60e48a093addbb20cb11f77587864c",
+    "zip_integrity": "OK",
+    "zip_entries": 222,
+    "internal_current_epoch": 100,
+    "trainer_name": "nnUNetTrainer_250epochs",
+    "best_ema_patch_pseudo_dice": null,
+    "required_keys_present": [
+      "_best_ema",
+      "current_epoch",
+      "grad_scaler_state",
+      "init_args",
+      "logging",
+      "network_weights",
+      "optimizer_state",
+      "trainer_name"
+    ]
+  },
+  "check_3_session_audit": {
+    "file_sha256": "0c9059e78e166e64d86f56224a52c4b9ed954465ce02ed2ed73482e9361c472d",
+    "file_size_bytes": 903,
+    "resumed_from_epoch": 23,
+    "resumed_from_sha256": "9f8fadb9f8b46f4442baefa1d22c0f185f82d28eacc6d13450da93dfff1408b1",
+    "target_stop_epoch": 100,
+    "last_seen_epoch": 100,
+    "stop_reason": "graceful_target_epoch_100",
+    "wall_seconds": 13899.7,
+    "local_sha256_matches_kaggle_audit": true
+  },
+  "check_4_training_log": {
+    "log_filename": "training_log_2026_12_18_15_48_45.txt",
+    "log_size_bytes": 35711,
+    "log_sha256": "79a12949a942a1839d24a40c7a4e30342442fe6d90c3c071f0a4d17e8ea6bf58",
+    "first_resumed_epoch": 23,
+    "last_completed_epoch": 99,
+    "completed_epochs_count": 77,
+    "missing_epochs_23_to_99": [],
+    "epoch_23": {
+      "epoch": 23,
+      "lr": 0.00917,
+      "train_loss": -0.8093,
+      "val_loss": -0.8314,
+      "pseudo_dice": [
+        0.9244,
+        0.8887,
+        0.9085
+      ],
+      "mean_patch_pseudo_dice": 0.9072,
+      "epoch_sec": 257.04
+    },
+    "epoch_49": {
+      "epoch": 49,
+      "lr": 0.00822,
+      "train_loss": -0.835,
+      "val_loss": -0.8138,
+      "pseudo_dice": [
+        0.9351,
+        0.8856,
+        0.9167
+      ],
+      "mean_patch_pseudo_dice": 0.91247,
+      "epoch_sec": 175.25
+    },
+    "epoch_75": {
+      "epoch": 75,
+      "lr": 0.00725,
+      "train_loss": -0.8506,
+      "val_loss": -0.8541,
+      "pseudo_dice": [
+        0.9424,
+        0.9124,
+        0.9236
+      ],
+      "mean_patch_pseudo_dice": 0.92613,
+      "epoch_sec": 175.43
+    },
+    "epoch_99": {
+      "epoch": 99,
+      "lr": 0.00635,
+      "train_loss": -0.8606,
+      "val_loss": -0.8513,
+      "pseudo_dice": [
+        0.9454,
+        0.9141,
+        0.9303
+      ],
+      "mean_patch_pseudo_dice": 0.92993,
+      "epoch_sec": 175.72
+    },
+    "mean_epoch_sec": 176.78,
+    "min_epoch_sec": 175.07,
+    "max_epoch_sec": 257.04,
+    "best_ema_events_count": 36,
+    "latest_best_ema_event": {
+      "epoch": 99,
+      "best_ema": 0.9229
+    },
+    "cuda_oom_or_error_lines": 0,
+    "test74_references_found": 0
+  },
+  "check_5_original_seed_preserved": {
+    "path": "F:\\ailats_data\\manifests\\full368_staging\\e01_fold0_checkpoint_best.pth",
+    "sha256": "9f8fadb9f8b46f4442baefa1d22c0f185f82d28eacc6d13450da93dfff1408b1",
+    "matches_immutable_epoch23_seed": true
+  },
+  "check_6_test74_isolation": {
+    "kernel_dataset_sources": [
+      "dahdio/ailats-e01-fold0-seed-ep23"
+    ],
+    "kernel_sources": [
+      "dahdio/ailats-stage-cv294-preproc"
+    ],
+    "test74_ids_in_log": 0,
+    "held_out_test74_excluded": true
+  },
+  "postgres_registration": {
+    "model_version_id": "b62799ff-eb12-44ed-bfaf-fafda49414ba",
+    "version": "formal-cv294-fold0-ep100-session3",
+    "registered_artifacts": [
+      "AI-LATS/nnunet/checkpoints/E01_nnUNetV2/full_e01_fold_0/session3_epoch100/checkpoint_latest.pth (id=42640fc1-5af0-4ad5-bf0e-05f3862015a5, provider=google_drive, drive_id=1EdqEF5vKVKY2eIb6kYVQpu0Zs4xkJR5S)",
+      "AI-LATS/nnunet/checkpoints/E01_nnUNetV2/full_e01_fold_0/session3_epoch100/checkpoint_best.pth (id=ad262398-3840-41a2-ab9c-ae82ad952e9e, provider=google_drive, drive_id=1yxQo2MW-sUwvhPu_jG8Pz2ZhLB4SVBdL)",
+      "AI-LATS/nnunet/checkpoints/E01_nnUNetV2/full_e01_fold_0/session3_epoch100/training_log_2026_12_18_15_48_45.txt (id=849a62f6-e156-48c4-ae93-47dd006a4836, provider=google_drive, drive_id=1rVfoJ5CFe5o3HZVyFz1yIB7iuuYchGJD)",
+      "AI-LATS/nnunet/checkpoints/E01_nnUNetV2/full_e01_fold_0/session3_epoch100/session_checkpoint_audit.json (id=793960c1-2efe-4844-b550-b1ccd614101e, provider=google_drive, drive_id=1omjlVW8tuTX7UwQfhbFqxjEJviuplRSC)",
+      "AI-LATS/nnunet/checkpoints/E01_nnUNetV2/full_e01_fold_0/session3_epoch100/progress.png (id=d3f28064-7a6e-461d-90de-2bd60f921445, provider=google_drive, drive_id=1tNnU1iNd8ESNGsi_2WA-6sP1QH9neeQ7)"
+    ]
+  }
+}
