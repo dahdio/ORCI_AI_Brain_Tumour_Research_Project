@@ -32,6 +32,7 @@ FOLD = 0
 TRAINER = "nnUNetTrainer_250epochs"
 EXPECTED_RESUME_EPOCH = 150
 TARGET_EPOCH = 250
+EXPECTED_SESSION4_BEST_EPOCH = 136
 
 EXPECTED_S3_LATEST_SHA = "7af6b0eb89e87b9f70ce55bae529fb067130f52535aba459410953e9b8735def"
 EXPECTED_S3_BEST_SHA = "3fdd64f8b8dd58ee774acbdde8c2f8288ca852f2317a781719d2c8e7abdeaee0"
@@ -120,7 +121,9 @@ def main() -> None:
     ep_lat = int(ck_lat.get("current_epoch", -1))
     ep_bst = int(ck_bst.get("current_epoch", -1))
     assert ep_lat == EXPECTED_RESUME_EPOCH, f"FATAL: Expected latest current_epoch={EXPECTED_RESUME_EPOCH}, got {ep_lat}"
-    assert ep_bst == EXPECTED_RESUME_EPOCH, f"FATAL: Expected best current_epoch={EXPECTED_RESUME_EPOCH}, got {ep_bst}"
+    assert ep_bst == EXPECTED_SESSION4_BEST_EPOCH, (
+        f"FATAL: Expected Session 4 best checkpoint current_epoch={EXPECTED_SESSION4_BEST_EPOCH}, got {ep_bst}"
+    )
     del ck_lat, ck_bst
 
     fold_res_dir = res_dir / "Dataset501_Glioma" / f"{TRAINER}__nnUNetPlans__3d_fullres" / f"fold_{FOLD}"
