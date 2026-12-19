@@ -1,0 +1,16 @@
+{
+  "id": "dahdio/ai-lats-e01-fold-0-epoch-250-validation",
+  "title": "AI-LATS E01 Fold 0 Epoch 250 Validation",
+  "code_file": "e01_fold0_validation_t4.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["dahdio/ailats-e01-fold0-epoch250-checkpoint"],
+  "kernel_sources": ["dahdio/ailats-stage-cv294-preproc"],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}
