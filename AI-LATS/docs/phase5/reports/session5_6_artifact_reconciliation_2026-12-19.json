@@ -1,0 +1,142 @@
+{
+  "schema": "ailats.e01_session5_6_artifact_review.v1",
+  "verified_at_utc": "2026-12-19T15:48:22.357218+00:00",
+  "kaggle_kernel": "dahdio/ailats-e01-fold0-session5-t4",
+  "kaggle_kernel_status": "ERROR",
+  "training": {
+    "resume_current_epoch": 150,
+    "last_logged_epoch": 249,
+    "training_done_logged": true,
+    "final_checkpoint_current_epoch": 250,
+    "held_out_test74_excluded": true,
+    "wall_seconds": 22689.9
+  },
+  "checkpoints": {
+    "checkpoint_final.pth": {
+      "current_epoch": 250,
+      "size_bytes": 246555741,
+      "sha256": "268dc2a8234ca4d25baa1b52f5a9bd36ed3810406b52357d9ceae40fbc3292cc",
+      "verified_against_runner_audit_and_downloaded_bytes": true
+    },
+    "checkpoint_best.pth": {
+      "current_epoch": 235,
+      "size_bytes": 246548735,
+      "sha256": "76b252391efb979ccfedb68265b173e46bd317d578c7d3eda6aa5ed18c6a2656",
+      "verified_against_runner_audit_and_downloaded_bytes": true
+    },
+    "periodic_snapshots/checkpoint_latest_epoch200.pth": {
+      "source_filename": "checkpoint_latest.pth",
+      "current_epoch": 200,
+      "size_bytes": 246533435,
+      "sha256": "8264b55c62dc14cd7d92e9756f25f6d81d97eda8e08764447c1761fc1f5d682f",
+      "status": "stale periodic snapshot; not the final checkpoint"
+    }
+  },
+  "validation_prediction_pass": {
+    "unique_cases_logged": 59,
+    "expected_cases": 59,
+    "all_cases_logged": true,
+    "first_case": "UCSF-PDGM-0004",
+    "last_case": "UCSF-PDGM-0522",
+    "published_nifti_predictions": 0,
+    "note": "The Kaggle output bundle has no NIfTI prediction files. Validation ran in the temporary results tree, which the runner removed before publishing."
+  },
+  "runner_audit": {
+    "raw_audit_file": "session5_checkpoint_audit.json",
+    "raw_stop_reason": "unexpected_early_exit",
+    "last_seen_epoch": 249,
+    "target_epoch": 250,
+    "observed_postrun_assertion": "FATAL: checkpoint_latest.pth missing!",
+    "assessment": "Training reached current_epoch=250 and best checkpoint epoch 235; the runner incorrectly treats the zero-indexed Epoch 249 log as early exit and requires checkpoint_latest after nnU-Net natural finalization. Preserve the raw audit; this review does not rewrite it."
+  },
+  "archive_files": [
+    {
+      "relative_path": "checkpoint_best.pth",
+      "size_bytes": 246548735,
+      "sha256": "76b252391efb979ccfedb68265b173e46bd317d578c7d3eda6aa5ed18c6a2656"
+    },
+    {
+      "relative_path": "checkpoint_final.pth",
+      "size_bytes": 246555741,
+      "sha256": "268dc2a8234ca4d25baa1b52f5a9bd36ed3810406b52357d9ceae40fbc3292cc"
+    },
+    {
+      "relative_path": "dataset.json",
+      "size_bytes": 612,
+      "sha256": "539633071a1272fd5d461ab29477682eb5403b623ad159170fc2eb152565f3b7"
+    },
+    {
+      "relative_path": "dataset_fingerprint.json",
+      "size_bytes": 43137,
+      "sha256": "d48453e891b30a6f0210f3d07df669cc1b455374a67f84c30c0c1050c67707bd"
+    },
+    {
+      "relative_path": "kaggle_kernel_session.log",
+      "size_bytes": 85103,
+      "sha256": "fdda356e10ac37247fabd28243637fb3e1dc8d7612130ef762db2e8b08bdc72a"
+    },
+    {
+      "relative_path": "periodic_snapshots/checkpoint_latest_epoch200.pth",
+      "size_bytes": 246533435,
+      "sha256": "8264b55c62dc14cd7d92e9756f25f6d81d97eda8e08764447c1761fc1f5d682f"
+    },
+    {
+      "relative_path": "plans.json",
+      "size_bytes": 11731,
+      "sha256": "827e2c328088347ecff7e9176818656ac24e75aa59c7941f43aad6f10466db23"
+    },
+    {
+      "relative_path": "progress.png",
+      "size_bytes": 655768,
+      "sha256": "d3ac639966d801809f3d68e9df4b13a5aaabc4959779237114f195f34c2f04b3"
+    },
+    {
+      "relative_path": "session5_checkpoint_audit.json",
+      "size_bytes": 1015,
+      "sha256": "cd8ae0c19e5f8f2bfab04411ac42b695a584212d37526b6565ee7c64f8b83bca"
+    },
+    {
+      "relative_path": "training_log_2026_12_19_09_21_23.txt",
+      "size_bytes": 51162,
+      "sha256": "2e4ae3d70029f7cb14f2a95981e1477c40a8b85a01e1023e475d9ab9b1b520b0"
+    }
+  ],
+  "artifact_publication_status": "partial: checkpoints, logs, audit and provenance archived; validation prediction NIfTIs were not published and require separate recovery/regeneration.",
+  "postgresql_registration": {
+    "experiment_code": "E01",
+    "fold": 0,
+    "session": 5,
+    "experiment_status": "active (other folds remain ongoing)",
+    "session_status": "training_completed_artifacts_partial",
+    "artifact_records": {
+      "final_checkpoint": "a6bfc964-fc22-4b14-b840-ca54de041ac3",
+      "best_checkpoint": "14341349-ba3b-4829-9e72-03f0c845ffad",
+      "periodic_epoch200_snapshot": "d673dbb7-ecb1-49f0-a67d-8d6094a92898",
+      "raw_runner_audit": "5982fea8-bede-4582-ac17-d5da5f97a974",
+      "reconciliation_review": "6f2d3ef2-27ca-4323-aa2a-c435246f83a5",
+      "nnunet_training_log": "6e5e420d-7f02-48ac-a3d7-d5e81fd77f8e",
+      "kaggle_kernel_log": "e86bc2a7-9860-4cd8-a122-ad9b61c14221",
+      "dataset_fingerprint": "de51d047-79af-4b76-923d-291958be90bd"
+    },
+    "model_versions": [
+      {
+        "id": "c20b49e5-e8de-412d-963d-a324f3c6d08c",
+        "version": "formal-cv294-fold0-ep250-session5-final",
+        "epoch": 250,
+        "checkpoint_artifact_id": "a6bfc964-fc22-4b14-b840-ca54de041ac3",
+        "sha256": "268dc2a8234ca4d25baa1b52f5a9bd36ed3810406b52357d9ceae40fbc3292cc"
+      },
+      {
+        "id": "4d438538-7463-47b2-a977-505f32c3ae57",
+        "version": "formal-cv294-fold0-ep235-session5-best",
+        "epoch": 235,
+        "checkpoint_artifact_id": "14341349-ba3b-4829-9e72-03f0c845ffad",
+        "sha256": "76b252391efb979ccfedb68265b173e46bd317d578c7d3eda6aa5ed18c6a2656"
+      }
+    ],
+    "session4_latest_parent_artifact_id": "c2d9e4d9-97ec-4701-a045-be7da9ba1045",
+    "lineage_edges_created": 2,
+    "validation_prediction_artifacts_registered": 0,
+    "validation_artifact_note": "The 59-case prediction pass is confirmed by logs, but no prediction NIfTIs were published; none were registered."
+  }
+}
