@@ -1,0 +1,53 @@
+{
+  "schema": "ailats.e01_fold0_validation_qa.v1",
+  "fold": 0,
+  "case_count": 59,
+  "checkpoint_final_sha256": "268dc2a8234ca4d25baa1b52f5a9bd36ed3810406b52357d9ceae40fbc3292cc",
+  "preprocessed_archive_sha256": "969a2ffd16a61e5232e348ff22a944b60c32d4114a09ff50cf64080e9c63803e",
+  "test74_excluded": true,
+  "geometry_all_cases_pass": true,
+  "dice_iou_reconciliation": {
+    "numeric_pairs_matching_1e_6": 171,
+    "numeric_pairs_total": 171,
+    "nnunet_nan_both_empty_pairs": 6,
+    "empty_class_policy": "Independent Dice/IoU are 1 for both-empty; nnU-Net NaN is documented as the same both-empty case.",
+    "tolerance": 1E-06,
+    "max_numeric_abs_delta": 0.0
+  },
+  "hd95_surface_method": "symmetric 95th percentile of voxel-surface distances using Euclidean distance transforms sampled by NIfTI physical spacing (mm)",
+  "regions": {
+    "1": {
+      "hd95_mean_mm": 1.7235571440356965,
+      "hd95_median_mm": 1.0,
+      "hd95_finite_case_count": 58,
+      "empty_case_counts": {
+        "both_empty_zero": 3,
+        "ok": 55,
+        "reference_empty_prediction_nonempty": 1
+      },
+      "one_empty_policy": "HD95=null and excluded from mean/median; case retained and counted by status",
+      "both_empty_policy": "HD95=0 mm"
+    },
+    "2": {
+      "hd95_mean_mm": 2.664059520171586,
+      "hd95_median_mm": 1.4142135623730951,
+      "hd95_finite_case_count": 59,
+      "empty_case_counts": {
+        "ok": 59
+      },
+      "one_empty_policy": "HD95=null and excluded from mean/median; case retained and counted by status",
+      "both_empty_policy": "HD95=0 mm"
+    },
+    "3": {
+      "hd95_mean_mm": 2.2862618784728395,
+      "hd95_median_mm": 1.0,
+      "hd95_finite_case_count": 59,
+      "empty_case_counts": {
+        "ok": 59
+      },
+      "one_empty_policy": "HD95=null and excluded from mean/median; case retained and counted by status",
+      "both_empty_policy": "HD95=0 mm"
+    }
+  },
+  "wall_seconds": 98.8
+}

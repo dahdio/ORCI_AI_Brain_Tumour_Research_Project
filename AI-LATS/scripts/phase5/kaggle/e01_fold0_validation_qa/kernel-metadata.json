@@ -1,0 +1,15 @@
+{
+  "id": "dahdio/ai-lats-e01-fold-0-validation-qa",
+  "title": "AI LATS E01 Fold 0 Validation QA",
+  "code_file": "e01_fold0_validation_qa.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "kernel_sources": ["dahdio/ai-lats-e01-fold-0-epoch-250-validation", "dahdio/ailats-stage-cv294-preproc"],
+  "competition_sources": [],
+  "model_sources": []
+}
