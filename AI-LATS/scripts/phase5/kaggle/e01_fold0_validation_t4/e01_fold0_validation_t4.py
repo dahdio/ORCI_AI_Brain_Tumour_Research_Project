@@ -14,7 +14,6 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 os.environ["nnUNet_n_proc_DA"] = "2"
 KERNEL = "dahdio/ailats-e01-fold0-session5-t4"
 EXPECTED_FINAL_SHA = "268dc2a8234ca4d25baa1b52f5a9bd36ed3810406b52357d9ceae40fbc3292cc"
-EXPECTED_BEST_SHA = "76b252391efb979ccfedb68265b173e46bd317d578c7d3eda6aa5ed18c6a2656"
 FOLD = 0
 TRAINER = "nnUNetTrainer_250epochs"
 
@@ -54,22 +53,17 @@ def main() -> None:
     preproc_sha = sha256_file(preproc_tar)
     assert preproc_sha == manifest["sha256"], "CV294 preprocessing archive SHA-256 mismatch."
 
-    ck_candidates = find_inputs("checkpoint_final.pth", "session5")
-    best_candidates = find_inputs("checkpoint_best.pth", "session5")
-    assert ck_candidates and best_candidates, "Session 5 checkpoint outputs are not attached."
+    ck_candidates = find_inputs("checkpoint_final.pth", "epoch250-checkpoint")
+    assert ck_candidates, "Session 5 final checkpoint output is not attached."
     checkpoint_final = ck_candidates[0]
-    checkpoint_best = best_candidates[0]
     assert sha256_file(checkpoint_final) == EXPECTED_FINAL_SHA, "Final checkpoint SHA-256 mismatch."
-    assert sha256_file(checkpoint_best) == EXPECTED_BEST_SHA, "Best checkpoint SHA-256 mismatch."
     final_state = torch.load(checkpoint_final, map_location="cpu", weights_only=False)
-    best_state = torch.load(checkpoint_best, map_location="cpu", weights_only=False)
     assert int(final_state.get("current_epoch", -1)) == 250, "Final checkpoint internal epoch is not 250."
-    assert int(best_state.get("current_epoch", -1)) == 235, "Best checkpoint internal epoch does not match registry."
-    del final_state, best_state
+    del final_state
 
-    plans = find_inputs("plans.json", "session5")
-    datasets = find_inputs("dataset.json", "session5")
-    fingerprints = find_inputs("dataset_fingerprint.json", "session5")
+    plans = find_inputs("plans.json", "epoch250-checkpoint")
+    datasets = find_inputs("dataset.json", "epoch250-checkpoint")
+    fingerprints = find_inputs("dataset_fingerprint.json", "epoch250-checkpoint")
     assert plans and datasets and fingerprints, "Session 5 nnU-Net metadata files are missing."
 
     work = Path("/tmp/e01_fold0_validation")
@@ -95,7 +89,6 @@ def main() -> None:
     fold_dir = model_parent / f"fold_{FOLD}"
     fold_dir.mkdir(parents=True)
     shutil.copy2(checkpoint_final, fold_dir / "checkpoint_final.pth")
-    shutil.copy2(checkpoint_best, fold_dir / "checkpoint_best.pth")
     shutil.copy2(plans[0], model_parent / "plans.json")
     shutil.copy2(datasets[0], model_parent / "dataset.json")
     shutil.copy2(fingerprints[0], model_parent / "dataset_fingerprint.json")
