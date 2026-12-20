@@ -4,7 +4,7 @@ Date: 2026-12-20. Model checkpoint: final, epoch 250 (`268dc2a8234ca4d25baa1b52f
 
 ## Geometry and metrics
 
-All 59 prediction/reference pairs passed exact case identity, shape, affine (absolute tolerance 1e-4), voxel spacing (1e-5 mm), orientation, finite data and expected label checks. Independent class Dice and IoU matched nnU-Net for all 171 numeric class-metric pairs exactly (max absolute delta 0). nnU-Net emitted NaN for six metrics across three both-empty label-1 cases; those are recorded as both-empty, with independent Dice/IoU set to 1.
+All 59 prediction/reference pairs passed exact case identity, shape, affine (absolute tolerance 1e-4), voxel spacing (1e-5 mm), orientation, finite data and expected label checks. Across 177 case-label combinations, all 348 numeric Dice and IoU values matched nnU-Net exactly (maximum absolute difference 0). Three both-empty label-1 case combinations produced six nnU-Net NaN values; these are recorded separately, with independent Dice and IoU set to 1.
 
 ## HD95
 

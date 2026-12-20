@@ -7,9 +7,10 @@
   "test74_excluded": true,
   "geometry_all_cases_pass": true,
   "dice_iou_reconciliation": {
-    "numeric_pairs_matching_1e_6": 171,
-    "numeric_pairs_total": 171,
-    "nnunet_nan_both_empty_pairs": 6,
+    "case_label_combinations_total": 177,
+    "numeric_dice_iou_values_matching_1e_6": 348,
+    "numeric_dice_iou_values_total": 348,
+    "nnunet_nan_values_from_both_empty_cases": 6,
     "empty_class_policy": "Independent Dice/IoU are 1 for both-empty; nnU-Net NaN is documented as the same both-empty case.",
     "tolerance": 1E-06,
     "max_numeric_abs_delta": 0.0
