@@ -1,0 +1,16 @@
+{
+  "id": "dahdio/ailats-e01-fold1-train-t4",
+  "title": "ailats e01 fold1 train t4",
+  "code_file": "e01_fold1_train_t4.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": ["dahdio/ailats-e01-fold1-metadata"],
+  "competition_sources": [],
+  "kernel_sources": ["dahdio/ailats-stage-cv294-preproc"],
+  "model_sources": []
+}
