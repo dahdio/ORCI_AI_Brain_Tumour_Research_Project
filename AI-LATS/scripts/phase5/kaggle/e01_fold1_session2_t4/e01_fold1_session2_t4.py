@@ -19,6 +19,7 @@ def main():
  latest=next(p for p in inputs.rglob('checkpoint_latest.pth') if 'session1' in str(p).lower())
  source_dir=latest.parent; best=source_dir/'checkpoint_best.pth'
  assert best.is_file(), 'Fold 1 Session 1 best checkpoint is missing.'
+ latest_sha,best_sha=sha(latest),sha(best)
  work=Path('/tmp/e01_fold1_session2'); shutil.rmtree(work,ignore_errors=True); raw=work/'nnUNet_raw'; pre=work/'nnUNet_preprocessed'; results=work/'nnUNet_results'
  for p in (raw,pre,results): p.mkdir(parents=True,exist_ok=True)
  with tarfile.open(archive) as tf: tf.extractall(pre,filter='data')
@@ -26,8 +27,12 @@ def main():
  parent=results/'Dataset501_Glioma'/f'{TRAINER}__nnUNetPlans__3d_fullres'; fold_dir=parent/'fold_1'; fold_dir.mkdir(parents=True)
  for n in ('plans.json','dataset.json','dataset_fingerprint.json'): shutil.copy2(next(inputs.rglob(n)),parent/n)
  shutil.copy2(latest,fold_dir/'checkpoint_latest.pth'); shutil.copy2(best,fold_dir/'checkpoint_best.pth')
- ck=torch.load(fold_dir/'checkpoint_latest.pth',map_location='cpu',weights_only=False); resume=int(ck.get('current_epoch',-1)); del ck
- assert 50<=resume<=150, f'Expected a verified Fold 1 checkpoint between epoch 50 and 150, got {resume}'
+ latest_copy,best_copy=fold_dir/'checkpoint_latest.pth',fold_dir/'checkpoint_best.pth'
+ assert sha(latest_copy)==latest_sha and sha(best_copy)==best_sha, 'Fold 1 checkpoint copy hash mismatch.'
+ latest_state=torch.load(latest_copy,map_location='cpu',weights_only=False); latest_epoch=int(latest_state.get('current_epoch',-1)); del latest_state
+ best_state=torch.load(best_copy,map_location='cpu',weights_only=False); best_epoch=int(best_state.get('current_epoch',-1)); del best_state
+ assert 50<=latest_epoch<=150 and 0<=best_epoch<=150, f'Unexpected Fold 1 checkpoint epochs latest={latest_epoch}, best={best_epoch}'
+ resume=max(latest_epoch,best_epoch)
  out=Path('/kaggle/working/e01_fold1_session2'); out.mkdir(parents=True,exist_ok=True)
  def sync():
   found={}
@@ -40,7 +45,7 @@ def main():
   for n in ('plans.json','dataset.json','dataset_fingerprint.json'): shutil.copy2(parent/n,out/n)
   return found
  env=os.environ.copy(); env.update({'nnUNet_raw':str(raw),'nnUNet_preprocessed':str(pre),'nnUNet_results':str(results),'PYTHONUNBUFFERED':'1'})
- cmd=['nnUNetv2_train','501','3d_fullres','1','-tr',TRAINER,'--c']; print(f'[RESUME VERIFIED] Fold 1 checkpoint epoch={resume} sha256={sha(latest)}; TEST74 excluded.',flush=True); print('[CMD] '+' '.join(cmd),flush=True)
+ cmd=['nnUNetv2_train','501','3d_fullres','1','-tr',TRAINER,'--c']; print(f'[CHECKPOINTS] latest epoch={latest_epoch} sha256={latest_sha}; best epoch={best_epoch} sha256={best_sha}',flush=True); print(f'[RESUME VERIFIED] nnU-Net must resume from max({latest_epoch}, {best_epoch})={resume}; TEST74 excluded.',flush=True); print('[CMD] '+' '.join(cmd),flush=True)
  log=out/'training.log'; rx=re.compile(r':\s*Epoch\s+(\d+)\s*$'); first=None; last=None; saved={}
  with log.open('w',encoding='utf-8') as lf:
   proc=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1,env=env); assert proc.stdout is not None
@@ -54,7 +59,7 @@ def main():
  assert code==0 and last==TARGET-1, f'Training did not complete naturally at target: exit={code} last={last}'
  saved=sync(); assert saved.get('checkpoint_final.pth',{}).get('current_epoch')==TARGET
  assert saved.get('checkpoint_best.pth',{}).get('current_epoch',-1)>=0
- result={'experiment':'E01','fold':1,'session':2,'trainer':TRAINER,'resumed_from_epoch':resume,'resume_checkpoint_sha256':sha(latest),'first_seen_epoch':first,'last_seen_epoch':last,'target_epoch':TARGET,'natural_completion':True,'final_checkpoint_current_epoch':saved['checkpoint_final.pth']['current_epoch'],'preprocessed_archive_sha256':archive_sha,'train_cases':235,'validation_cases':59,'held_out_test74_excluded':True,'gpu':gpu,'wall_seconds':round(time.time()-started,1),'artifacts':saved}
+ result={'experiment':'E01','fold':1,'session':2,'trainer':TRAINER,'checkpoint_latest_epoch':latest_epoch,'checkpoint_latest_sha256':latest_sha,'checkpoint_best_epoch':best_epoch,'checkpoint_best_sha256':best_sha,'expected_resume_epoch':resume,'resumed_from_epoch':resume,'first_seen_epoch':first,'last_seen_epoch':last,'target_epoch':TARGET,'natural_completion':True,'final_checkpoint_current_epoch':saved['checkpoint_final.pth']['current_epoch'],'preprocessed_archive_sha256':archive_sha,'train_cases':235,'validation_cases':59,'held_out_test74_excluded':True,'gpu':gpu,'wall_seconds':round(time.time()-started,1),'artifacts':saved}
  (out/'session_checkpoint_audit.json').write_text(json.dumps(result,indent=2),encoding='utf-8'); print('[FOLD 1 TRAINING COMPLETE AND AUDITED]',json.dumps(result),flush=True)
  shutil.rmtree(work,ignore_errors=True)
 if __name__=='__main__': main()
