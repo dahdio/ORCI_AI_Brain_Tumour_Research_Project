@@ -4,6 +4,7 @@ import hashlib,json,os,re,shutil,subprocess,sys,tarfile,time
 from pathlib import Path
 os.environ['CUDA_VISIBLE_DEVICES']='0'; os.environ['nnUNet_n_proc_DA']='2'
 FOLD=1; TARGET=250; TRAINER='nnUNetTrainer_250epochs'
+PREPROC_SHA='969a2ffd16a61e5232e348ff22a944b60c32d4114a09ff50cf64080e9c63803e'
 def sha(p):
  h=hashlib.sha256()
  with Path(p).open('rb') as f:
@@ -15,23 +16,34 @@ def main():
  import torch
  assert torch.cuda.is_available(); gpu=torch.cuda.get_device_name(0); inputs=Path('/kaggle/input')
  archive=next(inputs.rglob('Dataset501_Glioma_cv294_preproc.tar')); manifest=next(p for p in inputs.rglob('preproc_manifest.json') if p.parent==archive.parent)
- pm=json.loads(manifest.read_text()); archive_sha=sha(archive); assert archive_sha==pm['sha256'] and pm['held_out_test74_excluded'] is True
- latest=next(p for p in inputs.rglob('checkpoint_latest.pth') if 'session1' in str(p).lower())
- source_dir=latest.parent; best=source_dir/'checkpoint_best.pth'
+ pm=json.loads(manifest.read_text()); archive_sha=sha(archive)
+ assert archive_sha==pm['sha256']==PREPROC_SHA and pm['held_out_test74_excluded'] is True and pm['total_patients']==294
+ audit_path=next(p for p in inputs.rglob('session_checkpoint_audit.json') if 'session1' in str(p).lower())
+ audit=json.loads(audit_path.read_text()); source_dir=audit_path.parent
+ assert audit['experiment']=='E01' and audit['fold']==1 and audit['session']==1 and audit['held_out_test74_excluded'] is True
+ assert audit['preprocessed_archive_sha256']==archive_sha and audit['boundary_checkpoint_epoch']==150
+ latest=source_dir/'checkpoint_latest.pth'; best=source_dir/'checkpoint_best.pth'
  assert best.is_file(), 'Fold 1 Session 1 best checkpoint is missing.'
  latest_sha,best_sha=sha(latest),sha(best)
+ assert latest_sha==audit['checkpoints']['checkpoint_latest.pth']['sha256']
+ assert best_sha==audit['checkpoints']['checkpoint_best.pth']['sha256']
  work=Path('/tmp/e01_fold1_session2'); shutil.rmtree(work,ignore_errors=True); raw=work/'nnUNet_raw'; pre=work/'nnUNet_preprocessed'; results=work/'nnUNet_results'
  for p in (raw,pre,results): p.mkdir(parents=True,exist_ok=True)
  with tarfile.open(archive) as tf: tf.extractall(pre,filter='data')
- ds=pre/'Dataset501_Glioma'; splits=json.loads((ds/'splits_final.json').read_text()); assert len(splits[1]['train'])==235 and len(splits[1]['val'])==59
+ ds=pre/'Dataset501_Glioma'; splits=json.loads((ds/'splits_final.json').read_text())
+ train,val=splits[FOLD]['train'],splits[FOLD]['val']; assert len(train)==235 and len(val)==59 and not set(train)&set(val) and len(set(train)|set(val))==294
  parent=results/'Dataset501_Glioma'/f'{TRAINER}__nnUNetPlans__3d_fullres'; fold_dir=parent/'fold_1'; fold_dir.mkdir(parents=True)
- for n in ('plans.json','dataset.json','dataset_fingerprint.json'): shutil.copy2(next(inputs.rglob(n)),parent/n)
+ for n in ('plans.json','dataset.json','dataset_fingerprint.json'):
+  shared=next(p for p in inputs.rglob(n) if 'ailats-e01-fold1-metadata' in str(p).lower())
+  assert sha(shared)==sha(source_dir/n), f'Session 1 metadata differs: {n}'
+  shutil.copy2(shared,parent/n)
  shutil.copy2(latest,fold_dir/'checkpoint_latest.pth'); shutil.copy2(best,fold_dir/'checkpoint_best.pth')
  latest_copy,best_copy=fold_dir/'checkpoint_latest.pth',fold_dir/'checkpoint_best.pth'
  assert sha(latest_copy)==latest_sha and sha(best_copy)==best_sha, 'Fold 1 checkpoint copy hash mismatch.'
  latest_state=torch.load(latest_copy,map_location='cpu',weights_only=False); latest_epoch=int(latest_state.get('current_epoch',-1)); del latest_state
  best_state=torch.load(best_copy,map_location='cpu',weights_only=False); best_epoch=int(best_state.get('current_epoch',-1)); del best_state
  assert 50<=latest_epoch<=150 and 0<=best_epoch<=150, f'Unexpected Fold 1 checkpoint epochs latest={latest_epoch}, best={best_epoch}'
+ assert latest_epoch==audit['checkpoints']['checkpoint_latest.pth']['current_epoch'] and best_epoch==audit['checkpoints']['checkpoint_best.pth']['current_epoch']
  resume=max(latest_epoch,best_epoch)
  out=Path('/kaggle/working/e01_fold1_session2'); out.mkdir(parents=True,exist_ok=True)
  def sync():
