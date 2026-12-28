@@ -1,0 +1,125 @@
+{
+  "schema": "ailats.e01_fold1_validation_qa.v1",
+  "fold": 1,
+  "case_count": 59,
+  "checkpoint_final_sha256": "40d1f7a8eb61e122a2c1a5d30bb2bf0dd231b5d376c711c25b46dbff14fecb67",
+  "checkpoint_best_sha256": "41913c39537802fd6e12bc27c55a67b9005115b9f681bbf5e703254b557264c6",
+  "preprocessed_archive_sha256": "969a2ffd16a61e5232e348ff22a944b60c32d4114a09ff50cf64080e9c63803e",
+  "test74_excluded": true,
+  "geometry_all_cases_pass": true,
+  "nnunet_summary_foreground_mean_dice": 0.884995084300625,
+  "nnunet_summary_foreground_mean_iou": 0.8160939570371389,
+  "dice_iou_reconciliation": {
+    "case_label_combinations_total": 177,
+    "numeric_dice_iou_values_matching_1e-6": 350,
+    "numeric_dice_iou_values_total": 350,
+    "nnunet_nan_values_from_both_empty_cases": 4,
+    "empty_class_policy": "independent Dice/IoU=1 for both-empty; nnU-Net summary NaN is recorded as the same both-empty condition, not treated as a numeric mismatch",
+    "tolerance": 1e-06,
+    "max_numeric_abs_delta": 0.0,
+    "all_reconciled_pass": true
+  },
+  "hd95_surface_method": "symmetric 95th percentile of voxel-surface distances using Euclidean distance transforms sampled by NIfTI physical spacing (mm)",
+  "regions": {
+    "1": {
+      "dice_mean": 0.908593,
+      "dice_sd": 0.149359,
+      "dice_median": 0.953568,
+      "dice_iqr": 0.071256,
+      "iou_mean": 0.855249,
+      "iou_median": 0.911256,
+      "hd95_mean_mm": 2.260298,
+      "hd95_median_mm": 1.0,
+      "hd95_finite_case_count": 59,
+      "empty_case_counts": {
+        "both_empty_zero": 2,
+        "ok": 57
+      },
+      "one_empty_policy": "HD95=null and excluded from mean/median; case retained and counted by status",
+      "both_empty_policy": "HD95=0 mm"
+    },
+    "2": {
+      "dice_mean": 0.846174,
+      "dice_sd": 0.173285,
+      "dice_median": 0.891525,
+      "dice_iqr": 0.101333,
+      "iou_mean": 0.762315,
+      "iou_median": 0.80428,
+      "hd95_mean_mm": 5.072354,
+      "hd95_median_mm": 2.236068,
+      "hd95_finite_case_count": 59,
+      "empty_case_counts": {
+        "ok": 59
+      },
+      "one_empty_policy": "HD95=null and excluded from mean/median; case retained and counted by status",
+      "both_empty_policy": "HD95=0 mm"
+    },
+    "3": {
+      "dice_mean": 0.903426,
+      "dice_sd": 0.099341,
+      "dice_median": 0.934632,
+      "dice_iqr": 0.057341,
+      "iou_mean": 0.835797,
+      "iou_median": 0.877285,
+      "hd95_mean_mm": 1.789401,
+      "hd95_median_mm": 1.0,
+      "hd95_finite_case_count": 59,
+      "empty_case_counts": {
+        "ok": 59
+      },
+      "one_empty_policy": "HD95=null and excluded from mean/median; case retained and counted by status",
+      "both_empty_policy": "HD95=0 mm"
+    }
+  },
+  "brats_composite_regions": {
+    "WT": {
+      "dice_mean": 0.922164,
+      "dice_sd": 0.106148,
+      "dice_median": 0.958694,
+      "dice_iqr": 0.061792,
+      "iou_mean": 0.868194,
+      "iou_median": 0.920666,
+      "hd95_mean_mm": 4.949956,
+      "hd95_median_mm": 1.732051,
+      "hd95_finite_case_count": 59,
+      "empty_case_counts": {
+        "ok": 59
+      },
+      "one_empty_policy": "HD95=null and excluded from mean/median; case retained and counted by status",
+      "both_empty_policy": "HD95=0 mm"
+    },
+    "TC": {
+      "dice_mean": 0.94206,
+      "dice_sd": 0.096423,
+      "dice_median": 0.973232,
+      "dice_iqr": 0.036201,
+      "iou_mean": 0.902265,
+      "iou_median": 0.94786,
+      "hd95_mean_mm": 1.967459,
+      "hd95_median_mm": 1.0,
+      "hd95_finite_case_count": 59,
+      "empty_case_counts": {
+        "ok": 59
+      },
+      "one_empty_policy": "HD95=null and excluded from mean/median; case retained and counted by status",
+      "both_empty_policy": "HD95=0 mm"
+    },
+    "ET": {
+      "dice_mean": 0.903426,
+      "dice_sd": 0.099341,
+      "dice_median": 0.934632,
+      "dice_iqr": 0.057341,
+      "iou_mean": 0.835797,
+      "iou_median": 0.877285,
+      "hd95_mean_mm": 1.789401,
+      "hd95_median_mm": 1.0,
+      "hd95_finite_case_count": 59,
+      "empty_case_counts": {
+        "ok": 59
+      },
+      "one_empty_policy": "HD95=null and excluded from mean/median; case retained and counted by status",
+      "both_empty_policy": "HD95=0 mm"
+    }
+  },
+  "wall_seconds": 663.8
+}

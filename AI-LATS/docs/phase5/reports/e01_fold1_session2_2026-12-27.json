@@ -1,0 +1,147 @@
+{
+  "audit_status": "ALL_CHECKS_PASSED",
+  "experiment_code": "E01",
+  "fold": 1,
+  "session": 2,
+  "progress_epochs": "250 / 250 (100.0% \u2014 natural completion)",
+  "check_1_checkpoint_final": {
+    "filename": "checkpoint_final.pth",
+    "size_bytes": 246555677,
+    "sha256": "40d1f7a8eb61e122a2c1a5d30bb2bf0dd231b5d376c711c25b46dbff14fecb67",
+    "zip_integrity": "OK",
+    "zip_entries": 222,
+    "internal_current_epoch": 250,
+    "trainer_name": "nnUNetTrainer_250epochs",
+    "required_keys_present": [
+      "_best_ema",
+      "current_epoch",
+      "grad_scaler_state",
+      "init_args",
+      "logging",
+      "network_weights",
+      "optimizer_state",
+      "trainer_name"
+    ]
+  },
+  "check_2_checkpoint_best": {
+    "filename": "checkpoint_best.pth",
+    "size_bytes": 246554111,
+    "sha256": "41913c39537802fd6e12bc27c55a67b9005115b9f681bbf5e703254b557264c6",
+    "zip_integrity": "OK",
+    "zip_entries": 222,
+    "internal_current_epoch": 247,
+    "trainer_name": "nnUNetTrainer_250epochs",
+    "required_keys_present": [
+      "_best_ema",
+      "current_epoch",
+      "grad_scaler_state",
+      "init_args",
+      "logging",
+      "network_weights",
+      "optimizer_state",
+      "trainer_name"
+    ]
+  },
+  "check_3_session_audit": {
+    "file_sha256": "e2e4b4e84b50fefcef9ff023bd1dd413d3bb3e64caa6aea36d8a4f47c33e052e",
+    "resumed_from_epoch": 150,
+    "first_seen_epoch": 150,
+    "last_seen_epoch": 249,
+    "final_checkpoint_current_epoch": 250,
+    "natural_completion": true,
+    "wall_seconds": 21538.3,
+    "gpu": "Tesla T4",
+    "local_sha256_matches_kaggle_audit": true
+  },
+  "check_4_training_log": {
+    "log_filename": "training.log",
+    "log_size_bytes": 51703,
+    "log_sha256": "700f98a9c63cf79dc6e991b4a609edb66a86a9ede08067cadb9f18d6e20d8004",
+    "first_resumed_epoch": 150,
+    "last_completed_epoch": 249,
+    "completed_epochs_count": 100,
+    "missing_epochs_150_to_249": [],
+    "epoch_150": {
+      "epoch": 150,
+      "lr": 0.00438,
+      "train_loss": -0.875,
+      "val_loss": -0.8233,
+      "pseudo_dice": [
+        0.9413,
+        0.8857,
+        0.916
+      ],
+      "mean_patch_pseudo_dice": 0.91433,
+      "epoch_sec": 283.48
+    },
+    "epoch_200": {
+      "epoch": 200,
+      "lr": 0.00235,
+      "train_loss": -0.8857,
+      "val_loss": -0.812,
+      "pseudo_dice": [
+        0.9355,
+        0.8622,
+        0.9056
+      ],
+      "mean_patch_pseudo_dice": 0.9011,
+      "epoch_sec": 206.78
+    },
+    "epoch_247": {
+      "epoch": 247,
+      "lr": 0.00019,
+      "train_loss": -0.8922,
+      "val_loss": -0.8427,
+      "pseudo_dice": [
+        0.947,
+        0.8899,
+        0.9172
+      ],
+      "mean_patch_pseudo_dice": 0.91803,
+      "epoch_sec": 207.05
+    },
+    "epoch_249": {
+      "epoch": 249,
+      "lr": 7e-05,
+      "train_loss": -0.8867,
+      "val_loss": -0.8335,
+      "pseudo_dice": [
+        0.9516,
+        0.8972,
+        0.9209
+      ],
+      "mean_patch_pseudo_dice": 0.92323,
+      "epoch_sec": 206.04
+    },
+    "mean_epoch_sec": 207.5,
+    "nnunet_aggregate_mean_val_dice": 0.8849955201225845,
+    "cuda_oom_or_error_lines": 0,
+    "test74_references_found": 0
+  },
+  "check_5_session1_preserved": {
+    "session1_dir": "G:\\My Drive\\AI-LATS\\nnunet\\checkpoints\\E01_nnUNetV2\\full_e01_fold_1\\session1_epoch150",
+    "latest_ep150_sha256": "2c5aa37babf5ff584ec5ccf083baf00a04fd089cb37514a2cd907d0c0ce6b583",
+    "best_ep127_sha256": "6aa13861a0141aa3ef0bb084f258f6c74cdf6faaab9d9d53150e93c4600e7190",
+    "unchanged": true
+  },
+  "check_6_test74_isolation": {
+    "held_out_test74_excluded": true,
+    "test74_ids_in_log": 0
+  },
+  "local_archive_dir": "F:\\ailats_data\\AI-LATS\\checkpoints\\E01_nnUNetV2\\full_e01_fold_1\\session2_epoch250",
+  "google_drive_archive_dir": "G:\\My Drive\\AI-LATS\\nnunet\\checkpoints\\E01_nnUNetV2\\full_e01_fold_1\\session2_epoch250",
+  "archived_file_count": 9,
+  "postgres_registration": {
+    "artifact_ids": {
+      "e01_fold1_session2_final": "427a7a9d-a062-46e4-bd2c-21a6098b02b0",
+      "e01_fold1_session2_best": "451f3576-0dcd-42aa-9959-8dfecd1a47d9",
+      "e01_fold1_session2_audit": "ffd5e9c9-4f3c-44b2-b986-69af433c4497",
+      "e01_fold1_session2_training_log": "edf0a038-6172-403b-93bc-bcee27cb3dc6",
+      "e01_fold1_session2_progress_plot": "1dd72595-addf-4d4c-aaea-86bf3df155d8"
+    },
+    "model_version_ids": {
+      "formal-cv294-fold1-ep250-session2-final": "531e8347-828b-43d6-9cb0-d628caa98b89",
+      "formal-cv294-fold1-ep247-session2-best": "2dec0f91-2ed2-4bd3-ae72-bac1fe70620d"
+    }
+  }
+}
