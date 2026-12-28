@@ -9,7 +9,7 @@ Authorized Option-1 Execution Safeguards:
     * `/kaggle/working/dual_block2_telemetry.csv` & `/kaggle/working/dual_block2_summary.json`
 - Verifies and resumes each fold from its Block 1 `checkpoint_latest.pth` at `current_epoch == 100`.
 - Uses `--c`; checks the first printed epoch is 100 and the stop checkpoint is exactly 200.
-- Event-driven stagger launches Fold 3 after Fold 2 has entered resumed Epoch 101.
+- Event-driven stagger launches Fold 3 after Fold 2 completes resumed Epoch 100.
 - Continuous 15s RAM / GPU / CPU telemetry; records explicit reassessment flags if peak RAM >= 25 GiB,
   any CUDA/OOM error occurs, or sustained steady-state epoch duration exceeds 300s.
 """
@@ -166,7 +166,7 @@ class DualFoldBlockWorker:
         self.fold_res = self.parent_res / f"fold_{fold}"
         self.proc: subprocess.Popen | None = None
         self.thread: threading.Thread | None = None
-        self.reached_epoch1 = threading.Event()
+        self.first_resumed_epoch_completed = threading.Event()
         self.finished_event = threading.Event()
         self.epoch_times: dict[int, float] = {}
         self.first_seen_epoch: int | None = None
@@ -257,8 +257,6 @@ class DualFoldBlockWorker:
                             self.first_seen_epoch = ep
                             assert ep == START_EPOCH, f"FATAL Fold {self.fold}: Expected resumed Epoch {START_EPOCH}, got {ep}"
                         self.last_seen_epoch = ep
-                        if ep >= 1:
-                            self.reached_epoch1.set()
                         if ep > 0 and (ep % 10 == 0 or ep == TARGET_STOP_EPOCH):
                             synced = self.sync_once()
                             ram_tot, ram_used, _ = read_mem_gib()
@@ -289,6 +287,8 @@ class DualFoldBlockWorker:
                         sec = float(m_et.group(1))
                         self.epoch_times[self.last_seen_epoch] = sec
                         self.last_completed_epoch = self.last_seen_epoch
+                        if self.last_seen_epoch == START_EPOCH:
+                            self.first_resumed_epoch_completed.set()
                         self.over_300_consecutive = self.over_300_consecutive + 1 if sec > 300.0 else 0
                         if self.over_300_consecutive >= 5:
                             self.stop_reason = "safety_stop_five_consecutive_epochs_over_300s"
@@ -418,12 +418,12 @@ def main() -> None:
     w3 = DualFoldBlockWorker(3, 1, preproc_dir, raw_dir, work_results[3], out_f3, work / "inductor_f3", t_start)
 
     try:
-        # Event-driven stagger: launch Fold 2 on GPU 0 first and wait for resumed Epoch 101.
+        # Event-driven stagger: launch Fold 2 on GPU 0 and wait for resumed Epoch 100 to finish.
         w2.start()
-        print("[STAGGER] Waiting for Fold 2 (GPU 0) to enter resumed training...", flush=True)
-        assert w2.reached_epoch1.wait(timeout=900), "Fold 2 failed to enter resumed training within 15 minutes!"
+        print("[STAGGER] Waiting for Fold 2 (GPU 0) to complete resumed Epoch 100...", flush=True)
+        assert w2.first_resumed_epoch_completed.wait(timeout=900), "Fold 2 did not complete resumed Epoch 100 within 15 minutes!"
         stagger_sec = round(time.time() - w2.start_wall, 1)
-        print(f"[STAGGER OK] Fold 2 entered Epoch 1 after {stagger_sec}s. Launching Fold 3 on GPU 1...", flush=True)
+        print(f"[STAGGER OK] Fold 2 completed Epoch 100 after {stagger_sec}s. Launching Fold 3 on GPU 1...", flush=True)
 
         w3.start()
 
