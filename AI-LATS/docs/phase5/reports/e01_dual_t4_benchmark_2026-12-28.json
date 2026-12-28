@@ -1,0 +1,68 @@
+{
+  "schema": "ailats.e01_dual_t4_concurrency_benchmark.v1",
+  "throwaway_weights_discarded": true,
+  "held_out_test74_excluded": true,
+  "preprocessed_archive_sha256": "969a2ffd16a61e5232e348ff22a944b60c32d4114a09ff50cf64080e9c63803e",
+  "trainer": "nnUNetTrainer_250epochs",
+  "nnUNet_n_proc_DA_per_fold": 2,
+  "stagger_mode": "event_driven_after_fold2_epoch0_compile",
+  "stagger_seconds": 315.8,
+  "fold2_gpu0": {
+    "compile_enabled": true,
+    "all_epoch_times_sec": {
+      "0": 271.75,
+      "1": 296.87,
+      "2": 287.64,
+      "3": 297.57,
+      "4": 310.41,
+      "5": 296.48
+    },
+    "steady_state_concurrent_epochs_sec": {
+      "2": 287.64,
+      "3": 297.57,
+      "4": 310.41,
+      "5": 296.48
+    },
+    "steady_state_mean_sec": 298.02,
+    "errors": []
+  },
+  "fold3_gpu1": {
+    "compile_enabled": true,
+    "all_epoch_times_sec": {
+      "0": 436.81,
+      "1": 300.77,
+      "2": 294.88,
+      "3": 283.35,
+      "4": 294.84
+    },
+    "steady_state_concurrent_epochs_sec": {
+      "2": 294.88,
+      "3": 283.35,
+      "4": 294.84
+    },
+    "steady_state_mean_sec": 291.02,
+    "errors": []
+  },
+  "telemetry_summary": {
+    "sample_count": 385,
+    "system_ram_total_gib": 31.346,
+    "system_ram_peak_used_gib": 12.767,
+    "gpu0_peak_vram_mib": 7433.0,
+    "gpu1_peak_vram_mib": 7433.0,
+    "gpu0_mean_util_pct": 63.4,
+    "gpu1_mean_util_pct": 55.7,
+    "cpu_mean_util_pct": 93.4,
+    "cpu_max_util_pct": 100.0,
+    "cpu_max_loadavg_1m": 7.59
+  },
+  "go_nogo_evaluation": {
+    "verdict": "CONDITIONAL",
+    "recommendation": "286-300 s/epoch: budget startup, validation, and archival overhead before deciding dual-fold vs single-GPU.",
+    "suggested_session_schedule": "100 + 100 + 50 epoch blocks (tight weekly quota budget)",
+    "ram_investigation_flag_24gib": false,
+    "est_hours_100_epochs": 8.28,
+    "est_hours_150_epochs": 12.42,
+    "est_hours_250_epochs": 20.7
+  },
+  "total_wall_seconds": 2037.4
+}
