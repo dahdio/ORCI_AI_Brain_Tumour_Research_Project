@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowRight, GitBranch, Scan, ShieldCheck } from "lucide-react";
+import { GitBranch, Scan, ShieldCheck } from "lucide-react";
 import { useCaseContext } from "../../context/CaseContext";
 import { StatusBadge } from "../../components/common/StatusBadge";
 
@@ -31,7 +31,7 @@ export const CaseOverviewPage: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-[#1B2938]">
-            Case Overview — <span className="font-mono-tech">{c.case_code}</span>
+            Case Overview: <span className="font-mono-tech">{c.case_code}</span>
           </h1>
           <p className="text-sm text-[#526477]">
             Subject <span className="font-mono-tech">{subject.external_subject_id}</span> ·{" "}
@@ -224,7 +224,6 @@ export const CaseOverviewPage: React.FC = () => {
               className="neu-btn inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold text-[#1B2938] cursor-pointer"
             >
               <span>Segmentation Workspace</span>
-              <ArrowRight className="h-3.5 w-3.5" />
             </button>
             <button
               type="button"
@@ -232,7 +231,6 @@ export const CaseOverviewPage: React.FC = () => {
               className="neu-btn inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold text-[#1B2938] cursor-pointer"
             >
               <span>ADC Habitat Analysis</span>
-              <ArrowRight className="h-3.5 w-3.5" />
             </button>
             <button
               type="button"
@@ -240,7 +238,6 @@ export const CaseOverviewPage: React.FC = () => {
               className="neu-btn inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold text-[#1B2938] cursor-pointer"
             >
               <span>RT Eligibility Gate</span>
-              <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
         </section>

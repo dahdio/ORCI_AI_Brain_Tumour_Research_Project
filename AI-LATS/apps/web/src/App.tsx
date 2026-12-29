@@ -30,7 +30,7 @@ const AuthenticatedWorkstation: React.FC = () => {
           <div className="text-base font-bold tracking-tight">AI-LATS Workstation</div>
           <p className="text-xs text-[#526477]">
             {wakingUp
-              ? "Waking up the private research API server (free tier cold start may take ~30–50 s)…"
+              ? "Waking up the private research API server (free tier cold start may take ~30 to 50 s)…"
               : "Checking session…"}
           </p>
         </div>

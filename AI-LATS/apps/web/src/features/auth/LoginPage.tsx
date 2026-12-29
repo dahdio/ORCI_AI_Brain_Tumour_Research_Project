@@ -93,7 +93,7 @@ export const LoginPage: React.FC = () => {
 
             {slowWakeNotice && (
               <div className="rounded-xl border border-[#9CD9D2] bg-[#D9F1EE] px-3.5 py-2.5 text-xs text-[#115E63]">
-                Waking up the private research API server (free tier cold start can take ~30–50 seconds)…
+                Waking up the private research API server (free tier cold start can take ~30 to 50 seconds)…
               </div>
             )}
 

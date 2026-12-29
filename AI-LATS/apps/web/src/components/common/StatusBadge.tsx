@@ -11,11 +11,11 @@ interface StatusBadgeProps {
 }
 
 const TONE_STYLES: Record<BadgeTone, string> = {
-  ready: "bg-[#D9F1EE] text-[#115E63] border-[#9CD9D2]",
-  pending: "bg-[#E6EDF4] text-[#2F5978] border-[#C5D6E6]",
-  blocked: "bg-[#FBEAE9] text-[#991B1B] border-[#F2C3C0]",
-  warning: "bg-[#FEF3DC] text-[#92400E] border-[#F6D59B]",
-  info: "bg-[#EEF2F6] text-[#334155] border-[#CBD5E1]",
+  ready: "bg-[#167D83] text-white border-[#167D83]",
+  pending: "bg-[#3478A5] text-white border-[#3478A5]",
+  blocked: "bg-[#B91C1C] text-white border-[#B91C1C]",
+  warning: "bg-[#B45309] text-white border-[#B45309]",
+  info: "bg-[#475569] text-white border-[#475569]",
 };
 
 export const StatusBadge: React.FC<StatusBadgeProps> = ({

@@ -15,13 +15,20 @@ import {
 import type { CaseSegmentationItem } from "../../types/api.generated";
 
 type ViewMode = "ai" | "reference" | "difference";
+const REGION_NAMES: Record<string, string> = {
+  WT: "Whole tumour",
+  TC: "Tumour core",
+  ET: "Active tumour",
+  NCR_NET: "Necrotic area",
+  ED: "Swelling",
+};
 
 export const SegmentationWorkspacePage: React.FC = () => {
   const { activeCaseId, activeCaseDetail } = useCaseContext();
   const [segs, setSegs] = useState<CaseSegmentationItem[]>([]);
   const [selectedSegId, setSelectedSegId] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<ViewMode>("ai");
-  const [reviewerId, setReviewerId] = useState("researcher_orci");
+  const [reviewerId, setReviewerId] = useState("");
   const [reviewNotes, setReviewNotes] = useState("");
   const [reviewBusy, setReviewBusy] = useState(false);
   const [reviewFeedback, setReviewFeedback] = useState<string | null>(null);
@@ -156,7 +163,7 @@ export const SegmentationWorkspacePage: React.FC = () => {
         notes: reviewNotes.trim() || undefined,
       });
       await loadSegs(activeCaseId);
-      setReviewFeedback(`Saved review status '${statusChoice}' in PostgreSQL 19.`);
+      setReviewFeedback(`Review saved: ${statusChoice === "approved" ? "approved" : "flagged for review"}.`);
     } finally {
       setReviewBusy(false);
     }
@@ -194,16 +201,11 @@ export const SegmentationWorkspacePage: React.FC = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="inline-block rounded-md bg-[#D9F1EE] px-2 py-0.5 text-[11px] font-semibold text-[#115E63] border border-[#9CD9D2] mb-1">
-            Experiments E01 (nnU-Net V2) &amp; E02 (MONAI SegResNet) · Phase 5
-          </span>
           <h1 className="text-2xl font-semibold tracking-tight text-[#1B2938]">
-            AI Segmentation Workspace
+            Tumour Outline Review
           </h1>
           <p className="text-sm text-[#526477]">
-            Compare predicted 3D masks against radiological reference labels in synchronized
-            physical coordinates, inspect per-compartment metrics, and record versioned research
-            review decisions.
+            Review computer-generated tumour outlines and compare them with the study outlines.
           </p>
         </div>
 
@@ -211,9 +213,9 @@ export const SegmentationWorkspacePage: React.FC = () => {
         <div className="flex items-center gap-1.5">
           {(
             [
-              ["ai", "AI Prediction"],
-              ["reference", "Reference Mask"],
-              ["difference", "Difference Map (TP/FP/FN)"],
+              ["ai", "AI Outline"],
+              ["reference", "Study Outline"],
+              ["difference", "Compare Outlines"],
             ] as const
           ).map(([m, label]) => (
             <button
@@ -230,12 +232,12 @@ export const SegmentationWorkspacePage: React.FC = () => {
         </div>
       </div>
 
-      {!hasAiPred && (
+      {activeCaseDetail && !hasAiPred && (
         <BlockedStateCard
-          title="No AI Prediction Registered for This Case Yet"
-          requirementFailed="No `ai_predicted` segmentation run exists for the active case in PostgreSQL 19."
-          artifactOrMetadataCause="E01 (nnU-Net V2) or E02 (MONAI SegResNet) inference has not been imported for this specific case yet (check held-out smoke cases UCSF-PDGM-0176 / UCSF-PDGM-0178)."
-          resolutionAction="Select an evaluated pilot test case from the Active Pilot Case dropdown above, or run the Phase 5 Colab GPU notebook."
+          title="No AI outline is available for this case yet"
+          requirementFailed="There is no computer-generated tumour outline for the selected case."
+          artifactOrMetadataCause="The computer has not created an outline for this case yet."
+          resolutionAction="Choose a case with an AI outline, or view the study outline instead."
         />
       )}
 
@@ -244,15 +246,15 @@ export const SegmentationWorkspacePage: React.FC = () => {
         <div className="xl:col-span-8 space-y-2.5">
           {viewMode === "difference" && (
             <div className="neu-panel rounded-xl px-3.5 py-2 flex flex-wrap items-center gap-4 text-xs">
-              <span className="font-semibold text-[#1B2938]">Difference Map Legend:</span>
+          <span className="font-semibold text-[#1B2938]">Comparison colors:</span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-sm bg-[#10B981]" /> True Positive (Match)
+                <span className="h-2.5 w-2.5 rounded-sm bg-[#10B981]" /> Both outlines
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-sm bg-[#F59E0B]" /> False Positive (Over-seg)
+                <span className="h-2.5 w-2.5 rounded-sm bg-[#F59E0B]" /> AI outline only
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-sm bg-[#EF4444]" /> False Negative (Missed)
+                <span className="h-2.5 w-2.5 rounded-sm bg-[#EF4444]" /> Study outline only
               </span>
             </div>
           )}
@@ -262,12 +264,8 @@ export const SegmentationWorkspacePage: React.FC = () => {
             maskVolume={displayMask}
             referenceMaskVolume={refMaskVol}
             compareMode={compareMode}
-            modalityLabel={`${activeCaseDetail?.case.case_code ?? "CASE"} · T1ce · ${
-              viewMode === "difference"
-                ? "DIFF MAP"
-                : viewMode === "reference"
-                  ? "REFERENCE"
-                  : activeSeg?.model_version?.architecture ?? activeSeg?.source_type ?? "MASK"
+            modalityLabel={`${activeCaseDetail ? `Case ${activeCaseDetail.case.case_code}` : "No case selected"} · T1 scan with contrast · ${
+              viewMode === "difference" ? "Outline comparison" : viewMode === "reference" ? "Study outline" : "AI outline"
             }`}
             loading={loadingImg}
             loadError={imgErr}
@@ -280,12 +278,11 @@ export const SegmentationWorkspacePage: React.FC = () => {
           <section className="neu-card rounded-2xl p-4 space-y-2.5">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1B2938]">
               <Layers className="h-4 w-4 text-[#167D83]" />
-              <span>Segmentation Versions ({segs.length})</span>
+              <span>Available outlines ({segs.length})</span>
             </div>
             <div className="space-y-1.5">
               {segs.map((s) => {
                 const selected = s.id === activeSeg?.id;
-                const mv = s.model_version as Record<string, unknown> | null;
                 return (
                   <button
                     key={s.id}
@@ -299,11 +296,17 @@ export const SegmentationWorkspacePage: React.FC = () => {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-semibold">
-                        {mv ? `${String(mv.name)} (${String(mv.version_tag)})` : s.source_type}
+                        {s.source_type === "ai_predicted"
+                          ? "AI-generated outline"
+                          : s.source_type === "dataset_reference"
+                            ? "Study outline"
+                            : s.source_type === "expert_edited"
+                              ? "Reviewed outline"
+                              : "Tumour outline"}
                       </span>
                       <StatusBadge
                         compact
-                        label={`v${s.version_number} · ${s.review_status}`}
+                        label={`Version ${s.version_number} · ${s.review_status === "approved" ? "approved" : s.review_status === "flagged" ? "flagged" : "not reviewed"}`}
                         tone={
                           s.review_status === "approved"
                             ? "ready"
@@ -312,9 +315,6 @@ export const SegmentationWorkspacePage: React.FC = () => {
                               : "info"
                         }
                       />
-                    </div>
-                    <div className="mt-1 font-mono-tech text-[10px] opacity-80">
-                      SHA-256: {s.sha256.slice(0, 14)}… · {s.source_type}
                     </div>
                   </button>
                 );
@@ -326,11 +326,11 @@ export const SegmentationWorkspacePage: React.FC = () => {
           <section className="neu-card rounded-2xl p-4 space-y-2.5">
             <div className="flex items-center justify-between">
               <h2 className="text-xs font-semibold uppercase tracking-wide text-[#526477]">
-                Per-Compartment Metrics (Physical mm)
+                Outline comparison scores
               </h2>
               <StatusBadge
                 compact
-                label={compartments ? "Affine Verified" : "Not Evaluated"}
+                label={compartments ? "Available" : "Not available"}
                 tone={compartments ? "ready" : "info"}
               />
             </div>
@@ -340,12 +340,12 @@ export const SegmentationWorkspacePage: React.FC = () => {
                 <table className="w-full text-left text-[11px] font-mono-tech">
                   <thead>
                     <tr className="border-b border-[#DCE4EC] text-[#526477]">
-                      <th className="py-1.5 pr-2">Comp.</th>
-                      <th className="py-1.5 pr-2">Dice</th>
-                      <th className="py-1.5 pr-2">IoU</th>
-                      <th className="py-1.5 pr-2">HD95 (mm)</th>
-                      <th className="py-1.5 pr-2">Sens.</th>
-                      <th className="py-1.5">ΔVol (cc)</th>
+                      <th className="py-1.5 pr-2">Tumour area</th>
+                      <th className="py-1.5 pr-2" title="How much the outlines overlap">Overlap</th>
+                      <th className="py-1.5 pr-2" title="How closely the outlines match">Match</th>
+                      <th className="py-1.5 pr-2" title="Distance between the outline edges">Edge distance (mm)</th>
+                      <th className="py-1.5 pr-2" title="How often the outline captures the study outline">Detection</th>
+                      <th className="py-1.5">Size difference</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E4EBF2]">
@@ -354,7 +354,9 @@ export const SegmentationWorkspacePage: React.FC = () => {
                       if (!m) return null;
                       return (
                         <tr key={k}>
-                          <td className="py-1.5 pr-2 font-bold text-[#1B2938]">{k}</td>
+                          <td className="py-1.5 pr-2 font-bold text-[#1B2938]">
+                            {REGION_NAMES[k] ?? k}
+                          </td>
                           <td className="py-1.5 pr-2 font-semibold text-[#167D83]">
                             {Number(m.dice).toFixed(3)}
                           </td>
@@ -374,8 +376,7 @@ export const SegmentationWorkspacePage: React.FC = () => {
               </div>
             ) : (
               <div className="rounded-xl bg-[#EEF2F6] p-3 text-xs text-[#526477]">
-                Not evaluated for the selected mask. Select an <code>ai_predicted</code> run to view
-                Dice, IoU, HD95 (mm), Surface Dice, Sensitivity, Specificity, and Volume Error.
+                Scores appear when an AI-generated tumour outline is available.
               </div>
             )}
           </section>
@@ -385,20 +386,20 @@ export const SegmentationWorkspacePage: React.FC = () => {
             <section className="neu-card rounded-2xl p-4 space-y-2.5 text-xs">
               <div className="flex items-center gap-1.5 font-semibold text-[#1B2938]">
                 <ShieldCheck className="h-4 w-4 text-[#167D83]" />
-                <span>Research Review &amp; Versioned Audit</span>
+                <span>Review this outline</span>
               </div>
               <input
                 type="text"
                 value={reviewerId}
                 onChange={(e) => setReviewerId(e.target.value)}
-                placeholder="Reviewer ID"
+                placeholder="Your name or initials"
                 className="neu-inset w-full rounded-xl px-3 py-1.5 text-xs font-mono-tech"
               />
               <textarea
                 rows={2}
                 value={reviewNotes}
                 onChange={(e) => setReviewNotes(e.target.value)}
-                placeholder="Visual alignment or anatomical review notes…"
+                placeholder="What would you like to note about this outline?"
                 className="neu-inset w-full rounded-xl px-3 py-1.5 text-xs"
               />
               <div className="flex flex-wrap gap-1.5">
@@ -418,7 +419,7 @@ export const SegmentationWorkspacePage: React.FC = () => {
                   className="neu-btn inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold text-[#92400E] cursor-pointer disabled:opacity-50"
                 >
                   <Flag className="h-3.5 w-3.5" />
-                  <span>Flag Region</span>
+                  <span>Flag for Review</span>
                 </button>
                 <button
                   type="button"
@@ -427,7 +428,7 @@ export const SegmentationWorkspacePage: React.FC = () => {
                   className="neu-btn inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold text-[#3478A5] cursor-pointer disabled:opacity-50"
                 >
                   <CopyPlus className="h-3.5 w-3.5" />
-                  <span>New Edited Version</span>
+                  <span>Save Edited Outline</span>
                 </button>
               </div>
               {reviewFeedback && (

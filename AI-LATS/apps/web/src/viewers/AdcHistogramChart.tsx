@@ -14,7 +14,7 @@ export const AdcHistogramChart: React.FC<AdcHistogramChartProps> = ({
   counts,
   percentilesMm2s,
   kmeansCentroidsMm2s,
-  title = "Intratumoral Calibrated ADC Distribution (mm²/s)",
+  title = "Diffusion scan values",
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -56,26 +56,26 @@ export const AdcHistogramChart: React.FC<AdcHistogramChartProps> = ({
       });
     };
 
-    addMarker(percentilesMm2s.Q10, "Q10", "#64748B", "dot", 0.96);
-    addMarker(percentilesMm2s.Q20, "Q20", "#3478A5", "dot", 0.84);
-    addMarker(percentilesMm2s.Q25, "Q25", "#167D83", "solid", 1.04);
+    addMarker(percentilesMm2s.Q10, "Lowest 10%", "#64748B", "dot", 0.96);
+    addMarker(percentilesMm2s.Q20, "Lowest 20%", "#3478A5", "dot", 0.84);
+    addMarker(percentilesMm2s.Q25, "Lowest 25%", "#167D83", "solid", 1.04);
 
     if (kmeansCentroidsMm2s.length >= 3) {
-      addMarker(kmeansCentroidsMm2s[0], "H1 (Low)", "#DC2626", "dash", 0.72);
-      addMarker(kmeansCentroidsMm2s[1], "H2 (Mid)", "#D97706", "dash", 0.92);
-      addMarker(kmeansCentroidsMm2s[2], "H3 (High)", "#2563EB", "dash", 0.82);
+      addMarker(kmeansCentroidsMm2s[0], "Lowest group", "#DC2626", "dash", 0.72);
+      addMarker(kmeansCentroidsMm2s[1], "Middle group", "#D97706", "dash", 0.92);
+      addMarker(kmeansCentroidsMm2s[2], "Highest group", "#2563EB", "dash", 0.82);
     }
 
     const trace: Plotly.Data = {
       type: "bar",
       x: binCentersMm2s,
       y: counts,
-      name: "ADC Voxels",
+      name: "Scan points",
       marker: {
         color: "rgba(22, 125, 131, 0.45)",
         line: { color: "#167D83", width: 1 },
       },
-      hovertemplate: "ADC: %{x:.6f} mm²/s<br>Voxels: %{y}<extra></extra>",
+      hovertemplate: "Diffusion value: %{x:.6f} mm²/s<br>Image points: %{y}<extra></extra>",
     };
 
     const layout: Partial<Plotly.Layout> = {
@@ -85,12 +85,12 @@ export const AdcHistogramChart: React.FC<AdcHistogramChartProps> = ({
       margin: { t: 42, r: 20, b: 48, l: 55 },
       height: 320,
       xaxis: {
-        title: { text: "Calibrated Physical ADC (mm²/s)", font: { size: 11, color: "#526477" } },
+        title: { text: "Diffusion value (mm²/s)", font: { size: 11, color: "#526477" } },
         gridcolor: "#E4EBF2",
         tickformat: ".4f",
       },
       yaxis: {
-        title: { text: "Voxel Count", font: { size: 11, color: "#526477" } },
+        title: { text: "Number of image points", font: { size: 11, color: "#526477" } },
         gridcolor: "#E4EBF2",
       },
       shapes,

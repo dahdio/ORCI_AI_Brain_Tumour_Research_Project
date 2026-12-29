@@ -1,5 +1,5 @@
 import React from "react";
-import { ShieldAlert, ArrowRight } from "lucide-react";
+import { ShieldAlert } from "lucide-react";
 
 interface BlockedStateCardProps {
   title: string;
@@ -11,8 +11,7 @@ interface BlockedStateCardProps {
 }
 
 /**
- * Enforces Blueprint Section 5.2: every blocked operation MUST explain
- * (1) what requirement failed, (2) which artifact/metadata caused it, and (3) what resolves it.
+ * Explains in plain language why an item is unavailable and what can be done next.
  */
 export const BlockedStateCard: React.FC<BlockedStateCardProps> = ({
   title,
@@ -32,20 +31,20 @@ export const BlockedStateCard: React.FC<BlockedStateCardProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-semibold text-[#1B2938]">{title}</h3>
             <span className="rounded-full bg-[#FEF3DC] px-2.5 py-0.5 text-[11px] font-semibold text-[#92400E] border border-[#F6D59B]">
-              Scientifically Gated · Not Available
+              Not available
             </span>
           </div>
           <dl className="grid gap-1.5 text-xs text-[#3D4F61] sm:grid-cols-3 pt-1">
             <div className="rounded-xl bg-[#EEF2F6] p-2.5 border border-[#DCE4EC]">
-              <dt className="font-semibold text-[#1B2938] mb-0.5">1. Requirement Not Met</dt>
+              <dt className="font-semibold text-[#1B2938] mb-0.5">What is missing</dt>
               <dd>{requirementFailed}</dd>
             </div>
             <div className="rounded-xl bg-[#EEF2F6] p-2.5 border border-[#DCE4EC]">
-              <dt className="font-semibold text-[#1B2938] mb-0.5">2. Artifact / Metadata Cause</dt>
+              <dt className="font-semibold text-[#1B2938] mb-0.5">Why it is unavailable</dt>
               <dd>{artifactOrMetadataCause}</dd>
             </div>
             <div className="rounded-xl bg-[#EEF2F6] p-2.5 border border-[#DCE4EC]">
-              <dt className="font-semibold text-[#1B2938] mb-0.5">3. Resolution Path</dt>
+              <dt className="font-semibold text-[#1B2938] mb-0.5">What you can do</dt>
               <dd>{resolutionAction}</dd>
             </div>
           </dl>
@@ -57,7 +56,6 @@ export const BlockedStateCard: React.FC<BlockedStateCardProps> = ({
                 className="neu-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold text-[#167D83] cursor-pointer"
               >
                 <span>{ctaLabel}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
           )}

@@ -18,10 +18,9 @@ export const ModelRegistryPage: React.FC = () => {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#1B2938]">Model Registry</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-[#1B2938]">AI Model Results</h1>
         <p className="text-sm text-[#526477]">
-          Immutable versioned AI model checkpoints (SHA-256 verified), input channel contracts,
-          pinned frameworks, and compute environment provenance.
+          See which computer models have been tested to find tumour outlines and how their results compare.
         </p>
       </div>
 
@@ -29,30 +28,27 @@ export const ModelRegistryPage: React.FC = () => {
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-[#167D83]" />
           <h2 className="text-base font-semibold text-[#1B2938]">
-            Registered Model Versions ({models.length})
+            Tested Models ({models.length})
           </h2>
         </div>
 
         {loading ? (
           <div className="py-6 text-center text-xs text-[#526477]">
-            Querying PostgreSQL 19 model_versions…
+            Loading model results…
           </div>
         ) : models.length === 0 ? (
           <div className="rounded-xl bg-[#EEF2F6] border border-[#DCE4EC] p-5 text-xs text-[#526477]">
-            No trained model checkpoints registered yet. Run the Phase 5 smoke pipeline or Colab GPU
-            E01/E02 training notebooks to register verified checkpoints.
+            No AI model results have been saved yet.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-[#DCE4EC] text-[11px] uppercase text-[#526477]">
                 <tr>
-                  <th className="py-2 pr-3">Model / Tag</th>
-                  <th className="py-2 pr-3">Architecture</th>
-                  <th className="py-2 pr-3">Framework</th>
-                  <th className="py-2 pr-3">Channels</th>
-                  <th className="py-2 pr-3">Checkpoint SHA-256</th>
-                  <th className="py-2 pr-3">Compute</th>
+                  <th className="py-2 pr-3">Model</th>
+                  <th className="py-2 pr-3">Model type</th>
+                  <th className="py-2 pr-3">MRI scans used</th>
+                  <th className="py-2 pr-3">Computer used</th>
                   <th className="py-2">Status</th>
                 </tr>
               </thead>
@@ -62,26 +58,27 @@ export const ModelRegistryPage: React.FC = () => {
                   return (
                     <tr key={mv.id}>
                       <td className="py-2.5 pr-3">
-                        <div className="font-semibold text-[#1B2938]">{mv.name}</div>
-                        <div className="font-mono-tech text-[11px] text-[#167D83]">
-                          {mv.version_tag}
+                        <div className="font-semibold text-[#1B2938]">
+                          {mv.name.toLowerCase().includes("e01")
+                            ? "Tumour outline model A"
+                            : mv.name.toLowerCase().includes("e02")
+                              ? "Tumour outline model B"
+                              : "Tumour outline model"}
                         </div>
                       </td>
-                      <td className="py-2.5 pr-3 font-mono-tech">{mv.architecture}</td>
-                      <td className="py-2.5 pr-3 text-[#526477]">{mv.framework}</td>
-                      <td className="py-2.5 pr-3 font-mono-tech text-[11px]">
-                        {mv.input_channels.join(", ")}
+                      <td className="py-2.5 pr-3 text-[#526477]">AI tumour outline</td>
+                      <td className="py-2.5 pr-3">
+                        {mv.input_channels.map((channel) =>
+                          channel === "T1ce" ? "T1 with contrast" : channel === "FLAIR" ? "FLAIR" : channel,
+                        ).join(", ")}
                       </td>
-                      <td className="py-2.5 pr-3 font-mono-tech text-[11px] text-[#526477]">
-                        {mv.checkpoint_sha256 ? `${mv.checkpoint_sha256.slice(0, 14)}…` : "N/A"}
-                      </td>
-                      <td className="py-2.5 pr-3 text-[11px] text-[#3B4E62]">
-                        {String(env.gpu ?? env.runtime ?? "Verified")}
+                      <td className="py-2.5 pr-3 text-[#3B4E62]">
+                        {env.gpu ? "Cloud computer" : env.runtime ? "This computer" : "Not listed"}
                       </td>
                       <td className="py-2.5">
                         <StatusBadge
                           compact
-                          label={mv.status}
+                          label={mv.status === "evaluated" ? "Results available" : "Registered"}
                           tone={mv.status === "evaluated" ? "ready" : "info"}
                         />
                       </td>

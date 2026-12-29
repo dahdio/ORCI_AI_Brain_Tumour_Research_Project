@@ -67,8 +67,24 @@ function drawDoseCanvas(
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const val = grid[r][c];
-      let [red, green, blue] =
-        mode === "dose" ? hotColor(val, scaleMax) : divergingColor(val, scaleMax);
+      // Give the dose wash an anatomical frame so it reads as a brain slice,
+      // rather than a coloured island floating on a black square.
+      const x = (c / Math.max(1, cols - 1) - 0.5) * 2;
+      const y = (r / Math.max(1, rows - 1) - 0.5) * 2;
+      const theta = Math.atan2(y, x);
+      const radius = Math.sqrt(x * x / 0.82 + y * y / 1.05);
+      const fold = 1 + 0.035 * Math.sin(5 * theta) + 0.018 * Math.sin(9 * theta + 0.7);
+      const inBrain = radius < fold;
+      const ventricle = (x / 0.19) ** 2 + (y / 0.34) ** 2 < 1;
+      const texture = Math.sin(17 * x + 4 * y) * Math.cos(13 * y - 2 * x);
+      const tissue = inBrain ? (ventricle ? 18 : 42 + 10 * texture + 9 * (1 - radius)) : 8;
+      const doseColor = mode === "dose" ? hotColor(val, scaleMax) : divergingColor(val, scaleMax);
+      const overlay = mode === "dose"
+        ? Math.min(0.88, 0.18 + 0.7 * Math.max(0, val) / Math.max(scaleMax, 1))
+        : Math.min(0.9, 0.18 + 0.72 * Math.abs(val) / Math.max(scaleMax, 1));
+      let red = tissue * (1 - overlay) + doseColor[0] * overlay;
+      let green = tissue * (1 - overlay) + doseColor[1] * overlay;
+      let blue = tissue * (1 - overlay) + doseColor[2] * overlay;
 
       // Subtle edge highlight for anatomical contours
       const isEdge = (m?: number[][] | null) => {
@@ -176,8 +192,8 @@ export const DoseDifferencePanel: React.FC<DoseDifferencePanelProps> = ({
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {[
-          { label: "Entity 2 — Plan A (Conventional Gy)", ref: refA, sub: `0 – ${globalMaxGy} Gy` },
-          { label: "Entity 3 — Plan B (ADC-SIB Gy)", ref: refB, sub: `0 – ${globalMaxGy} Gy` },
+          { label: "Entity 2: Plan A (Conventional Gy)", ref: refA, sub: `0 to ${globalMaxGy} Gy` },
+          { label: "Entity 3: Plan B (ADC-SIB Gy)", ref: refB, sub: `0 to ${globalMaxGy} Gy` },
           {
             label: "Dose Difference (Plan B − Plan A)",
             ref: refDiff,
@@ -194,8 +210,8 @@ export const DoseDifferencePanel: React.FC<DoseDifferencePanelProps> = ({
             <div className="flex items-center justify-center bg-[#070D14] py-1">
               <canvas
                 ref={item.ref}
-                className="w-full max-w-[230px] aspect-square rounded border border-[#1E293B]"
-                style={{ imageRendering: "pixelated" }}
+                className="w-full max-w-[280px] aspect-square rounded border border-[#1E293B]"
+                style={{ imageRendering: "auto" }}
               />
             </div>
             <div className="text-[10px] font-mono-tech text-[#94A3B8] text-center">{item.sub}</div>

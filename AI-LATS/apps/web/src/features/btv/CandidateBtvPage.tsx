@@ -72,16 +72,11 @@ export const CandidateBtvPage: React.FC = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="inline-block rounded-md bg-[#FEF3DC] px-2 py-0.5 text-[11px] font-semibold text-[#92400E] border border-[#F6D59B] mb-1">
-            Experiment E03 Output · Candidate Low-ADC Habitat / Imaging-Derived BTV
-          </span>
           <h1 className="text-2xl font-semibold tracking-tight text-[#1B2938]">
-            Candidate BTV Review &amp; 3D Spatial Containment
+            Tumour Target Area Preview
           </h1>
           <p className="text-sm text-[#526477]">
-            Inspect pre-filter vs. post-filter imaging-derived candidate BTVs (
-            <span className="font-mono-tech">BTV = TumourMask ∩ LowADCMask</span>) with 100%
-            geometric containment verification and VTK.js 3D surface rendering.
+            View a possible target area where the tumour overlaps with a diffusion MRI region that may contain more densely packed cells. This is a research estimate, not a treatment plan.
           </p>
         </div>
 
@@ -94,7 +89,7 @@ export const CandidateBtvPage: React.FC = () => {
             }`}
           >
             <Layers className="h-3.5 w-3.5" />
-            <span>Active Case ({activeCaseDetail?.case.case_code ?? "None"})</span>
+            <span>Selected Case</span>
           </button>
           <button
             type="button"
@@ -104,7 +99,7 @@ export const CandidateBtvPage: React.FC = () => {
             }`}
           >
             <Box className="h-3.5 w-3.5" />
-            <span>Calibrated Phantom 3D BTV</span>
+            <span>Test 3D Example</span>
           </button>
         </div>
       </div>
@@ -113,19 +108,19 @@ export const CandidateBtvPage: React.FC = () => {
         <div className="rounded-xl border border-[#F6D59B] bg-[#FEF3DC] px-4 py-2.5 flex items-center gap-2 text-xs text-[#92400E]">
           <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>
-            <strong>Downstream RT Plans Marked Stale:</strong> {caseBtvs.stale_rt_plans_count}{" "}
-            radiotherapy plan(s) reference an older BTV version and must be re-run before comparison.
+            <strong>Saved plan comparisons need an update:</strong> {caseBtvs.stale_rt_plans_count}{" "}
+            saved plan(s) use an older target area.
           </span>
         </div>
       )}
 
       {sourceMode === "case" && !loading && !latestCaseBtv ? (
         <BlockedStateCard
-          title="No Candidate BTV Generated for Active Case"
-          requirementFailed="A verified calibrated ADC habitat analysis (E03) must complete before deriving a candidate BTV."
-          artifactOrMetadataCause={`Case ${activeCaseDetail?.case.case_code ?? "selected"} currently has 0 persisted btv_results in PostgreSQL 19.`}
-          resolutionAction="Run Dual E03 on a calibrated case under ADC Habitat, OR switch to 'Calibrated Phantom 3D BTV' to inspect live VTK.js 3D surfaces and containment validation."
-          ctaLabel="Inspect Calibrated Phantom 3D BTV"
+          title="No target area is ready for this case"
+          requirementFailed="A prepared and checked diffusion scan is needed to find a possible target area."
+          artifactOrMetadataCause="This case does not have a completed target-area analysis yet."
+          resolutionAction="Choose Test 3D Example to explore the view, or analyze a case with a prepared and checked diffusion scan."
+          ctaLabel="Open Test 3D Example"
           onCtaClick={() => setSourceMode("phantom")}
         />
       ) : (
@@ -135,7 +130,7 @@ export const CandidateBtvPage: React.FC = () => {
             {sourceMode === "phantom" && (
               <div className="neu-card rounded-2xl p-3 flex flex-wrap items-center gap-3 text-xs">
                 <label className="flex items-center gap-1.5 font-medium text-[#3B4E62]">
-                  <span>Derivation Rule:</span>
+                  <span>How to choose the area:</span>
                   <select
                     value={btvMethod}
                     onChange={(e) =>
@@ -143,14 +138,14 @@ export const CandidateBtvPage: React.FC = () => {
                     }
                     className="neu-inset rounded-xl px-2.5 py-1 font-semibold text-[#1B2938]"
                   >
-                    <option value="Q25">Tumour ∩ Q25 Low-ADC</option>
-                    <option value="Q20">Tumour ∩ Q20 Low-ADC</option>
-                    <option value="Q10">Tumour ∩ Q10 Low-ADC</option>
-                    <option value="KMEANS_H1">Tumour ∩ K-Means H1</option>
+                    <option value="Q25">Lowest 25% of scan values in tumour</option>
+                    <option value="Q20">Lowest 20% of scan values in tumour</option>
+                    <option value="Q10">Lowest 10% of scan values in tumour</option>
+                    <option value="KMEANS_H1">Group with the lowest values</option>
                   </select>
                 </label>
                 <label className="flex items-center gap-1.5 font-medium text-[#3B4E62]">
-                  <span>Min Component (cm³):</span>
+                  <span>Smallest region (cm³):</span>
                   <input
                     type="number"
                     step={0.05}
@@ -174,15 +169,15 @@ export const CandidateBtvPage: React.FC = () => {
                 <div className="flex items-center gap-1.5">
                   <ShieldCheck className="h-4 w-4 text-[#167D83]" />
                   <h2 className="text-sm font-semibold text-[#1B2938]">
-                    Candidate Low-ADC Habitat / Imaging-Derived BTV
+                    Possible tumour target area
                   </h2>
                 </div>
                 <StatusBadge
                   compact
                   label={
                     validation?.containment_passed
-                      ? "100% Contained (Geometric)"
-                      : "Not Verified"
+                      ? "Inside tumour outline"
+                      : "Not checked"
                   }
                   tone={validation?.containment_passed ? "ready" : "blocked"}
                 />
@@ -193,53 +188,46 @@ export const CandidateBtvPage: React.FC = () => {
                   <div className="rounded-xl bg-[#D9F1EE]/65 border border-[#9CD9D2] p-3 text-xs text-[#115E63] space-y-1">
                     <div className="flex items-center gap-1.5 font-semibold">
                       <CheckCircle2 className="h-4 w-4 shrink-0" />
-                      <span>
-                        Spatial Containment: 100% inside tumour domain (
-                        {String(validation.outside_voxel_count)} outside voxels)
-                      </span>
+                      <span>The highlighted area is fully inside the tumour outline.</span>
                     </div>
                     <p className="text-[11px] opacity-90">
-                      Geometric validation only — confirms voxel-level containment inside the
-                      segmented tumour boundary, <strong>not</strong> pathology-confirmed biological
-                      validation.
+                      This checks location only. It does not confirm tumour biology or make a treatment recommendation.
                     </p>
                   </div>
 
                   <dl className="grid grid-cols-2 gap-2 text-xs font-mono-tech">
                     <div className="rounded-xl bg-[#EEF2F6] p-2.5 border border-[#DCE4EC]">
-                      <dt className="text-[#526477]">Tumour Volume</dt>
+                      <dt className="text-[#526477]">Tumour size</dt>
                       <dd className="text-sm font-bold text-[#1B2938]">
                         {Number(validation.tumour_domain_volume_cm3).toFixed(3)} cm³
                       </dd>
                     </div>
                     <div className="rounded-xl bg-[#EEF2F6] p-2.5 border border-[#DCE4EC]">
-                      <dt className="text-[#526477]">BTV % of Tumour</dt>
+                      <dt className="text-[#526477]">Target area as part of tumour</dt>
                       <dd className="text-sm font-bold text-[#167D83]">
                         {Number(validation.btv_fraction_of_tumour_pct).toFixed(2)}%
                       </dd>
                     </div>
                     <div className="rounded-xl bg-[#EEF2F6] p-2.5 border border-[#DCE4EC]">
-                      <dt className="text-[#526477]">Pre-Filter Volume</dt>
+                      <dt className="text-[#526477]">Target size before cleanup</dt>
                       <dd className="font-bold text-[#1B2938]">
                         {Number(validation.pre_filter_volume_cm3).toFixed(3)} cm³
                       </dd>
                     </div>
                     <div className="rounded-xl bg-[#EEF2F6] p-2.5 border border-[#DCE4EC]">
-                      <dt className="text-[#526477]">Post-Filter Volume</dt>
+                      <dt className="text-[#526477]">Target size after cleanup</dt>
                       <dd className="font-bold text-[#167D83]">
                         {Number(validation.post_filter_volume_cm3).toFixed(3)} cm³
                       </dd>
                     </div>
                     <div className="rounded-xl bg-[#EEF2F6] p-2.5 border border-[#DCE4EC]">
-                      <dt className="text-[#526477]">Components (Pre → Post)</dt>
+                      <dt className="text-[#526477]">Separate regions before and after cleanup</dt>
                       <dd className="font-bold text-[#1B2938]">
-                        {String(validation.pre_filter_components)} →{" "}
-                        {String(validation.post_filter_components)} (removed{" "}
-                        {String(validation.removed_components_count)})
+                        {String(validation.pre_filter_components)} to {String(validation.post_filter_components)}
                       </dd>
                     </div>
                     <div className="rounded-xl bg-[#EEF2F6] p-2.5 border border-[#DCE4EC]">
-                      <dt className="text-[#526477]">Smallest Kept CC</dt>
+                      <dt className="text-[#526477]">Smallest included region</dt>
                       <dd className="font-bold text-[#1B2938]">
                         {validation.smallest_kept_component_cm3 != null
                           ? `${Number(validation.smallest_kept_component_cm3).toFixed(3)} cm³`
@@ -248,25 +236,9 @@ export const CandidateBtvPage: React.FC = () => {
                     </div>
                   </dl>
 
-                  <div className="rounded-xl bg-[#EEF2F6] p-2.5 border border-[#DCE4EC] text-[11px] font-mono-tech space-y-1">
-                    <div>
-                      <span className="text-[#526477]">Derivation Rule: </span>
-                      <strong className="text-[#1B2938]">
-                        {String(validation.derivation_rule)}
-                      </strong>
-                    </div>
-                    <div>
-                      <span className="text-[#526477]">World RAS Centroid (mm): </span>
-                      <strong className="text-[#1B2938]">
-                        {Array.isArray(validation.centroid_world_mm)
-                          ? validation.centroid_world_mm.join(", ")
-                          : "N/A"}
-                      </strong>
-                    </div>
-                  </div>
                 </>
               ) : (
-                <div className="text-xs text-[#526477]">Loading BTV spatial metrics…</div>
+                <div className="text-xs text-[#526477]">Loading target area details…</div>
               )}
             </section>
           </div>

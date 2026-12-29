@@ -14,7 +14,6 @@ import {
 import {
   disposeCornerstoneResources,
   ensureCornerstoneInitialized,
-  type CornerstoneRuntimeStatus,
 } from "./cornerstoneLifecycle";
 import { type CanonicalRasVolume, rasVoxelToWorldMm } from "./niftiVolumeEngine";
 
@@ -362,7 +361,7 @@ const OrthogonalViewport: React.FC<SingleViewportProps> = ({
           }}
           style={{
             transform: `scale(${zoom})`,
-            imageRendering: "pixelated",
+            imageRendering: "auto",
           }}
           className="max-h-full max-w-full object-contain cursor-crosshair transition-transform duration-75"
         />
@@ -399,7 +398,6 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
   loadError,
   onCrosshairChange,
 }) => {
-  const [csStatus, setCsStatus] = useState<CornerstoneRuntimeStatus | null>(null);
   const [layout, setLayout] = useState<ViewportLayout>("mpr-3");
   const [showCrosshair, setShowCrosshair] = useState(true);
   const [showMask, setShowMask] = useState(true);
@@ -411,12 +409,8 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
 
   // Initialize Cornerstone3D runtime & guarantee strict WebGL/cache disposal on unmount
   useEffect(() => {
-    let active = true;
-    void ensureCornerstoneInitialized().then((st) => {
-      if (active) setCsStatus(st);
-    });
+    void ensureCornerstoneInitialized();
     return () => {
-      active = false;
       disposeCornerstoneResources();
     };
   }, []);
@@ -466,8 +460,6 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
     setZoom(1.0);
   };
 
-  const worldMm = volume ? rasVoxelToWorldMm(volume, crosshair[0], crosshair[1], crosshair[2]) : null;
-
   return (
     <div className="flex flex-col rounded-2xl overflow-hidden border border-[#223447] bg-[#070D14] text-[#E2ECF5] shadow-lg">
       {/* Dark Slate Imaging Toolbar */}
@@ -476,11 +468,6 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
           <span className="rounded-md bg-[#1D3245] px-2 py-1 font-mono-tech font-semibold text-[#4FD1C5] border border-[#2A4760]">
             {modalityLabel}
           </span>
-          {volume && (
-            <span className="rounded-md bg-[#0E1722] px-2 py-1 font-mono-tech text-[11px] text-[#A7BAC8] border border-[#223447]">
-              Src: {volume.sourceOrientation} → Radiological RAS
-            </span>
-          )}
           <div className="h-4 w-px bg-[#263747] mx-1" />
 
           {/* Layout Selector */}
@@ -492,10 +479,10 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
                 ? "bg-[#167D83] text-white"
                 : "bg-[#1C2C3C] text-[#A7BAC8] hover:text-white"
             }`}
-            title="3-Plane Synchronized MPR"
+            title="Show three views"
           >
             <LayoutGrid className="h-3.5 w-3.5" />
-            <span>3-Plane MPR</span>
+            <span>Three views</span>
           </button>
           <button
             type="button"
@@ -505,10 +492,10 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
                 ? "bg-[#167D83] text-white"
                 : "bg-[#1C2C3C] text-[#A7BAC8] hover:text-white"
             }`}
-            title="2-Up Axial + Coronal"
+            title="Show two views"
           >
             <Grid2x2 className="h-3.5 w-3.5" />
-            <span>2-Up</span>
+            <span>Two views</span>
           </button>
           <button
             type="button"
@@ -518,10 +505,10 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
                 ? "bg-[#167D83] text-white"
                 : "bg-[#1C2C3C] text-[#A7BAC8] hover:text-white"
             }`}
-            title="1-Up Axial"
+            title="Show one view"
           >
             <Maximize2 className="h-3.5 w-3.5" />
-            <span>1-Up</span>
+            <span>One view</span>
           </button>
         </div>
 
@@ -537,7 +524,7 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
             }`}
           >
             <Crosshair className="h-3.5 w-3.5" />
-            <span>Crosshair</span>
+            <span>Position lines</span>
           </button>
 
           <button
@@ -551,7 +538,7 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
             }`}
           >
             {showMask ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
-            <span>Mask Overlay</span>
+            <span>Tumour outline</span>
           </button>
 
           <button
@@ -578,7 +565,7 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
             type="button"
             onClick={handleReset}
             className="inline-flex items-center gap-1 rounded-lg bg-[#1C2C3C] px-2 py-1 text-[#A7BAC8] hover:text-white cursor-pointer"
-            title="Reset window/level, zoom, and crosshair"
+            title="Reset image view"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>Reset</span>
@@ -592,7 +579,7 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
           <div className="flex items-center gap-2">
             <Sliders className="h-3.5 w-3.5 text-[#4FD1C5]" />
             <label className="flex items-center gap-1.5">
-              <span>W:</span>
+              <span>Contrast:</span>
               <input
                 type="range"
                 min={Math.max(1e-4, (volume.maxVal - volume.minVal) * 0.05)}
@@ -605,7 +592,7 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
               <span className="font-mono-tech w-14 text-[#E2ECF5]">{ww.toFixed(1)}</span>
             </label>
             <label className="flex items-center gap-1.5">
-              <span>L:</span>
+              <span>Brightness:</span>
               <input
                 type="range"
                 min={volume.minVal}
@@ -622,7 +609,7 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
           {maskVolume && (
             <div className="flex items-center gap-2">
               <label className="flex items-center gap-1.5">
-                <span>Mask Opacity:</span>
+                <span>Outline visibility:</span>
                 <input
                   type="range"
                   min={0.1}
@@ -637,13 +624,13 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
                 </span>
               </label>
               <div className="hidden xl:flex items-center gap-2 pl-2 border-l border-[#223447]">
-                {Object.entries(MASK_COLORS).map(([k, [r, g, b, lbl]]) => (
+                {Object.entries(MASK_COLORS).map(([k, [r, g, b]]) => (
                   <span key={k} className="inline-flex items-center gap-1 text-[10px]">
                     <span
                       className="h-2.5 w-2.5 rounded-sm"
                       style={{ backgroundColor: `rgb(${r},${g},${b})` }}
                     />
-                    {lbl}
+                    {k === "1" ? "Tumour core" : k === "2" ? "Swelling" : "Active tumour"}
                   </span>
                 ))}
               </div>
@@ -657,16 +644,16 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
         {loading ? (
           <div className="flex h-[380px] flex-col items-center justify-center gap-2 text-xs text-[#A7BAC8]">
             <div className="h-7 w-7 animate-spin rounded-full border-2 border-[#167D83] border-t-transparent" />
-            <span>Streaming SHA-256 verified NIfTI volume and canonicalizing 4×4 affine…</span>
+            <span>Loading scan…</span>
           </div>
         ) : loadError ? (
           <div className="flex h-[320px] flex-col items-center justify-center gap-2 rounded-xl border border-[#7F1D1D] bg-[#2B1215] p-6 text-center text-xs text-[#FECACA]">
-            <strong>Failed to load imaging volume</strong>
+            <strong>Could not load this scan</strong>
             <span>{loadError}</span>
           </div>
         ) : !volume ? (
           <div className="flex h-[320px] flex-col items-center justify-center gap-2 text-xs text-[#A7BAC8]">
-            <span>Select a series from the left browser or load the Asymmetric Orientation Phantom.</span>
+            <span>Choose a scan from the list or open the test image.</span>
           </div>
         ) : (
           <div
@@ -680,7 +667,7 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
           >
             <OrthogonalViewport
               plane="axial"
-              title="Axial (R–L / A–P)"
+              title="Top view of the brain"
               volume={volume}
               maskVolume={maskVolume}
               referenceMaskVolume={referenceMaskVolume}
@@ -697,7 +684,7 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
             {layout !== "axial-1" && (
               <OrthogonalViewport
                 plane="coronal"
-                title="Coronal (R–L / S–I)"
+                title="Front view of the brain"
                 volume={volume}
                 maskVolume={maskVolume}
                 referenceMaskVolume={referenceMaskVolume}
@@ -715,7 +702,7 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
             {layout === "mpr-3" && (
               <OrthogonalViewport
                 plane="sagittal"
-                title="Sagittal (A–P / S–I)"
+                title="Side view of the brain"
                 volume={volume}
                 maskVolume={maskVolume}
                 referenceMaskVolume={referenceMaskVolume}
@@ -734,39 +721,6 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
         )}
       </div>
 
-      {/* Bottom Physical Coordinate & Engine Telemetry Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#131F2B] border-t border-[#223447] px-3 py-1.5 text-[11px] font-mono-tech text-[#A7BAC8]">
-        <div className="flex flex-wrap items-center gap-3">
-          {worldMm ? (
-            <>
-              <span>
-                RAS World:{" "}
-                <strong className="text-[#4FD1C5]">
-                  ({worldMm[0].toFixed(1)}, {worldMm[1].toFixed(1)}, {worldMm[2].toFixed(1)}) mm
-                </strong>
-              </span>
-              <span>
-                Voxel: ({crosshair[0]}, {crosshair[1]}, {crosshair[2]})
-              </span>
-              <span>
-                Dims: {volume!.dims.join("×")} · Spacing:{" "}
-                {volume!.spacingMm.map((s) => s.toFixed(2)).join("×")} mm
-              </span>
-            </>
-          ) : (
-            <span>No volume loaded</span>
-          )}
-        </div>
-        <div className="flex items-center gap-2">
-          <span>
-            Cornerstone3D:{" "}
-            <strong className="text-[#E2ECF5]">
-              {csStatus?.initialized ? csStatus.gpuTierMode : "Canvas2D-safe"}
-            </strong>{" "}
-            (Cap {csStatus?.cacheMaxMb ?? 256} MB)
-          </span>
-        </div>
-      </div>
     </div>
   );
 };

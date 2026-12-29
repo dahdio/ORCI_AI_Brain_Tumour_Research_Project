@@ -13,18 +13,18 @@ import type { Phase9AuditSummaryResponse } from "../../types/api.generated";
 import { StatusBadge } from "../../components/common/StatusBadge";
 
 const DEMO_12_STEPS = [
-  "1. Dashboard & Persistent Research-Only Disclaimer — Confirm live PostgreSQL 19 + Memurai 4.3.2 health",
-  "2. Cohorts & Worklist — Inspect UCSF-PDGM v5 (368 GBM / 133 excluded) & CFB-GBM v4 availability matrix",
-  "3. Case Selection — Select real UCSF-PDGM-0004 pilot case and inspect 5 readiness badges",
-  "4. Geometry & Cornerstone3D MPR — Verify Asymmetric Phantom zero L/R inversion & real 4-channel MPR",
-  "5. Supervised AI Segmentation (E01/E02) — Compare AI vs Reference masks, Difference Map & versioned review",
-  "6. ADC Habitat Gating & E03 Demo — Confirm HTTP 403 calibration block on uncalibrated case + Phantom E03",
-  "7. Plotly.js Calibrated ADC Histogram — Inspect Q10/Q20/Q25 + K-Means H1<H2<H3 & Inter-Method Agreement",
-  "8. Candidate BTV & VTK.js 3D Surface — Verify 100% geometric containment, pre/post volumes & 3D mesh",
-  "9. Radiotherapy Simulation (E04) — Show honest CT eligibility block + 3-Entity E04a Plan A vs Plan B",
-  "10. E04b OAR Stress & Safety Block — Confirm Brainstem violation triggers red infeasible_oar_violation",
-  "11. Comparative DVH, Dose Diff & TCP/NTCP — Toggle %/cm³ DVH, Plan B−A map, Low/Central/High TCP & LKB NTCP",
-  "12. Reproducible PDF + JSON Export — Download signed provenance-linked PDF & JSON reports below",
+  "1. Review the project dashboard and research-only notice",
+  "2. Browse the brain MRI studies and available cases",
+  "3. Select a case and check which scans are ready",
+  "4. View MRI scans from three directions",
+  "5. Compare computer-generated and study tumour outlines",
+  "6. Review low-value diffusion MRI regions",
+  "7. Compare ways of selecting tumour regions",
+  "8. Preview a possible tumour target area",
+  "9. Review simulated radiation plans",
+  "10. See an example where a healthy-organ dose limit is exceeded",
+  "11. Compare tumour coverage and dose to nearby tissue",
+  "12. Download a case or research report",
 ];
 
 export const ReportsPage: React.FC = () => {
@@ -85,20 +85,18 @@ export const ReportsPage: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="inline-block rounded-md bg-[#D9F1EE] px-2 py-0.5 text-[11px] font-semibold text-[#115E63] border border-[#9CD9D2] mb-1">
-            Phase 10 · Reproducible Thesis Packaging, CLAIM 2024 &amp; Stage-2 ORCI Readiness
+            Reports and project progress
           </span>
           <h1 className="text-2xl font-semibold tracking-tight text-[#1B2938]">
-            Reproducible Research Reports (PDF + JSON) &amp; Defense Readiness
+            Research Reports &amp; Readiness
           </h1>
           <p className="text-sm text-[#526477]">
-            Export provenance-linked paired <strong>PDF + JSON</strong> reports containing dataset
-            DOIs, artifact SHA-256s, ADC calibration rules, BTV containment, OAR compliance, and
-            model-estimated TCP sensitivity intervals.
+            Download a report for the selected case or review what is complete and what still needs research work.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <StatusBadge label="Engineering Platform: Complete (65/65 Tests)" tone="ready" />
-          <StatusBadge label="Scientific Execution (E01–E04): Colab Pending" tone="warning" />
+          <StatusBadge label="Website checks complete" tone="ready" />
+          <StatusBadge label="Some research runs still pending" tone="warning" />
         </div>
       </div>
 
@@ -113,7 +111,7 @@ export const ReportsPage: React.FC = () => {
         <section className="xl:col-span-5 neu-card rounded-2xl p-4 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-[#1B2938]">
-              Active Case Reproducible Report
+              Report for Selected Case
             </h2>
             <StatusBadge
               compact
@@ -122,8 +120,7 @@ export const ReportsPage: React.FC = () => {
             />
           </div>
           <p className="text-xs text-[#526477]">
-            Generates an immutable, SHA-256-fingerprinted report directly from PostgreSQL 19 for the
-            active case with persistent research-only disclaimer headers on every PDF page.
+            Create a PDF or data file summarizing the selected case and its research results.
           </p>
           {activeCaseId ? (
             <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -135,7 +132,7 @@ export const ReportsPage: React.FC = () => {
                 className="btn-primary-teal inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
               >
                 <FileText className="h-3.5 w-3.5" />
-                Export Case PDF
+                Download Case Report
               </a>
               <a
                 data-testid="download-case-json"
@@ -145,27 +142,27 @@ export const ReportsPage: React.FC = () => {
                 className="neu-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-[#1B2938]"
               >
                 <FileJson className="h-3.5 w-3.5" />
-                Export Case JSON
+                Download Case Data
               </a>
             </div>
           ) : (
-            <p className="text-xs text-[#92400E]">Select a case from the Case Worklist to export.</p>
+            <p className="text-xs text-[#92400E]">Select a case from Cases to create a report.</p>
           )}
         </section>
 
         <section className="xl:col-span-7 neu-card rounded-2xl p-4 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-[#1B2938]">
-              Frozen Experiment Reports (E01 – E04)
+              Research Summaries
             </h2>
-            <StatusBadge compact label="Git SHA & Split-Locked" tone="ready" />
+            <StatusBadge compact label="Available to download" tone="ready" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {[
-              { code: "E01", label: "E01 — nnU-Net V2 3D Segmentation" },
-              { code: "E02", label: "E02 — MONAI SegResNet Baseline" },
-              { code: "E03", label: "E03 — Calibrated ADC Habitats & BTV" },
-              { code: "E04a", label: "E04a/b — matRad v3.2.3 & TCP/NTCP" },
+              { code: "E01", label: "Tumour Outline Method A" },
+              { code: "E02", label: "Tumour Outline Method B" },
+              { code: "E03", label: "Diffusion MRI and Tumour Regions" },
+              { code: "E04a", label: "Radiotherapy Plan Comparison" },
             ].map((exp) => (
               <div
                 key={exp.code}
@@ -206,8 +203,8 @@ export const ReportsPage: React.FC = () => {
               <ClipboardCheck className="h-4 w-4 text-[#167D83]" />
               <h2 className="text-sm font-semibold text-[#1B2938]">
                 {checklistTab === "official44"
-                  ? "Official CLAIM 2024 Checklist (44 Items)"
-                  : "Internal AI-LATS Platform Readiness (19 Items)"}
+                  ? "Research Reporting Checklist (44 items)"
+                  : "Project Readiness Checklist (19 items)"}
               </h2>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -220,7 +217,7 @@ export const ReportsPage: React.FC = () => {
                     : "neu-btn text-[#1B2938]"
                 }`}
               >
-                Official CLAIM 2024 (44)
+                Reporting checklist (44)
               </button>
               <button
                 type="button"
@@ -231,7 +228,7 @@ export const ReportsPage: React.FC = () => {
                     : "neu-btn text-[#1B2938]"
                 }`}
               >
-                Internal Readiness (19)
+                Project checklist (19)
               </button>
               {checklistTab === "official44" && officialClaim && (
                 <StatusBadge
@@ -254,10 +251,10 @@ export const ReportsPage: React.FC = () => {
               <table className="w-full text-left text-[11px]">
                 <thead>
                   <tr className="border-b border-[#DCE4EC] text-[#526477]">
-                    <th className="py-1 pr-2">ID</th>
-                    <th className="py-1 pr-2">Section</th>
-                    <th className="py-1 pr-2">Status</th>
-                    <th className="py-1">Provenance Evidence</th>
+                    <th className="py-1 pr-2">Item</th>
+                    <th className="py-1 pr-2">Topic</th>
+                    <th className="py-1 pr-2">Progress</th>
+                    <th className="py-1">What we checked</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E4EBF2]">
@@ -273,9 +270,9 @@ export const ReportsPage: React.FC = () => {
                             <CheckCircle2 className="h-3 w-3" /> Verified
                           </span>
                         ) : item.status === "not_applicable_stage1" ? (
-                          <span className="text-[#64748B] font-semibold">N/A (Stage 1)</span>
+                          <span className="text-[#64748B] font-semibold">Not needed yet</span>
                         ) : (
-                          <span className="text-[#92400E] font-semibold">Pending Colab</span>
+                          <span className="text-[#92400E] font-semibold">Waiting for research run</span>
                         )}
                       </td>
                       <td className="py-1.5 text-[#334155]">{item.evidence}</td>
@@ -292,10 +289,10 @@ export const ReportsPage: React.FC = () => {
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-[#167D83]" />
               <h2 className="text-sm font-semibold text-[#1B2938]">
-                12-Step Supervisor Live Demo &amp; Stage-2 ORCI
+                Project Walkthrough
               </h2>
             </div>
-            <StatusBadge compact label="Defense Ready" tone="info" />
+            <StatusBadge compact label="12 steps" tone="info" />
           </div>
           <ol className="space-y-1.5 text-[11px] text-[#334155] max-h-[260px] overflow-y-auto pr-1">
             {DEMO_12_STEPS.map((step) => (
@@ -308,10 +305,7 @@ export const ReportsPage: React.FC = () => {
             ))}
           </ol>
           <div className="rounded-xl border border-[#9CD9D2] bg-[#D9F1EE] p-2.5 text-[11px] text-[#115E63]">
-            <strong>Stage-2 ORCI Protocol Locked:</strong> On-premise DICOM de-identification,
-            local DWI/ADC vendor scaling QA, Linux Redis 7 migration (replacing Memurai), and
-            hard-enforced <code>institutional_restricted</code> cloud-export block documented in{" "}
-            <code>docs/research/orci_validation_protocol.md</code>.
+            <strong>Before using hospital data:</strong> Remove personal identifiers, check scan measurements, and keep restricted data on approved local systems.
           </div>
         </section>
       </div>

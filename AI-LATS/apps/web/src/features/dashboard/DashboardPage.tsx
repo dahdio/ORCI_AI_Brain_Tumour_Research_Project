@@ -2,10 +2,8 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Activity,
-  ArrowRight,
   Database,
   FolderKanban,
-  HardDrive,
   Layers,
   Radiation,
   Scan,
@@ -13,50 +11,49 @@ import {
 import { useCaseContext } from "../../context/CaseContext";
 import { StatusBadge } from "../../components/common/StatusBadge";
 
-export const DashboardPage: React.FC = () => {
-  const { dashboard, health, selectCase } = useCaseContext();
-  const navigate = useNavigate();
+const scanName = (modality: string) => {
+  if (modality === "T1ce") return "T1 with contrast";
+  return `${modality} scan`;
+};
 
-  const fmtBytes = (bytes: number) => {
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    if (bytes < 1024 ** 3) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-    return `${(bytes / 1024 ** 3).toFixed(2)} GB`;
-  };
+export const DashboardPage: React.FC = () => {
+  const { dashboard, selectCase } = useCaseContext();
+  const navigate = useNavigate();
 
   if (!dashboard) {
     return (
       <div className="neu-card rounded-2xl p-8 text-center text-sm text-[#526477]">
-        Loading live PostgreSQL 19 research telemetry…
+        Loading dashboard…
       </div>
     );
   }
 
   const summaryCards = [
     {
-      title: "Total Imported Cases",
+      title: "Cases in the studies",
       value: dashboard.total_cases,
-      sub: `${dashboard.total_subjects} subjects across ${dashboard.total_datasets} TCIA datasets`,
+      sub: `${dashboard.total_subjects} people across ${dashboard.total_datasets} studies`,
       icon: FolderKanban,
       onClick: () => navigate("/cases"),
     },
     {
-      title: "Segmentation Ready",
+      title: "Tumour outlines available",
       value: dashboard.segmentation_ready_cases,
-      sub: `${dashboard.imaging_loaded_cases} pilot cases staged locally with verified geometry`,
+      sub: "Cases with a tumour outline available for review",
       icon: Layers,
       onClick: () => navigate("/cases?segmentation_ready=true"),
     },
     {
-      title: "ADC-Ready Cases",
+      title: "Diffusion scans available",
       value: dashboard.adc_ready_cases,
-      sub: "Calibrated mm²/s verified (UCSF Faspex ADC pending Colab stage)",
+      sub: "Scans used to study tumour cell density",
       icon: Activity,
       onClick: () => navigate("/cases?adc_ready=true"),
     },
     {
-      title: "RT Re-Optimization Eligible",
+      title: "Cases ready for dose planning",
       value: dashboard.rt_reopt_ready_cases,
-      sub: `${dashboard.dose_inspection_ready_cases} CFB-GBM dose-inspection ready; OAR gate active`,
+      sub: `${dashboard.dose_inspection_ready_cases} cases have dose data; ${dashboard.rt_reopt_ready_cases} are ready for a new simulated plan.`,
       icon: Radiation,
       onClick: () => navigate("/cohorts"),
     },
@@ -65,63 +62,64 @@ export const DashboardPage: React.FC = () => {
   const experiments = [
     {
       id: "E01",
-      name: "nnU-Net V2 Tumour Segmentation",
-      status: "Awaiting Phase 5 Training",
+      name: "Tumour outline model",
+      status: "Not started",
       tone: "pending" as const,
-      detail: "368 adult IDH-wildtype UCSF-PDGM GBM cohort locked; 10-case pilot QC passed.",
+      detail: "The model still needs to be trained on the study scans.",
     },
     {
       id: "E02",
-      name: "MONAI SegResNet Comparison",
-      status: "Awaiting Phase 5 Training",
+      name: "Compare outline models",
+      status: "Not started",
       tone: "pending" as const,
-      detail: "Controlled benchmark on identical patient-level splits & input channels.",
+      detail: "Compare how well different models outline the tumour.",
     },
     {
       id: "E03",
-      name: "Calibrated ADC Habitat Analysis (Q25 vs K-means)",
-      status: "Awaiting Phase 6",
+      name: "Find high-cellularity regions",
+      status: "Waiting for scan setup",
       tone: "pending" as const,
-      detail: "Dual-ADC calibration gate implemented; requires physical mm²/s volumes.",
+      detail: "Diffusion scans need calibration before these regions can be mapped.",
     },
     {
       id: "E04",
-      name: "In-Silico Radiotherapy Simulation (matRad v3.2.3)",
-      status: "Gated (OAR + CT Check)",
+      name: "Simulate radiotherapy plans",
+      status: "Waiting for scan data",
       tone: "warning" as const,
-      detail: "93 matched CFB-GBM T0 candidates identified; TG119 Octave/IPOPT verified.",
+      detail: "Required scan and healthy tissue data are not available yet.",
     },
   ];
 
   return (
     <div className="space-y-5">
       {/* Page Title */}
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#1B2938]">
-            Research Workstation Dashboard
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <h1 className="text-xl font-semibold tracking-tight text-[#1B2938]">
+            Research Dashboard
           </h1>
           <p className="text-sm text-[#526477]">
-            Live PostgreSQL 19 cohort governance, imaging readiness, and pipeline status. All
-            metrics are queried directly from authoritative database records.
+            See the study cases, available scans, and research progress.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => navigate("/imaging?mode=phantom")}
-            className="neu-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-[#1B2938] cursor-pointer"
+            aria-label="Open Test Image"
+            className="neu-btn inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold text-[#1B2938] cursor-pointer"
           >
             <Scan className="h-4 w-4 text-[#3478A5]" />
-            <span>Open Orientation Phantom</span>
+            <span>Test Image</span>
           </button>
           <button
             type="button"
             onClick={() => navigate("/imaging")}
-            className="btn-primary-teal inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold cursor-pointer"
+            aria-label="Open MRI Viewer"
+            className="btn-primary-teal inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold cursor-pointer"
           >
             <Scan className="h-4 w-4" />
-            <span>Launch Imaging Workstation</span>
+            <span>Open MRI Viewer</span>
           </button>
         </div>
       </div>
@@ -135,7 +133,7 @@ export const DashboardPage: React.FC = () => {
               key={card.title}
               type="button"
               onClick={card.onClick}
-              className="neu-card rounded-2xl p-4 text-left transition hover:border-[#167D83] cursor-pointer"
+              className="neu-card flex min-h-40 flex-col rounded-2xl p-4 text-left transition hover:border-[#167D83] hover:shadow-lg focus-visible:outline-offset-4 cursor-pointer"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-[#526477]">{card.title}</span>
@@ -152,18 +150,18 @@ export const DashboardPage: React.FC = () => {
         })}
       </div>
 
-      {/* Middle Row: E01-E04 Pipeline + Pilot Cases Ready to Inspect */}
+      {/* Middle Row: Research progress and cases with scans */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        {/* E01-E04 Research Pipeline */}
+        {/* Research progress */}
         <section className="neu-card rounded-2xl p-5 lg:col-span-5 space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#1B2938]">Research Pipeline (E01–E04)</h2>
+            <h2 className="text-base font-semibold text-[#1B2938]">Research progress</h2>
             <button
               type="button"
               onClick={() => navigate("/experiments")}
-              className="text-xs font-semibold text-[#167D83] hover:underline cursor-pointer"
+              className="inline-flex min-h-11 items-center rounded-lg px-2 text-xs font-semibold text-[#167D83] hover:underline cursor-pointer"
             >
-              View Experiments →
+              View All
             </button>
           </div>
           <div className="space-y-2.5">
@@ -174,7 +172,6 @@ export const DashboardPage: React.FC = () => {
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-[#1B2938]">
-                    <span className="font-mono-tech text-[#167D83] mr-1.5">{exp.id}</span>
                     {exp.name}
                   </span>
                   <StatusBadge compact label={exp.status} tone={exp.tone} />
@@ -185,24 +182,23 @@ export const DashboardPage: React.FC = () => {
           </div>
         </section>
 
-        {/* Staged 10-Case UCSF-PDGM Pilot Worklist */}
+        {/* Cases with scans */}
         <section className="neu-card rounded-2xl p-5 lg:col-span-7 space-y-3">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-base font-semibold text-[#1B2938]">
-                Verified UCSF-PDGM Pilot Cases (Ready for MPR Review)
+                Cases with scans
               </h2>
               <p className="text-xs text-[#526477]">
-                Geometry-verified 3D NIfTI volumes (LPS, 240×240×155, 1 mm isotropic) with reference
-                tumour masks.
+                These study cases have MRI scans and tumour outlines available to review.
               </p>
             </div>
             <button
               type="button"
               onClick={() => navigate("/cases?has_imaging=true")}
-              className="text-xs font-semibold text-[#167D83] hover:underline cursor-pointer"
+              className="inline-flex min-h-11 items-center rounded-lg px-2 text-xs font-semibold text-[#167D83] hover:underline cursor-pointer"
             >
-              All Cases →
+              See All Cases
             </button>
           </div>
 
@@ -210,10 +206,10 @@ export const DashboardPage: React.FC = () => {
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="border-b border-[#DCE4EC] text-[11px] uppercase tracking-wide text-[#526477]">
-                  <th className="py-2 pr-3">Case ID</th>
-                  <th className="py-2 pr-3">Modalities</th>
-                  <th className="py-2 pr-3">Geometry QC</th>
-                  <th className="py-2 pr-3">ADC Status</th>
+                  <th className="py-2 pr-3">Case</th>
+                  <th className="py-2 pr-3">Scans</th>
+                  <th className="py-2 pr-3">Image check</th>
+                  <th className="py-2 pr-3">Diffusion scan</th>
                   <th className="py-2 text-right">Action</th>
                 </tr>
               </thead>
@@ -224,15 +220,18 @@ export const DashboardPage: React.FC = () => {
                       {pc.case_code}
                     </td>
                     <td className="py-2 pr-3 text-[#3B4E62]">
-                      {(pc.available_modalities ?? []).join(", ") || "Metadata only"}
+                      {(pc.available_modalities ?? [])
+                        .filter((name) => name !== "MASK")
+                        .map(scanName)
+                        .join(", ") || "No scans"}
                     </td>
                     <td className="py-2 pr-3">
-                      <StatusBadge compact label="Passed" tone="ready" />
+                      <StatusBadge compact label="Ready" tone="ready" />
                     </td>
                     <td className="py-2 pr-3">
                       <StatusBadge
                         compact
-                        label={pc.adc_ready ? "Calibrated" : "Pending Faspex ADC"}
+                        label={pc.adc_ready ? "Available" : "Not available"}
                         tone={pc.adc_ready ? "ready" : "warning"}
                       />
                     </td>
@@ -243,10 +242,9 @@ export const DashboardPage: React.FC = () => {
                           selectCase(pc.id);
                           navigate("/imaging");
                         }}
-                        className="neu-btn inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[#167D83] cursor-pointer"
+                        className="neu-btn inline-flex min-h-11 items-center gap-1 rounded-lg px-3 text-[11px] font-semibold text-[#167D83] cursor-pointer"
                       >
-                        <span>Inspect MPR</span>
-                        <ArrowRight className="h-3 w-3" />
+                        <span>View scans</span>
                       </button>
                     </td>
                   </tr>
@@ -257,25 +255,23 @@ export const DashboardPage: React.FC = () => {
         </section>
       </div>
 
-      {/* Bottom Row: Datasets Governance + Local Storage & Service Health */}
+      {/* Study list */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <section className="neu-card rounded-2xl p-5 lg:col-span-8 space-y-3">
+        <section className="neu-card rounded-2xl p-5 lg:col-span-12 space-y-3">
           <div className="flex items-center gap-2">
             <Database className="h-4 w-4 text-[#167D83]" />
             <h2 className="text-base font-semibold text-[#1B2938]">
-              Registered Datasets &amp; Cohort Breakdown
+              Studies
             </h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-[#DCE4EC] text-[11px] uppercase tracking-wide text-[#526477]">
-                  <th className="py-2 pr-3">Collection</th>
-                  <th className="py-2 pr-3">Access Tier</th>
-                  <th className="py-2 pr-3 tabular-nums">Subjects</th>
-                  <th className="py-2 pr-3 tabular-nums">Included</th>
-                  <th className="py-2 pr-3 tabular-nums">Dose Insp.</th>
-                  <th className="py-2 tabular-nums">RT Re-opt</th>
+                  <th className="py-2 pr-3">Study</th>
+                  <th className="py-2 pr-3">Access</th>
+                  <th className="py-2 pr-3 tabular-nums">People</th>
+                  <th className="py-2 pr-3 tabular-nums">Cases included</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E4EBF2]">
@@ -287,7 +283,7 @@ export const DashboardPage: React.FC = () => {
                     <td className="py-2.5 pr-3">
                       <StatusBadge
                         compact
-                        label={ds.access_tier}
+                        label={ds.access_tier === "public_open" ? "Public" : "Restricted"}
                         tone={ds.access_tier === "public_open" ? "ready" : "warning"}
                       />
                     </td>
@@ -295,55 +291,11 @@ export const DashboardPage: React.FC = () => {
                     <td className="py-2.5 pr-3 tabular-nums font-semibold text-[#167D83]">
                       {ds.included_case_count}
                     </td>
-                    <td className="py-2.5 pr-3 tabular-nums">{ds.dose_inspection_ready_count}</td>
-                    <td className="py-2.5 tabular-nums">{ds.rt_reopt_ready_count}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </section>
-
-        <section className="neu-card rounded-2xl p-5 lg:col-span-4 space-y-3">
-          <div className="flex items-center gap-2">
-            <HardDrive className="h-4 w-4 text-[#3478A5]" />
-            <h2 className="text-base font-semibold text-[#1B2938]">Local Services &amp; Cache</h2>
-          </div>
-          <dl className="space-y-2 text-xs">
-            <div className="flex items-center justify-between py-1 border-b border-[#E4EBF2]">
-              <dt className="text-[#526477]">PostgreSQL 19</dt>
-              <dd>
-                <StatusBadge
-                  compact
-                  label={health?.postgres ?? "checking"}
-                  tone={health?.postgres === "ok" ? "ready" : "blocked"}
-                />
-              </dd>
-            </div>
-            <div className="flex items-center justify-between py-1 border-b border-[#E4EBF2]">
-              <dt className="text-[#526477]">Memurai Streams</dt>
-              <dd>
-                <StatusBadge
-                  compact
-                  label={health?.memurai ?? "checking"}
-                  tone={health?.memurai === "ok" ? "ready" : "blocked"}
-                />
-              </dd>
-            </div>
-            <div className="flex items-center justify-between py-1 border-b border-[#E4EBF2]">
-              <dt className="text-[#526477]">Artifacts Tracked</dt>
-              <dd className="font-mono-tech font-semibold text-[#1B2938]">
-                {dashboard.total_artifacts}
-              </dd>
-            </div>
-            <div className="flex items-center justify-between py-1">
-              <dt className="text-[#526477]">Viewing Cache</dt>
-              <dd className="font-mono-tech text-[#1B2938]">
-                {fmtBytes(dashboard.cache_stats.used_bytes)} /{" "}
-                {fmtBytes(dashboard.cache_stats.max_bytes)}
-              </dd>
-            </div>
-          </dl>
         </section>
       </div>
     </div>

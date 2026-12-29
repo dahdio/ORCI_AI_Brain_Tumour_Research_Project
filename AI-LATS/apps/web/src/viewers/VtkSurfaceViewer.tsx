@@ -36,8 +36,11 @@ function buildActorFromMesh(
   actor.setMapper(mapper);
   actor.getProperty().setColor(colorRgb[0], colorRgb[1], colorRgb[2]);
   actor.getProperty().setOpacity(opacity);
-  actor.getProperty().setSpecular(0.25);
-  actor.getProperty().setSpecularPower(20);
+  actor.getProperty().setInterpolationToPhong();
+  actor.getProperty().setAmbient(0.22);
+  actor.getProperty().setDiffuse(0.72);
+  actor.getProperty().setSpecular(0.32);
+  actor.getProperty().setSpecularPower(28);
   return { polydata, mapper, actor };
 }
 
@@ -92,6 +95,7 @@ export const VtkSurfaceViewer: React.FC<VtkSurfaceViewerProps> = ({ tumourMesh, 
       renderer.resetCamera();
       renderer.getActiveCamera().azimuth(28);
       renderer.getActiveCamera().elevation(18);
+      renderer.getActiveCamera().zoom(1.28);
       renderer.resetCameraClippingRange();
       renderWindow.render();
     } catch (err) {
@@ -147,10 +151,7 @@ export const VtkSurfaceViewer: React.FC<VtkSurfaceViewerProps> = ({ tumourMesh, 
       <div className="flex flex-wrap items-center justify-between gap-2 bg-[#131F2B] border-b border-[#223447] px-3 py-2 text-xs">
         <div className="flex items-center gap-2">
           <Box className="h-4 w-4 text-[#4FD1C5]" />
-          <span className="font-semibold">VTK.js 3D Surface Reconstruction</span>
-          <span className="rounded-md bg-[#0E1722] px-2 py-0.5 text-[10px] font-mono-tech text-[#A7BAC8] border border-[#223447]">
-            Display Mesh Derivative · Not Voxel Truth
-          </span>
+          <span className="font-semibold">3D View</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -162,7 +163,7 @@ export const VtkSurfaceViewer: React.FC<VtkSurfaceViewerProps> = ({ tumourMesh, 
             }`}
           >
             {showTumour ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
-            <span>Tumour Shell</span>
+            <span>Tumour outline</span>
           </button>
           <button
             type="button"
@@ -172,10 +173,10 @@ export const VtkSurfaceViewer: React.FC<VtkSurfaceViewerProps> = ({ tumourMesh, 
             }`}
           >
             {showBtv ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
-            <span>Candidate BTV</span>
+            <span>Proposed target</span>
           </button>
           <label className="flex items-center gap-1 text-[11px] text-[#A7BAC8]">
-            <span>Shell α:</span>
+            <span>Outline visibility:</span>
             <input
               type="range"
               min={0.08}
@@ -201,26 +202,15 @@ export const VtkSurfaceViewer: React.FC<VtkSurfaceViewerProps> = ({ tumourMesh, 
       <div className="relative h-[370px] w-full">
         {webglError ? (
           <div className="flex h-full items-center justify-center p-6 text-center text-xs text-[#FECACA]">
-            VTK.js WebGL context could not initialize: {webglError}
+            The 3D view could not be opened. Try refreshing the page.
           </div>
         ) : (
           <div data-testid="vtk-3d-canvas" ref={containerRef} className="h-full w-full" />
         )}
       </div>
 
-      {/* Footer Geometry Stats */}
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#131F2B] border-t border-[#223447] px-3 py-1.5 text-[11px] font-mono-tech text-[#A7BAC8]">
-        <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-[#38BDF8]" />
-            Tumour: {tumourMesh?.triangle_count ?? 0} tris
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-[#F97316]" />
-            Candidate Low-ADC BTV: {btvMesh?.triangle_count ?? 0} tris
-          </span>
-        </div>
-        <span>Drag: Orbit · Wheel: Zoom · Physical RAS mm</span>
+      <div className="bg-[#131F2B] border-t border-[#223447] px-3 py-1.5 text-[11px] text-[#A7BAC8]">
+        Drag to turn the view. Scroll to zoom.
       </div>
     </div>
   );

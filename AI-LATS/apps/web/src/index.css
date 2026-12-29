@@ -29,6 +29,13 @@
     scroll-behavior: smooth;
   }
 
+  /* Default 80% scale on laptop and desktop screens while keeping full viewport height and exact canvas coordinates */
+  @media (min-width: 1024px) {
+    html {
+      font-size: 80%;
+    }
+  }
+
   html,
   body,
   * {

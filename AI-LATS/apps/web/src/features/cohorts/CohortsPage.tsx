@@ -31,11 +31,10 @@ export const CohortsPage: React.FC = () => {
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-[#1B2938]">
-          Cohorts &amp; Data Governance
+          Studies &amp; Data
         </h1>
         <p className="text-sm text-[#526477]">
-          Dataset access tiers, cloud-export locks, UCSF-PDGM v5 CLAIM audit, and the CFB-GBM v4
-          patient-level baseline (T0) availability matrix.
+          See which brain MRI studies are used, how many cases are included, and what scans and treatment data are available.
         </p>
       </div>
 
@@ -44,7 +43,7 @@ export const CohortsPage: React.FC = () => {
         <div className="flex items-center gap-2">
           <Database className="h-4 w-4 text-[#167D83]" />
           <h2 className="text-base font-semibold text-[#1B2938]">
-            Authoritative Dataset Governance Registry
+            Brain MRI Studies
           </h2>
         </div>
         <div className="overflow-x-auto">
@@ -52,12 +51,12 @@ export const CohortsPage: React.FC = () => {
             <thead className="border-b border-[#DCE4EC] text-[11px] uppercase text-[#526477]">
               <tr>
                 <th className="py-2 pr-3">Collection</th>
-                <th className="py-2 pr-3">DOI</th>
+                <th className="py-2 pr-3">Study link ID</th>
                 <th className="py-2 pr-3">Licence</th>
-                <th className="py-2 pr-3">Access Tier</th>
-                <th className="py-2 pr-3">Cloud Export</th>
+                <th className="py-2 pr-3">Access</th>
+                <th className="py-2 pr-3">Cloud Use</th>
                 <th className="py-2 pr-3 tabular-nums">Subjects</th>
-                <th className="py-2 tabular-nums">Included T0</th>
+                <th className="py-2 tabular-nums">Included Cases</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E4EBF2]">
@@ -73,14 +72,14 @@ export const CohortsPage: React.FC = () => {
                   <td className="py-2.5 pr-3">
                     <StatusBadge
                       compact
-                      label={ds.access_tier}
+                      label={ds.access_tier === "public_open" ? "Public" : "Restricted"}
                       tone={ds.access_tier === "public_open" ? "ready" : "blocked"}
                     />
                   </td>
                   <td className="py-2.5 pr-3">
                     <StatusBadge
                       compact
-                      label={ds.cloud_export_allowed ? "Allowed (Public)" : "Hard-Blocked"}
+                      label={ds.cloud_export_allowed ? "Allowed" : "Blocked"}
                       tone={ds.cloud_export_allowed ? "ready" : "blocked"}
                     />
                   </td>
@@ -102,13 +101,11 @@ export const CohortsPage: React.FC = () => {
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-[#3478A5]" />
               <h2 className="text-base font-semibold text-[#1B2938]">
-                CFB-GBM v4 Patient-Level T0 Availability Matrix ({cfbTotal} shown)
+                CFB-GBM Scan and Treatment Data ({cfbTotal} cases)
               </h2>
             </div>
             <p className="text-xs text-[#526477]">
-              Marginal modality counts never establish patient-level overlap. CFB-GBM v4 NIfTIs
-              provide T1Gd, FLAIR, ADC, CT, GTV, and RTDOSE, but omit DICOM RTSTRUCT OAR contours
-              and RTPLAN.
+              This table shows which scans, tumour outlines, and treatment files are listed for each case. Critical organ outlines and treatment plans are not included in this study release.
             </p>
           </div>
           <label className="inline-flex items-center gap-1.5 text-xs font-medium text-[#3B4E62] cursor-pointer">
@@ -118,7 +115,7 @@ export const CohortsPage: React.FC = () => {
               onChange={(e) => setOnlyMatched(e.target.checked)}
               className="accent-[#167D83]"
             />
-            <span>Matched E04a Base Only (93 patients)</span>
+            <span>Show only the 93 cases selected for plan comparison</span>
           </label>
         </div>
 
@@ -127,21 +124,21 @@ export const CohortsPage: React.FC = () => {
             <thead className="border-b border-[#DCE4EC] bg-[#EEF2F6] text-[11px] uppercase text-[#526477]">
               <tr>
                 <th className="py-2 px-2">Case</th>
-                <th className="py-2 px-2">T1Gd</th>
+                <th className="py-2 px-2">T1 with contrast</th>
                 <th className="py-2 px-2">FLAIR</th>
-                <th className="py-2 px-2">ADC</th>
+                <th className="py-2 px-2">Diffusion MRI</th>
                 <th className="py-2 px-2">CT</th>
-                <th className="py-2 px-2">GTV</th>
-                <th className="py-2 px-2">RTDOSE</th>
-                <th className="py-2 px-2">OARs</th>
-                <th className="py-2 px-2">RTPLAN</th>
-                <th className="py-2 px-2">Status</th>
+                <th className="py-2 px-2">Tumour outline</th>
+                <th className="py-2 px-2">Dose scan</th>
+                <th className="py-2 px-2">Critical organ outlines</th>
+                <th className="py-2 px-2">Treatment plan</th>
+                <th className="py-2 px-2">Plan status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E4EBF2]">
               {cfbCases.map((c) => {
                 const av = (c.metadata_jsonb?.availability_t0 ?? {}) as Record<string, unknown>;
-                const tick = (val: unknown) => (val ? "✓" : "—");
+                const tick = (val: unknown) => (val ? "✓" : "-");
                 return (
                   <tr key={c.id} className="hover:bg-[#EEF2F6]/60">
                     <td className="py-2 px-2 font-mono-tech font-semibold">
@@ -161,7 +158,7 @@ export const CohortsPage: React.FC = () => {
                     <td className="py-2 px-2 text-center font-bold text-[#167D83]">{tick(av.adc)}</td>
                     <td className="py-2 px-2 text-center font-bold text-[#167D83]">{tick(av.ct)}</td>
                     <td className="py-2 px-2 text-center font-mono-tech text-[11px]">
-                      {av.gtv ? String(av.gtv_type ?? "Yes") : "—"}
+                      {av.gtv ? String(av.gtv_type ?? "Yes") : "-"}
                     </td>
                     <td className="py-2 px-2 text-center font-bold text-[#167D83]">{tick(av.rtdose)}</td>
                     <td className="py-2 px-2 text-center text-[#991B1B] font-semibold">Missing</td>
@@ -169,7 +166,7 @@ export const CohortsPage: React.FC = () => {
                     <td className="py-2 px-2">
                       <StatusBadge
                         compact
-                        label={c.dose_inspection_ready ? "Dose Insp. Ready" : "Ineligible"}
+                        label={c.dose_inspection_ready ? "Dose can be checked" : "Not ready"}
                         tone={c.dose_inspection_ready ? "warning" : "blocked"}
                       />
                     </td>

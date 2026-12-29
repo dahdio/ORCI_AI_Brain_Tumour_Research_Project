@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 /**
- * AI-LATS Vite Configuration (Phase 4 — Milestone 1)
+ * AI-LATS Vite Configuration (Phase 4 - Milestone 1)
  *
  * COOP/COEP evaluation note:
  * Global Cross-Origin-Opener-Policy / Cross-Origin-Embedder-Policy headers are

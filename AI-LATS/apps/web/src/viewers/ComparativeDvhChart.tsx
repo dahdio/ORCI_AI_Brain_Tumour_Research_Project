@@ -117,7 +117,7 @@ export const ComparativeDvhChart: React.FC<ComparativeDvhChartProps> = ({
       margin: { t: 42, r: 18, b: 56, l: 60 },
       height: 360,
       xaxis: {
-        title: { text: "Physical Dose (Gy) — Locked 0–85 Gy Axis", font: { size: 11, color: "#526477" } },
+        title: { text: "Physical Dose (Gy): Locked 0 to 85 Gy Axis", font: { size: 11, color: "#526477" } },
         range: [0, 85],
         gridcolor: "#E4EBF2",
       },

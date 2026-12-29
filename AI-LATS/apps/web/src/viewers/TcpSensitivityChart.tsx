@@ -52,7 +52,7 @@ export const TcpSensitivityChart: React.FC<TcpSensitivityChartProps> = ({
 
     const layout: Partial<Plotly.Layout> = {
       title: {
-        text: `Model-Estimated LQ+Poisson TCP Sensitivity Bounds — ${targetLabel}`,
+        text: `Model-Estimated LQ+Poisson TCP Sensitivity Bounds: ${targetLabel}`,
         font: { size: 12.5, color: "#1B2938" },
       },
       barmode: "group",

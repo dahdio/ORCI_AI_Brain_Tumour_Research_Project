@@ -131,16 +131,11 @@ export const AdcHabitatPage: React.FC = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="inline-block rounded-md bg-[#D9F1EE] px-2 py-0.5 text-[11px] font-semibold text-[#115E63] border border-[#9CD9D2] mb-1">
-            Experiment E03 · Quantitative Calibrated ADC (mm²/s) · Phase 6
-          </span>
           <h1 className="text-2xl font-semibold tracking-tight text-[#1B2938]">
-            ADC Habitat Analysis — Q25 vs. 3-Cluster K-Means
+            Find denser tumour regions
           </h1>
           <p className="text-sm text-[#526477]">
-            Identifies <strong>Candidate Low-ADC Habitats</strong> strictly inside explicit tumour
-            domains using verified physical ADC (mm²/s). Reports inter-method agreement, never
-            histological validation.
+            Compare ways to find low-value areas on diffusion MRI, which may help locate more densely packed tumour areas.
           </p>
         </div>
 
@@ -153,7 +148,7 @@ export const AdcHabitatPage: React.FC = () => {
             }`}
           >
             <Activity className="h-3.5 w-3.5" />
-            <span>Active Case ({activeCaseDetail?.case.case_code ?? "None"})</span>
+            <span>Selected Case</span>
           </button>
           <button
             type="button"
@@ -163,7 +158,7 @@ export const AdcHabitatPage: React.FC = () => {
             }`}
           >
             <Box className="h-3.5 w-3.5" />
-            <span>Calibrated Phantom E03 Demo</span>
+            <span>Test Data</span>
           </button>
         </div>
       </div>
@@ -172,36 +167,36 @@ export const AdcHabitatPage: React.FC = () => {
       <section className="neu-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-1.5 font-medium text-[#3B4E62]">
-            <span>Tumour Domain:</span>
+            <span>Tumour area:</span>
             <select
-              aria-label="Tumour Analysis Domain"
+              aria-label="Tumour area to analyze"
               value={domain}
               onChange={(e) => setDomain(e.target.value as DomainChoice)}
               className="neu-inset rounded-xl px-2.5 py-1.5 font-semibold text-[#1B2938]"
             >
-              <option value="whole_tumour">Whole Tumour (WT = 1|2|4)</option>
-              <option value="tumour_core">Tumour Core (TC = 1|4)</option>
-              <option value="enhancing_tumour">Enhancing Tumour (ET = 4)</option>
+              <option value="whole_tumour">Whole tumour</option>
+              <option value="tumour_core">Tumour core</option>
+              <option value="enhancing_tumour">Active tumour</option>
             </select>
           </label>
 
           <label className="flex items-center gap-1.5 font-medium text-[#3B4E62]">
-            <span>BTV Source:</span>
+            <span>Region method:</span>
             <select
-              aria-label="BTV Habitat Source"
+              aria-label="Method for finding regions"
               value={btvMethod}
               onChange={(e) => setBtvMethod(e.target.value as BtvMethodChoice)}
               className="neu-inset rounded-xl px-2.5 py-1.5 font-semibold text-[#1B2938]"
             >
-              <option value="Q25">Q25 Percentile (Primary)</option>
-              <option value="Q20">Q20 Sensitivity</option>
-              <option value="Q10">Q10 Sensitivity</option>
-              <option value="KMEANS_H1">K-Means H1 (Low-ADC)</option>
+              <option value="Q25">Lowest 25% of values</option>
+              <option value="Q20">Lowest 20% of values</option>
+              <option value="Q10">Lowest 10% of values</option>
+              <option value="KMEANS_H1">Group with the lowest values</option>
             </select>
           </label>
 
           <label className="flex items-center gap-1.5 font-medium text-[#3B4E62]">
-            <span>Min CC (cm³):</span>
+            <span>Smallest region (cm³):</span>
             <input
               type="number"
               step={0.05}
@@ -215,12 +210,6 @@ export const AdcHabitatPage: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
-          <span
-            className="text-[11px] text-[#64748B]"
-            title="UCSF-PDGM label 1 combines necrosis and non-enhancing tumour (NCR/NET)"
-          >
-            Necrosis-excluded core: <strong>Unavailable (Combined NCR/NET)</strong>
-          </span>
           {sourceMode === "case" && caseAdc?.calibration_verified && (
             <button
               type="button"
@@ -229,7 +218,7 @@ export const AdcHabitatPage: React.FC = () => {
               className="btn-primary-teal inline-flex items-center gap-1 rounded-xl px-3.5 py-1.5 text-xs font-semibold cursor-pointer disabled:opacity-50"
             >
               <Play className="h-3.5 w-3.5" />
-              <span>Run Dual E03</span>
+              <span>Analyze case</span>
             </button>
           )}
           <button
@@ -238,7 +227,7 @@ export const AdcHabitatPage: React.FC = () => {
             className="neu-btn inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold text-[#1B2938] cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" />
-            <span>Export JSON</span>
+            <span>Download results</span>
           </button>
           {sourceMode === "case" && activeCaseId && caseAdc?.calibration_verified && (
             <a
@@ -246,7 +235,7 @@ export const AdcHabitatPage: React.FC = () => {
               className="neu-btn inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold text-[#167D83]"
             >
               <Download className="h-3.5 w-3.5" />
-              <span>CSV</span>
+              <span>Download table</span>
             </a>
           )}
         </div>
@@ -254,23 +243,23 @@ export const AdcHabitatPage: React.FC = () => {
 
       {runError && (
         <div className="rounded-xl border border-[#F2C3C0] bg-[#FBEAE9] px-4 py-2.5 text-xs text-[#991B1B]">
-          <strong>E03 Gate / Execution Error:</strong> {runError}
+          <strong>Could not run the analysis:</strong> {runError}
         </div>
       )}
 
       {/* Server-side Calibration Gate for uncalibrated real cases */}
       {sourceMode === "case" && caseAdc && !caseAdc.calibration_verified ? (
         <BlockedStateCard
-          title="ADC Habitat Analysis Blocked — Physical Calibration Required"
-          requirementFailed="calibration_status must be 'verified' (physical adc_calibrated_mm2s.nii.gz in mm²/s)."
-          artifactOrMetadataCause={`Case ${caseAdc.case_code} currently reports calibration_status='${caseAdc.calibration_status}'. Authentic TCIA Faspex _ADC.nii.gz has not yet been staged and calibrated for this case.`}
-          resolutionAction="Run 01_colab_stage_ucsf_pdgm_10case_pilot.ipynb to pull & calibrate Faspex ADC, OR click 'Calibrated Phantom E03 Demo' above to inspect live Plotly.js Q25 vs K-means analytics right now."
-          ctaLabel="Open Calibrated Phantom E03 Demo"
+          title="Diffusion scan not ready for this analysis"
+          requirementFailed="The scan needs a known reference so its values can be measured reliably."
+          artifactOrMetadataCause={`The diffusion scan for case ${caseAdc.case_code} is not ready for measurement yet.`}
+          resolutionAction="Choose Test Data to explore the analysis, or select a case with a checked diffusion scan."
+          ctaLabel="Open Test Data"
           onCtaClick={() => setSourceMode("phantom")}
         />
       ) : loading ? (
         <div className="neu-card rounded-2xl p-8 text-center text-sm text-[#526477]">
-          Computing calibrated physical ADC habitats (Q25/Q20/Q10 &amp; 3-cluster K-means)…
+          Analyzing diffusion scans…
         </div>
       ) : activeHist && activePercentiles && activeCentroids ? (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
@@ -279,14 +268,13 @@ export const AdcHabitatPage: React.FC = () => {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-sm font-semibold text-[#1B2938]">
-                  Calibrated Physical ADC Histogram &amp; Threshold Markers
+                  Diffusion scan values
                 </h2>
                 <p className="text-[11px] text-[#526477]">
-                  Solid teal = Q25 primary · Dotted = Q10/Q20 sensitivity · Dashed = K-means
-                  centroids sorted H1 &lt; H2 &lt; H3 (values shown in 10⁻⁶ mm²/s)
+                  The lines show different ways to identify areas with lower scan values.
                 </p>
               </div>
-              <StatusBadge compact label="Verified mm²/s" tone="ready" />
+              <StatusBadge compact label="Calibrated values" tone="ready" />
             </div>
 
             <AdcHistogramChart
@@ -296,8 +284,8 @@ export const AdcHabitatPage: React.FC = () => {
               kmeansCentroidsMm2s={activeCentroids}
               title={
                 sourceMode === "phantom"
-                  ? `Asymmetric Phantom (${domain}) — Calibrated ADC (mm²/s)`
-                  : `${caseAdc?.case_code} (${domain}) — Calibrated ADC (mm²/s)`
+                  ? "Test data: diffusion scan values"
+                  : `Case ${caseAdc?.case_code}: diffusion scan values`
               }
             />
 
@@ -305,7 +293,7 @@ export const AdcHabitatPage: React.FC = () => {
             <div className="grid grid-cols-3 gap-2 text-xs font-mono-tech">
               {(["Q10", "Q20", "Q25"] as const).map((q) => (
                 <div key={q} className="rounded-xl bg-[#EEF2F6] p-2.5 border border-[#DCE4EC]">
-                  <div className="text-[#526477]">{q} Threshold</div>
+                  <div className="text-[#526477]">Lowest {q.slice(1)}% of values</div>
                   <div className="font-bold text-[#1B2938]">
                     {activePercentiles?.[q] !== undefined
                       ? `${(Number(activePercentiles[q]) * 1e6).toFixed(1)} ×10⁻⁶ mm²/s`
@@ -320,15 +308,15 @@ export const AdcHabitatPage: React.FC = () => {
           <div className="xl:col-span-5 space-y-4">
             <section className="neu-card rounded-2xl p-4 space-y-2.5">
               <h2 className="text-sm font-semibold text-[#1B2938]">
-                Candidate Low-ADC Habitat Comparison (Q25 vs. K-Means H1)
+                Compare the region methods
               </h2>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs font-mono-tech">
                   <thead>
                     <tr className="border-b border-[#DCE4EC] text-[11px] text-[#526477]">
                       <th className="py-1.5 pr-2">Metric</th>
-                      <th className="py-1.5 pr-2">Q25 Low-ADC</th>
-                      <th className="py-1.5">K-Means H1</th>
+                      <th className="py-1.5 pr-2">Lowest 25%</th>
+                      <th className="py-1.5">Lowest-value group</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E4EBF2]">
@@ -342,7 +330,7 @@ export const AdcHabitatPage: React.FC = () => {
                       </td>
                     </tr>
                     <tr>
-                      <td className="py-1.5 pr-2 text-[#526477]">% of Domain</td>
+                      <td className="py-1.5 pr-2 text-[#526477]">% of tumour area</td>
                       <td className="py-1.5 pr-2">
                         {String(activeQ25Stats?.fraction_of_domain_pct ?? "N/A")}%
                       </td>
@@ -351,12 +339,12 @@ export const AdcHabitatPage: React.FC = () => {
                       </td>
                     </tr>
                     <tr>
-                      <td className="py-1.5 pr-2 text-[#526477]">Voxel Count</td>
+                      <td className="py-1.5 pr-2 text-[#526477]">Scan points</td>
                       <td className="py-1.5 pr-2">{String(activeQ25Stats?.voxel_count ?? "N/A")}</td>
                       <td className="py-1.5">{String(activeH1Stats?.voxel_count ?? "N/A")}</td>
                     </tr>
                     <tr>
-                      <td className="py-1.5 pr-2 text-[#526477]">Mean ADC (10⁻⁶)</td>
+                      <td className="py-1.5 pr-2 text-[#526477]">Average scan value</td>
                       <td className="py-1.5 pr-2">
                         {activeQ25Stats?.mean_adc_mm2s != null
                           ? (Number(activeQ25Stats.mean_adc_mm2s) * 1e6).toFixed(1)
@@ -369,7 +357,7 @@ export const AdcHabitatPage: React.FC = () => {
                       </td>
                     </tr>
                     <tr>
-                      <td className="py-1.5 pr-2 text-[#526477]">Components (26-CC)</td>
+                      <td className="py-1.5 pr-2 text-[#526477]">Separate regions</td>
                       <td className="py-1.5 pr-2">
                         {String(activeQ25Stats?.connected_components ?? "N/A")}
                       </td>
@@ -387,25 +375,25 @@ export const AdcHabitatPage: React.FC = () => {
               <section className="neu-card rounded-2xl p-4 space-y-2.5 border-l-4 border-l-[#167D83]">
                 <div className="flex items-center justify-between">
                   <h2 className="text-sm font-semibold text-[#1B2938]">
-                    Inter-Method Agreement (Q25 vs. K-Means H1)
+                    How closely the results match
                   </h2>
-                  <StatusBadge compact label="Algorithmic Concordance" tone="info" />
+                  <StatusBadge compact label="Method comparison" tone="info" />
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-xs font-mono-tech">
                   <div className="rounded-xl bg-[#EEF2F6] p-2.5 border border-[#DCE4EC]">
-                    <div className="text-[#526477]">Spatial Dice</div>
+                    <div className="text-[#526477]">Overlap</div>
                     <div className="text-base font-bold text-[#167D83]">
                       {Number(q25VsH1.dice).toFixed(4)}
                     </div>
                   </div>
                   <div className="rounded-xl bg-[#EEF2F6] p-2.5 border border-[#DCE4EC]">
-                    <div className="text-[#526477]">Spatial IoU</div>
+                    <div className="text-[#526477]">Match score</div>
                     <div className="text-base font-bold text-[#3478A5]">
                       {Number(q25VsH1.iou).toFixed(4)}
                     </div>
                   </div>
                   <div className="rounded-xl bg-[#EEF2F6] p-2.5 border border-[#DCE4EC]">
-                    <div className="text-[#526477]">Centroid Shift</div>
+                    <div className="text-[#526477]">Center difference</div>
                     <div className="font-bold text-[#1B2938]">
                       {q25VsH1.centroid_shift_mm != null
                         ? `${Number(q25VsH1.centroid_shift_mm).toFixed(2)} mm`
@@ -413,7 +401,7 @@ export const AdcHabitatPage: React.FC = () => {
                     </div>
                   </div>
                   <div className="rounded-xl bg-[#EEF2F6] p-2.5 border border-[#DCE4EC]">
-                    <div className="text-[#526477]">Δ Volume (H1 − Q25)</div>
+                    <div className="text-[#526477]">Size difference</div>
                     <div className="font-bold text-[#1B2938]">
                       {Number(q25VsH1.volume_diff_cm3).toFixed(3)} cm³
                     </div>
@@ -422,8 +410,7 @@ export const AdcHabitatPage: React.FC = () => {
                 <div className="flex items-start gap-1.5 text-[11px] text-[#526477] pt-1">
                   <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[#B45309] mt-0.5" />
                   <span>
-                    Reported strictly as <strong>inter-method agreement</strong> between statistical
-                    ADC definitions, <strong>not</strong> histopathological cellularity validation.
+                    This compares two computer methods. It does not confirm tumour cell density.
                   </span>
                 </div>
               </section>
@@ -432,8 +419,7 @@ export const AdcHabitatPage: React.FC = () => {
         </div>
       ) : (
         <div className="neu-card rounded-2xl p-6 text-xs text-[#526477]">
-          Click <strong>Run Dual E03</strong> to compute Q25 &amp; 3-cluster K-means habitats, or
-          switch to <strong>Calibrated Phantom E03 Demo</strong>.
+          Choose <strong>Test Data</strong> to explore the analysis, or select a case with a checked diffusion scan.
         </div>
       )}
     </div>

@@ -13,6 +13,13 @@ import { DvhComparisonChart } from "../../viewers/DvhComparisonChart";
 
 type DvhMap = Record<string, { dose_gy: number[]; volume_pct: number[] }>;
 
+const readablePlanStatus = (value: unknown) =>
+  value === "feasible"
+    ? "Within limits"
+    : value === "infeasible_oar_violation"
+      ? "Dose limit exceeded"
+      : "Needs review";
+
 export const RadiotherapyPage: React.FC = () => {
   const { activeCaseId, activeCaseDetail } = useCaseContext();
   const [viewMode, setViewMode] = useState<"case" | "phantom_e04a" | "phantom_e04b">("case");
@@ -97,32 +104,14 @@ export const RadiotherapyPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      {/* Mandatory Persistent In-Silico Simulation Banner */}
-      <div className="rounded-xl border border-[#F59E0B] bg-[#FFFBEB] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#92400E]">
-        <div className="flex items-center gap-2 font-semibold">
-          <AlertTriangle className="h-4 w-4 text-[#D97706] shrink-0" />
-          <span>
-            IN-SILICO RESEARCH SIMULATION ONLY — NOT FOR CLINICAL TREATMENT DELIVERY (matRad v3.2.3
-            + GNU Octave 8.4)
-          </span>
-        </div>
-        <span className="font-mono-tech text-[11px]">3-Entity Separation · 3.0 mm Baseline</span>
-      </div>
-
       {/* Header & Mode Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="inline-block rounded-md bg-[#FEF3C7] px-2 py-0.5 text-[11px] font-semibold text-[#92400E] border border-[#FCD34D] mb-1">
-            Experiment E04 · Phase 7 (Milestone 4a) · Isolated matRad v3.2.3 Adapter
-          </span>
           <h1 className="text-2xl font-semibold tracking-tight text-[#1B2938]">
-            Radiotherapy Research Simulation — 3-Entity E04a &amp; E04b OAR Stress
+            Simulated Radiotherapy Plans
           </h1>
           <p className="text-sm text-[#526477]">
-            Strictly separates <strong>Entity 1 (Clinical RTDOSE)</strong>,{" "}
-            <strong>Entity 2 (matRad Plan A Conventional)</strong>, and{" "}
-            <strong>Entity 3 (matRad Plan B ADC-Guided SIB)</strong> with identical machine, grid,
-            and OAR fairness controls.
+            Compare a standard plan with a plan that gives extra dose to a possible tumour target. Research simulation only, not for treatment.
           </p>
         </div>
 
@@ -135,7 +124,7 @@ export const RadiotherapyPage: React.FC = () => {
             }`}
           >
             <Zap className="h-3.5 w-3.5" />
-            Active Case ({activeCaseDetail?.case.case_code ?? "None"})
+            Selected Case ({activeCaseDetail?.case.case_code ?? "None"})
           </button>
           <button
             type="button"
@@ -145,7 +134,7 @@ export const RadiotherapyPage: React.FC = () => {
             }`}
           >
             <Cpu className="h-3.5 w-3.5" />
-            E04a 3-Entity Brain Phantom
+            Example Plans
           </button>
           <button
             type="button"
@@ -155,7 +144,7 @@ export const RadiotherapyPage: React.FC = () => {
             }`}
           >
             <ShieldAlert className="h-3.5 w-3.5" />
-            E04b Synthetic OAR Stress
+            Example With Dose Limit Exceeded
           </button>
         </div>
       </div>
@@ -166,33 +155,31 @@ export const RadiotherapyPage: React.FC = () => {
           <div className="neu-card rounded-2xl p-3.5 flex items-start justify-between gap-2">
             <div>
               <div className="font-semibold text-[#1B2938]">
-                {String(tracks.e04a_matched.title)}
+                Study cases with treatment data
               </div>
               <div className="text-[#526477] mt-0.5">
-                BTV Source: {String(tracks.e04a_matched.btv_source)}
+                Real study cases used for dose review
               </div>
               <div className="font-mono-tech text-[11px] text-[#3478A5] mt-1">
-                Dose-Inspection Ready: {String(tracks.e04a_matched.dose_inspection_ready_cases)} ·
-                RT Re-Opt Ready: {String(tracks.e04a_matched.rt_reopt_ready_cases)} · Studies:{" "}
-                {String(tracks.e04a_matched.persisted_rt_studies)}
+                Cases with dose data: {String(tracks.e04a_matched.dose_inspection_ready_cases)} ·
+                Cases ready for a new plan: {String(tracks.e04a_matched.rt_reopt_ready_cases)}
               </div>
             </div>
-            <StatusBadge compact label="E04a Matched" tone="info" />
+            <StatusBadge compact label="Research examples" tone="info" />
           </div>
           <div className="neu-card rounded-2xl p-3.5 flex items-start justify-between gap-2">
             <div>
               <div className="font-semibold text-[#1B2938]">
-                {String(tracks.e04b_synthetic_stress.title)}
+                Example near a sensitive organ
               </div>
               <div className="text-[#526477] mt-0.5">
-                BTV Source: {String(tracks.e04b_synthetic_stress.btv_source)}
+                A separate example used to show when dose limits are exceeded
               </div>
               <div className="font-mono-tech text-[11px] text-[#B91C1C] mt-1">
-                Strictly Separated Track · Studies:{" "}
-                {String(tracks.e04b_synthetic_stress.persisted_rt_studies)}
+                Does not use real patient treatment data
               </div>
             </div>
-            <StatusBadge compact label="E04b Stress Only" tone="warning" />
+            <StatusBadge compact label="Safety example only" tone="warning" />
           </div>
         </div>
       )}
@@ -203,14 +190,14 @@ export const RadiotherapyPage: React.FC = () => {
         </div>
       )}
 
-      {/* Active Case Mode — Honest Server-Side Gate */}
+      {/* Active Case Mode - Honest Server-Side Gate */}
       {viewMode === "case" && !loading && caseRt && !caseRt.rt_reopt_ready && caseRt.plans.length === 0 && (
         <BlockedStateCard
-          title="Radiotherapy Re-Optimization Blocked — Compatible Planning CT & Structures Required"
-          requirementFailed="Compatible planning CT (HU→ED HLUT), anatomical structures (BODY, PTV, Brainstem, Chiasm, Optic Nerves), rigid MRI-CT fusion (.tfm), and Nearest-Neighbour Candidate BTV transfer are required."
-          artifactOrMetadataCause={`Case ${caseRt.case_code} has rt_reopt_ready=false (dose_inspection_ready=${String(caseRt.dose_inspection_ready)}). An MRI or ADC volume alone cannot provide physical electron density for radiotherapy dose calculation.`}
-          resolutionAction="Stage compatible CFB-GBM CT/RTSTRUCT/RTDOSE inputs and verify 3-plane alignment in 3D Slicer + SlicerRT, or inspect the verified Phase 7 In-Silico Brain Phantom Demo."
-          ctaLabel="Inspect E04a 3-Entity Brain Phantom Demo"
+          title="A new radiation plan cannot be made for this case yet"
+          requirementFailed="Planning requires a suitable CT scan, tumour and nearby-organ outlines, and matching MRI and CT images."
+          artifactOrMetadataCause={`Case ${caseRt.case_code} does not have all the scans and outlines needed to calculate a safe radiation plan.`}
+          resolutionAction="Choose Example Plans to see how the research simulation works, or select a case with the required scans and outlines."
+          ctaLabel="View Example Plans"
           onCtaClick={() => setViewMode("phantom_e04a")}
         />
       )}
@@ -218,19 +205,18 @@ export const RadiotherapyPage: React.FC = () => {
       {/* Phantom E04a / E04b Live Interactive View */}
       {viewMode !== "case" && demo && activePlanA && activePlanB && (
         <div className="space-y-4">
-          {/* Top 3-Entity Cards */}
+          {/* Plan Summary */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div className="neu-card rounded-2xl p-4 space-y-1.5 border-l-4 border-[#64748B]">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#475569]">Entity 1 — Clinical RTDOSE</span>
-                <StatusBadge compact label="Retrospective Only" tone="info" />
+                <span className="text-xs font-bold text-[#475569]">Existing treatment dose</span>
+                <StatusBadge compact label="Reference only" tone="info" />
               </div>
               <p className="text-[11px] text-[#526477]">
-                Original clinical dose alignment &amp; descriptive BTV baseline. Never silently
-                treated as Plan A.
+                The original treatment dose is shown for reference and kept separate from the simulated plans.
               </p>
               <div className="font-mono-tech text-xs text-[#1B2938] pt-1">
-                BTV Dmean:{" "}
+                Average dose to target:{" "}
                 <strong>
                   {String(
                     ((activeEntity1?.target_metrics as Record<string, Record<string, number>>)
@@ -238,7 +224,7 @@ export const RadiotherapyPage: React.FC = () => {
                   )}{" "}
                   Gy
                 </strong>{" "}
-                · PTV D95:{" "}
+                · Dose to most of tumour:{" "}
                 <strong>
                   {String(
                     ((activeEntity1?.target_metrics as Record<string, Record<string, number>>)?.PTV
@@ -251,22 +237,19 @@ export const RadiotherapyPage: React.FC = () => {
 
             <div className="neu-card rounded-2xl p-4 space-y-1.5 border-l-4 border-[#167D83]">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#115E63]">
-                  Entity 2 — matRad Plan A
-                </span>
+                <span className="text-xs font-bold text-[#115E63]">Standard simulated plan</span>
                 <StatusBadge
                   compact
-                  label={String(activePlanA.feasibility_status)}
+                  label={readablePlanStatus(activePlanA.feasibility_status)}
                   tone={activePlanA.feasibility_status === "feasible" ? "ready" : "warning"}
                 />
               </div>
               <p className="text-[11px] text-[#526477]">
-                Fresh uniform anatomical PTV prescription (60 Gy / 30 fx) + identical OAR hard
-                limits.
+                Uses a standard dose across the full tumour target while checking nearby organs.
               </p>
               <div className="font-mono-tech text-xs text-[#1B2938] pt-1">
-                PTV D95: <strong>{String(planATargets.PTV?.D95_gy ?? "N/A")} Gy</strong> · BTV
-                Dmean: <strong>{String(planATargets.BTV_CANDIDATE?.Dmean_gy ?? "N/A")} Gy</strong>
+                Dose to most of tumour: <strong>{String(planATargets.PTV?.D95_gy ?? "N/A")} Gy</strong> ·
+                Average target dose: <strong>{String(planATargets.BTV_CANDIDATE?.Dmean_gy ?? "N/A")} Gy</strong>
               </div>
             </div>
 
@@ -280,12 +263,12 @@ export const RadiotherapyPage: React.FC = () => {
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-[#9A3412]">
                   {viewMode === "phantom_e04b"
-                    ? "E04b Synthetic OAR Stress Plan B"
-                    : "Entity 3 — matRad Plan B (SIB)"}
+                    ? "Example plan that exceeds an organ limit"
+                    : "Higher-dose target plan"}
                 </span>
                 <StatusBadge
                   compact
-                  label={String(activePlanB.feasibility_status)}
+                  label={readablePlanStatus(activePlanB.feasibility_status)}
                   tone={
                     activePlanB.feasibility_status === "feasible"
                       ? "ready"
@@ -297,12 +280,12 @@ export const RadiotherapyPage: React.FC = () => {
               </div>
               <p className="text-[11px] text-[#526477]">
                 {viewMode === "phantom_e04b"
-                  ? "Synthetic BTV placed abutting Brainstem to verify honest infeasible_oar_violation flagging."
-                  : "Identical matRad config + Candidate Low-ADC BTV SIB boost (70 Gy / 30 fx)."}
+                  ? "This example places the target near the brainstem to show when an organ dose limit is exceeded."
+                  : "Adds extra radiation to the possible tumour target area."}
               </p>
               <div className="font-mono-tech text-xs text-[#1B2938] pt-1">
-                BTV D95: <strong>{String(planBTargets.BTV_CANDIDATE?.D95_gy ?? "N/A")} Gy</strong> ·
-                BTV Dmean:{" "}
+                Dose to most of target: <strong>{String(planBTargets.BTV_CANDIDATE?.D95_gy ?? "N/A")} Gy</strong> ·
+                Average target dose:{" "}
                 <strong>{String(planBTargets.BTV_CANDIDATE?.Dmean_gy ?? "N/A")} Gy</strong>
               </div>
             </div>
@@ -314,15 +297,15 @@ export const RadiotherapyPage: React.FC = () => {
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <h2 className="text-sm font-semibold text-[#1B2938]">
-                    Cumulative Dose-Volume Histogram (DVH) — Physical Dose (Gy)
+                    Dose across the tumour and nearby areas
                   </h2>
                   <p className="text-[11px] text-[#526477]">
-                    {demo.evidence_label} · {demo.engine_target}
+                    Simulated dose in gray (Gy)
                   </p>
                 </div>
                 <StatusBadge
                   compact
-                  label={`Octave 32-bit: ${demo.octave_preflight_3mm.octave_int32_index_safe ? "SAFE" : "CHECK"}`}
+                  label="Research example"
                   tone="ready"
                 />
               </div>
@@ -335,8 +318,8 @@ export const RadiotherapyPage: React.FC = () => {
                 }
                 title={
                   viewMode === "phantom_e04b"
-                    ? "E04b Synthetic OAR Stress-Test DVH (Brainstem Abutment Violation)"
-                    : "E04a 3-Entity In-Silico DVH (Plan A Solid vs. Plan B SIB Dashed)"
+                    ? "Example where an organ dose limit is exceeded"
+                    : "Standard plan compared with extra target dose"
                 }
               />
 
@@ -344,17 +327,10 @@ export const RadiotherapyPage: React.FC = () => {
               <div className="rounded-xl bg-[#EEF2F6] border border-[#DCE4EC] p-3 text-xs space-y-1">
                 <div className="flex items-center gap-1.5 font-semibold text-[#115E63]">
                   <ShieldCheck className="h-4 w-4" />
-                  <span>Paired Fairness Invariant Verified</span>
+                  <span>Same scan and setup used for both plans</span>
                 </div>
                 <div className="text-[#526477]">
-                  {String(demo.fairness_audit.experimental_delta)} · Shared grid:{" "}
-                  <span className="font-mono-tech">
-                    {(demo.fairness_audit.shared_dose_grid_mm as number[]).join("×")} mm
-                  </span>{" "}
-                  · Est. Colab Peak RAM:{" "}
-                  <span className="font-mono-tech">
-                    {String(demo.octave_preflight_3mm.estimated_peak_ram_gb)} GB
-                  </span>
+                  Both plans use the same images and calculation settings, so their results can be compared.
                 </div>
               </div>
             </section>
@@ -364,12 +340,12 @@ export const RadiotherapyPage: React.FC = () => {
               <section className="neu-card rounded-2xl p-4 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <h2 className="text-sm font-semibold text-[#1B2938]">
-                    OAR Dose-Constraint Compliance (QUANTEC / RTOG)
+                    Dose limits for nearby organs
                   </h2>
                   {activePlanB.feasibility_status === "infeasible_oar_violation" ? (
-                    <StatusBadge compact label="OAR VIOLATION" tone="blocked" />
+                    <StatusBadge compact label="Dose limit exceeded" tone="blocked" />
                   ) : (
-                    <StatusBadge compact label="All OARs Pass" tone="ready" />
+                    <StatusBadge compact label="Within limits" tone="ready" />
                   )}
                 </div>
 
@@ -377,7 +353,7 @@ export const RadiotherapyPage: React.FC = () => {
                   <table className="w-full text-left text-xs font-mono-tech">
                     <thead>
                       <tr className="border-b border-[#DCE4EC] text-[11px] text-[#526477]">
-                        <th className="py-1.5 pr-2">OAR</th>
+                        <th className="py-1.5 pr-2">Organ</th>
                         <th className="py-1.5 pr-2">Limit</th>
                         <th className="py-1.5 pr-2">Plan A</th>
                         <th className="py-1.5 pr-2">Plan B</th>
@@ -409,11 +385,11 @@ export const RadiotherapyPage: React.FC = () => {
                             <td className="py-1.5">
                               {passed ? (
                                 <span className="inline-flex items-center gap-1 text-[#15803D] font-sans font-semibold">
-                                  <CheckCircle2 className="h-3.5 w-3.5" /> PASS
+                                  <CheckCircle2 className="h-3.5 w-3.5" /> Within limit
                                 </span>
                               ) : (
                                 <span className="inline-flex items-center gap-1 text-[#DC2626] font-sans font-bold">
-                                  <AlertTriangle className="h-3.5 w-3.5" /> FAIL
+                                  <AlertTriangle className="h-3.5 w-3.5" /> Over limit
                                 </span>
                               )}
                             </td>
@@ -427,22 +403,24 @@ export const RadiotherapyPage: React.FC = () => {
 
               <section className="neu-card rounded-2xl p-4 space-y-2.5">
                 <h2 className="text-sm font-semibold text-[#1B2938]">
-                  Target Coverage Comparison (Plan A vs. Plan B)
+                  Tumour coverage in each plan
                 </h2>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs font-mono-tech">
                     <thead>
                       <tr className="border-b border-[#DCE4EC] text-[11px] text-[#526477]">
                         <th className="py-1.5 pr-2">Target</th>
-                        <th className="py-1.5 pr-2">Plan A D95</th>
-                        <th className="py-1.5 pr-2">Plan B D95</th>
-                        <th className="py-1.5">Plan B Dmean</th>
+                        <th className="py-1.5 pr-2">Standard plan dose to most of target</th>
+                        <th className="py-1.5 pr-2">Higher-dose plan dose to most of target</th>
+                        <th className="py-1.5">Higher-dose plan average</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E4EBF2]">
                       {["PTV", "BTV_CANDIDATE"].map((t) => (
                         <tr key={t}>
-                          <td className="py-1.5 pr-2 font-sans font-medium text-[#1B2938]">{t}</td>
+                          <td className="py-1.5 pr-2 font-sans font-medium text-[#1B2938]">
+                            {t === "PTV" ? "Full tumour target" : "Extra-dose target area"}
+                          </td>
                           <td className="py-1.5 pr-2">
                             {planATargets[t] ? `${planATargets[t].D95_gy} Gy` : "N/A"}
                           </td>
@@ -458,8 +436,7 @@ export const RadiotherapyPage: React.FC = () => {
                   </table>
                 </div>
                 <p className="text-[11px] text-[#526477]">
-                  Model-estimated TCP / NTCP radiobiological evaluation is parameterized in{" "}
-                  <strong>Phase 8 (Diagram 08)</strong> and never fabricated here.
+                  Estimated tumour control and healthy-organ risk are shown on the plan comparison page.
                 </p>
               </section>
             </div>

@@ -1,10 +1,33 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Search, Scan, ChevronLeft, ChevronRight, Filter } from "lucide-react";
+import { Search, Scan, Filter } from "lucide-react";
 import { apiClient } from "../../api/client";
 import { useCaseContext } from "../../context/CaseContext";
 import { StatusBadge } from "../../components/common/StatusBadge";
 import type { EnrichedCaseItem } from "../../types/api.generated";
+
+function getStudyStatus(item: EnrichedCaseItem): string {
+  if (item.cohort_inclusion_status === "included") return "Included";
+
+  switch (item.exclusion_reason_code) {
+    case "MISSING_BASELINE_ADC_OR_FLAIR":
+      return "Missing required MRI scans";
+    case "NON_GBM_DIAGNOSIS":
+      return "Not glioblastoma";
+    case "FOLLOWUP_SCAN":
+      return "Follow-up scan not included";
+    case "MISSING_ADC_SCALE":
+      return "ADC scan needs calibration";
+    default:
+      return "Not included";
+  }
+}
+
+function getScanNames(modalities: string[]): string[] {
+  return modalities
+    .filter((modality) => modality !== "MASK")
+    .map((modality) => (modality === "T1ce" ? "T1 with contrast" : `${modality} scan`));
+}
 
 export const CasesPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -57,113 +80,116 @@ export const CasesPage: React.FC = () => {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-[#1B2938]">
-            Research Case Worklist
+            Cases
           </h1>
           <p className="text-sm text-[#526477]">
-            Authoritative PostgreSQL 19 subject/examination registry across UCSF-PDGM v5 and
-            CFB-GBM v4, preserving all cohort inclusions and structured exclusion codes.
+            Find study cases, see which MRI scans are available, and check what results are ready.
           </p>
         </div>
         {dashboard && (
           <div className="flex flex-wrap gap-2 text-xs">
             <span className="neu-panel rounded-xl px-3 py-1.5 font-mono-tech">
-              Total: <strong>{dashboard.total_cases}</strong>
+              Cases: <strong>{dashboard.total_cases}</strong>
             </span>
             <span className="neu-panel rounded-xl px-3 py-1.5 font-mono-tech">
-              Included: <strong className="text-[#167D83]">{dashboard.included_cases}</strong>
+              Included in study: <strong className="text-[#167D83]">{dashboard.included_cases}</strong>
             </span>
             <span className="neu-panel rounded-xl px-3 py-1.5 font-mono-tech">
-              Staged MPR: <strong>{dashboard.imaging_loaded_cases}</strong>
+              Cases with scans: <strong>{dashboard.imaging_loaded_cases}</strong>
             </span>
           </div>
         )}
       </div>
 
       {/* Filter Bar */}
-      <div className="neu-card rounded-2xl p-3.5 flex flex-wrap items-center gap-3 text-xs">
-        <div className="relative flex-1 min-w-[200px]">
-          <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#64748B]" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => {
-              setSearch(e.target.value);
-              setOffset(0);
-            }}
-            placeholder="Search case code, subject ID, or diagnosis…"
-            className="neu-inset w-full rounded-xl pl-8 pr-3 py-1.5 text-xs text-[#1B2938]"
-          />
+      <div className="neu-card rounded-2xl p-3.5 space-y-3 text-xs">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="relative flex-1 min-w-[200px]">
+            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#64748B]" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setOffset(0);
+              }}
+              placeholder="Search by case, person, or diagnosis…"
+              className="neu-inset min-h-11 w-full rounded-xl pl-9 pr-3 text-sm text-[#1B2938]"
+            />
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <Filter className="h-3.5 w-3.5 text-[#526477]" />
+            <select
+              aria-label="Filter by study"
+              value={datasetName}
+              onChange={(e) => {
+                setDatasetName(e.target.value);
+                setOffset(0);
+              }}
+              className="neu-inset min-h-11 rounded-xl px-3 text-sm text-[#1B2938]"
+            >
+              <option value="">All Studies</option>
+              <option value="UCSF-PDGM">UCSF-PDGM v5</option>
+              <option value="CFB-GBM">CFB-GBM v4</option>
+            </select>
+
+            <select
+              aria-label="Filter by study status"
+              value={inclusion}
+              onChange={(e) => {
+                setInclusion(e.target.value);
+                setOffset(0);
+              }}
+              className="neu-inset min-h-11 rounded-xl px-3 text-sm text-[#1B2938]"
+            >
+              <option value="">All case statuses</option>
+              <option value="included">Included</option>
+              <option value="excluded">Not included</option>
+            </select>
+          </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
-          <Filter className="h-3.5 w-3.5 text-[#526477]" />
-          <select
-            aria-label="Filter by dataset"
-            value={datasetName}
-            onChange={(e) => {
-              setDatasetName(e.target.value);
-              setOffset(0);
-            }}
-            className="neu-inset rounded-xl px-2.5 py-1.5 text-xs text-[#1B2938]"
-          >
-            <option value="">All Datasets</option>
-            <option value="UCSF-PDGM">UCSF-PDGM v5</option>
-            <option value="CFB-GBM">CFB-GBM v4</option>
-          </select>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#E4EBF2] pt-2">
+          <label className="inline-flex items-center gap-1.5 cursor-pointer font-medium text-[#3B4E62]">
+            <input
+              type="checkbox"
+              checked={hasImagingOnly}
+              onChange={(e) => {
+                setHasImagingOnly(e.target.checked);
+                setOffset(0);
+              }}
+              className="accent-[#167D83]"
+            />
+              <span>Cases with images</span>
+          </label>
 
-          <select
-            aria-label="Filter by inclusion status"
-            value={inclusion}
-            onChange={(e) => {
-              setInclusion(e.target.value);
-              setOffset(0);
-            }}
-            className="neu-inset rounded-xl px-2.5 py-1.5 text-xs text-[#1B2938]"
-          >
-            <option value="">All Inclusions</option>
-            <option value="included">Included</option>
-            <option value="excluded">Excluded (CLAIM Audit)</option>
-          </select>
+          <label className="inline-flex items-center gap-1.5 cursor-pointer font-medium text-[#3B4E62]">
+            <input
+              type="checkbox"
+              checked={segOnly}
+              onChange={(e) => {
+                setSegOnly(e.target.checked);
+                setOffset(0);
+              }}
+              className="accent-[#167D83]"
+            />
+              <span>Tumour outline ready</span>
+          </label>
+
+          <label className="inline-flex items-center gap-1.5 cursor-pointer font-medium text-[#3B4E62]">
+            <input
+              type="checkbox"
+              checked={adcOnly}
+              onChange={(e) => {
+                setAdcOnly(e.target.checked);
+                setOffset(0);
+              }}
+              className="accent-[#167D83]"
+            />
+              <span>Diffusion scan ready</span>
+          </label>
         </div>
-
-        <label className="inline-flex items-center gap-1.5 cursor-pointer font-medium text-[#3B4E62]">
-          <input
-            type="checkbox"
-            checked={hasImagingOnly}
-            onChange={(e) => {
-              setHasImagingOnly(e.target.checked);
-              setOffset(0);
-            }}
-            className="accent-[#167D83]"
-          />
-          <span>Staged NIfTI Only</span>
-        </label>
-
-        <label className="inline-flex items-center gap-1.5 cursor-pointer font-medium text-[#3B4E62]">
-          <input
-            type="checkbox"
-            checked={segOnly}
-            onChange={(e) => {
-              setSegOnly(e.target.checked);
-              setOffset(0);
-            }}
-            className="accent-[#167D83]"
-          />
-          <span>Seg Ready</span>
-        </label>
-
-        <label className="inline-flex items-center gap-1.5 cursor-pointer font-medium text-[#3B4E62]">
-          <input
-            type="checkbox"
-            checked={adcOnly}
-            onChange={(e) => {
-              setAdcOnly(e.target.checked);
-              setOffset(0);
-            }}
-            className="accent-[#167D83]"
-          />
-          <span>ADC Ready</span>
-        </label>
       </div>
 
       {/* Main Worklist Table */}
@@ -172,12 +198,12 @@ export const CasesPage: React.FC = () => {
           <table className="w-full text-left text-xs border-collapse">
             <thead className="bg-[#EEF2F6] border-b border-[#DCE4EC] text-[11px] uppercase tracking-wide text-[#526477]">
               <tr>
-                <th className="py-2.5 px-3">Case ID</th>
-                <th className="py-2.5 px-3">Dataset</th>
-                <th className="py-2.5 px-3">Diagnosis / Age</th>
-                <th className="py-2.5 px-3">Cohort Status</th>
-                <th className="py-2.5 px-3">Modalities</th>
-                <th className="py-2.5 px-3">Readiness</th>
+                <th className="py-2.5 px-3">Case</th>
+                <th className="py-2.5 px-3">Study</th>
+                <th className="py-2.5 px-3">Diagnosis and age</th>
+                <th className="py-2.5 px-3">Study status</th>
+                <th className="py-2.5 px-3">Scans</th>
+                <th className="py-2.5 px-3">Ready items</th>
                 <th className="py-2.5 px-3 text-right">Actions</th>
               </tr>
             </thead>
@@ -185,7 +211,7 @@ export const CasesPage: React.FC = () => {
               {loading ? (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-[#526477]">
-                    Querying PostgreSQL 19 worklist…
+                    Loading case list…
                   </td>
                 </tr>
               ) : items.length === 0 ? (
@@ -218,39 +244,35 @@ export const CasesPage: React.FC = () => {
                     <td className="py-2.5 px-3 text-[#3B4E62]">
                       <div className="truncate max-w-[210px]">{item.diagnosis ?? "Unavailable"}</div>
                       <div className="text-[11px] text-[#64748B] tabular-nums">
-                        {item.age_years != null ? `${item.age_years}y` : "Age N/A"} ·{" "}
-                        {item.sex ?? "Sex N/A"}
+                        {item.age_years != null ? `${item.age_years} years` : "Age unavailable"} ·{" "}
+                        {item.sex ?? "Sex unavailable"}
                       </div>
                     </td>
                     <td className="py-2.5 px-3">
                       <StatusBadge
                         compact
-                        label={
-                          item.cohort_inclusion_status === "included"
-                            ? "Included"
-                            : item.exclusion_reason_code ?? "Excluded"
-                        }
+                        label={getStudyStatus(item)}
                         tone={item.cohort_inclusion_status === "included" ? "ready" : "blocked"}
                       />
                     </td>
                     <td className="py-2.5 px-3 font-mono-tech text-[11px] text-[#3B4E62]">
-                      {(item.available_modalities ?? []).length > 0
-                        ? (item.available_modalities ?? []).join(" · ")
-                        : "Metadata only"}
+                      {getScanNames(item.available_modalities ?? []).length > 0
+                        ? getScanNames(item.available_modalities ?? []).join(", ")
+                        : "No images available"}
                     </td>
                     <td className="py-2.5 px-3">
                       <div className="flex flex-wrap gap-1">
                         {item.segmentation_ready && (
-                          <StatusBadge compact label="Seg" tone="ready" />
+                          <StatusBadge compact label="Tumour outline" tone="ready" />
                         )}
-                        {item.adc_ready && <StatusBadge compact label="ADC" tone="ready" />}
+                        {item.adc_ready && <StatusBadge compact label="Diffusion scan" tone="ready" />}
                         {item.dose_inspection_ready && (
-                          <StatusBadge compact label="Dose" tone="info" />
+                          <StatusBadge compact label="Radiotherapy dose" tone="info" />
                         )}
                         {!item.segmentation_ready &&
                           !item.adc_ready &&
                           !item.dose_inspection_ready && (
-                            <span className="text-[11px] text-[#64748B]">Not staged</span>
+                            <span className="text-[11px] text-[#64748B]">No scans ready</span>
                           )}
                       </div>
                     </td>
@@ -263,7 +285,7 @@ export const CasesPage: React.FC = () => {
                         }}
                         className="neu-btn rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[#1B2938] cursor-pointer"
                       >
-                        Overview
+                        Case details
                       </button>
                       {(item.series_count ?? 0) > 0 && (
                         <button
@@ -275,7 +297,7 @@ export const CasesPage: React.FC = () => {
                           className="btn-primary-teal inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
                         >
                           <Scan className="h-3 w-3" />
-                          <span>MPR</span>
+                          <span>View scans</span>
                         </button>
                       )}
                     </td>
@@ -289,7 +311,7 @@ export const CasesPage: React.FC = () => {
         {/* Pagination */}
         <div className="flex items-center justify-between border-t border-[#DCE4EC] bg-[#EEF2F6] px-4 py-2 text-xs text-[#526477]">
           <span className="tabular-nums">
-            Showing {total === 0 ? 0 : offset + 1}–{Math.min(offset + limit, total)} of {total}{" "}
+            Showing {total === 0 ? 0 : offset + 1} to {Math.min(offset + limit, total)} of {total}{" "}
             cases
           </span>
           <div className="flex items-center gap-2">
@@ -299,8 +321,7 @@ export const CasesPage: React.FC = () => {
               onClick={() => setOffset((o) => Math.max(0, o - limit))}
               className="neu-btn inline-flex items-center gap-1 rounded-lg px-2.5 py-1 disabled:opacity-40 cursor-pointer"
             >
-              <ChevronLeft className="h-3.5 w-3.5" />
-              <span>Prev</span>
+              <span>Previous</span>
             </button>
             <button
               type="button"
@@ -309,7 +330,6 @@ export const CasesPage: React.FC = () => {
               className="neu-btn inline-flex items-center gap-1 rounded-lg px-2.5 py-1 disabled:opacity-40 cursor-pointer"
             >
               <span>Next</span>
-              <ChevronRight className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>

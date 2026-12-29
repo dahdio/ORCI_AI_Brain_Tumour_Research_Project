@@ -18,8 +18,7 @@ export const ResearchDisclaimerBanner: React.FC<{ prominent?: boolean }> = ({
         aria-hidden="true"
       />
       <span>
-        <strong>Research Prototype / In-Silico Simulation</strong> — Not for Clinical Treatment
-        Decisions · Stage-1 Public TCIA Data Only
+        <strong>Research tool only.</strong> Not for patient care. Uses public brain MRI study data.
       </span>
     </div>
   );

@@ -49,7 +49,7 @@ const MODULE_SPECS: Record<GatedModuleKind, ModuleMeta> = {
       "Quantify calibrated physical ADC (mm²/s) distributions inside explicit tumour domains comparing Q25 thresholding vs. 3-cluster K-means.",
     experimentTag: "Experiment E03 · Phase 6",
     requirementFailed: "Verified physical-unit calibrated ADC (adc_calibrated_mm2s.nii.gz) is not staged for this case.",
-    cause: "adc_ready = False — authentic TCIA Faspex _ADC.nii.gz must be staged via the Phase 3 Colab notebook and calibrated once using official per-exam scale factors.",
+    cause: "adc_ready = False: authentic TCIA Faspex _ADC.nii.gz must be staged via the Phase 3 Colab notebook and calibrated once using official per-exam scale factors.",
     resolution: "Run 01_colab_stage_ucsf_pdgm_10case_pilot.ipynb in Colab CPU to pull authentic Faspex ADC and register adc_calibrations in PostgreSQL.",
     ctaLabel: "Review Case Provenance",
     ctaRoute: "/cases",
@@ -112,12 +112,12 @@ const MODULE_SPECS: Record<GatedModuleKind, ModuleMeta> = {
     ],
   },
   experiments: {
-    title: "Experiments Registry (E01 – E04)",
+    title: "Experiments Registry (E01 to E04)",
     subtitle:
       "Immutable experiment definitions, patient-level splits, Git commits, compute hardware telemetry, and CLAIM exclusion audits.",
     experimentTag: "Research Management",
-    requirementFailed: "No frozen training/evaluation runs have been registered yet (Phase 5–8).",
-    cause: "Phase 3 locked the 368-case UCSF-PDGM Adult GBM cohort and 93-case CFB-GBM E04a candidate list; frozen splits and runs execute in Phases 5–8.",
+    requirementFailed: "No frozen training/evaluation runs have been registered yet (Phase 5 to 8).",
+    cause: "Phase 3 locked the 368-case UCSF-PDGM Adult GBM cohort and 93-case CFB-GBM E04a candidate list; frozen splits and runs execute in Phases 5 to 8.",
     resolution: "Review cohort inclusion audits under Cohorts & Data or monitor job execution in Jobs & Compute.",
     ctaLabel: "Open Cohorts & Data",
     ctaRoute: "/cohorts",
@@ -150,8 +150,8 @@ const MODULE_SPECS: Record<GatedModuleKind, ModuleMeta> = {
     subtitle:
       "Generate reproducible PDF and JSON research dossiers embedding dataset DOIs, artifact SHA-256 hashes, model versions, and mandatory research-only disclaimers.",
     experimentTag: "Research Management · Phase 10",
-    requirementFailed: "Full multi-experiment case report generation activates after E01–E04 outputs are persisted.",
-    cause: "Current workspace holds verified Phase 3 cohort/pilot metadata and manifests; AI/RT artifacts are pending Phases 5–8.",
+    requirementFailed: "Full multi-experiment case report generation activates after E01 to E04 outputs are persisted.",
+    cause: "Current workspace holds verified Phase 3 cohort/pilot metadata and manifests; AI/RT artifacts are pending Phases 5 to 8.",
     resolution: "Download Phase 3 JSON/CSV cohort manifests from docs/phase3/manifests/ or inspect case provenance directly.",
     ctaLabel: "Return to Dashboard",
     ctaRoute: "/",
@@ -159,7 +159,7 @@ const MODULE_SPECS: Record<GatedModuleKind, ModuleMeta> = {
       { label: "CLAIM Cohort Audit", value: "Available (Phase 3)" },
       { label: "CFB-GBM v4 Matrix CSV", value: "Available (Phase 3)" },
       { label: "Empirical Storage Forecast", value: "Available (37.33 GB)" },
-      { label: "Full E01–E04 Case PDF", value: "Not available" },
+      { label: "Full E01 to E04 Case PDF", value: "Not available" },
     ],
   },
 };
@@ -188,7 +188,7 @@ export const WorkflowModulePage: React.FC<{ kind: GatedModuleKind }> = ({ kind }
 
       {/* Explicit Scientifically Honest Blocked-State Explanation (Blueprint Section 5.2) */}
       <BlockedStateCard
-        title={`${spec.title} — Operation Gated`}
+        title={`${spec.title}: Operation Gated`}
         requirementFailed={spec.requirementFailed}
         artifactOrMetadataCause={spec.cause}
         resolutionAction={spec.resolution}

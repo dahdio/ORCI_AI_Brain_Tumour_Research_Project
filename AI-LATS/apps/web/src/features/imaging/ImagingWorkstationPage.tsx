@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Box, CheckCircle2, Compass, Layers, ShieldCheck } from "lucide-react";
+import { Box, CheckCircle2, Compass, Layers } from "lucide-react";
 import { apiClient } from "../../api/client";
 import { useCaseContext } from "../../context/CaseContext";
 import { StatusBadge } from "../../components/common/StatusBadge";
@@ -12,6 +12,12 @@ import {
 import type { PhantomInfoResponse } from "../../types/api.generated";
 
 type SourceMode = "case" | "phantom";
+
+const scanName = (modality: string) => {
+  if (modality === "ADC_raw") return "Diffusion scan (ADC)";
+  if (modality === "T1ce") return "T1 scan with contrast";
+  return `${modality} scan`;
+};
 
 export const ImagingWorkstationPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -159,8 +165,6 @@ export const ImagingWorkstationPage: React.FC = () => {
     return () => controller.abort();
   }, [maskDownloadUrl]);
 
-  const activeSeqMeta = availableSequences.find((s) => s.modality === selectedModality);
-
   const switchMode = (next: SourceMode) => {
     setMode(next);
     if (next === "phantom") setSearchParams({ mode: "phantom" });
@@ -173,11 +177,10 @@ export const ImagingWorkstationPage: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold tracking-tight text-[#1B2938]">
-            Imaging Workstation — Synchronized 3-Plane MPR
+            Brain MRI Viewer
           </h1>
           <p className="text-xs text-[#526477]">
-            Lazy-loaded SHA-256 verified NIfTI streaming via FastAPI bounded cache. Canonicalized by
-            exact 4×4 affine into radiological RAS coordinates (zero L/R inversion).
+            View the available brain scans in three directions. Choose a scan from the list to change what you see.
           </p>
         </div>
 
@@ -190,9 +193,7 @@ export const ImagingWorkstationPage: React.FC = () => {
             }`}
           >
             <Layers className="h-3.5 w-3.5" />
-            <span>
-              Research Case ({activeCaseDetail?.case.case_code ?? "Select Case"})
-            </span>
+            <span>Case Scans</span>
           </button>
           <button
             type="button"
@@ -202,7 +203,7 @@ export const ImagingWorkstationPage: React.FC = () => {
             }`}
           >
             <Box className="h-3.5 w-3.5" />
-            <span>Asymmetric Orientation Phantom</span>
+            <span>Test Image</span>
           </button>
         </div>
       </div>
@@ -213,17 +214,16 @@ export const ImagingWorkstationPage: React.FC = () => {
         <aside className="neu-card rounded-2xl p-3 xl:col-span-2 space-y-2.5">
           <div className="flex items-center justify-between border-b border-[#E4EBF2] pb-2">
             <h2 className="text-xs font-semibold uppercase tracking-wide text-[#526477]">
-              Series Browser
+              Available Scans
             </h2>
             <span className="font-mono-tech text-[11px] text-[#167D83]">
-              {availableSequences.length} seq
+              {availableSequences.length} scans
             </span>
           </div>
 
           {availableSequences.length === 0 ? (
             <div className="rounded-xl bg-[#EEF2F6] p-3 text-xs text-[#526477]">
-              No staged sequences available for this case. Choose one of the 10 UCSF-PDGM pilot
-              cases from the top header or switch to the Asymmetric Phantom.
+              No scans are available for this case. Choose another case or open the test image.
             </div>
           ) : (
             <div className="space-y-1.5">
@@ -241,13 +241,7 @@ export const ImagingWorkstationPage: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono-tech text-xs font-bold">{seq.modality}</span>
-                      <span className="font-mono-tech text-[10px] opacity-80">
-                        {(seq.sizeBytes / (1024 * 1024)).toFixed(2)} MB
-                      </span>
-                    </div>
-                    <div className="mt-1 font-mono-tech text-[10px] opacity-80">
-                      {seq.shape.join("×")} · {seq.orientation}
+                      <span className="text-xs font-semibold">{scanName(seq.modality)}</span>
                     </div>
                   </button>
                 );
@@ -257,10 +251,10 @@ export const ImagingWorkstationPage: React.FC = () => {
 
           {/* Overlay Mask Indicator */}
           <div className="pt-2 border-t border-[#E4EBF2] space-y-1">
-            <div className="text-[11px] font-semibold text-[#526477]">Reference Mask Overlay</div>
+            <div className="text-[11px] font-semibold text-[#526477]">Tumour Outline</div>
             <StatusBadge
               compact
-              label={maskVolume ? "Loaded (Aligned)" : "Unavailable"}
+              label={maskVolume ? "Available" : "Unavailable"}
               tone={maskVolume ? "ready" : "info"}
             />
           </div>
@@ -273,8 +267,10 @@ export const ImagingWorkstationPage: React.FC = () => {
             maskVolume={maskVolume}
             modalityLabel={
               mode === "phantom"
-                ? `PHANTOM · ${selectedModality}`
-                : `${activeCaseDetail?.case.case_code ?? "CASE"} · ${selectedModality}`
+                ? `Test image · ${scanName(selectedModality)}`
+                : activeCaseDetail
+                  ? `Case ${activeCaseDetail.case.case_code} · ${scanName(selectedModality)}`
+                  : "Choose a case to view scans"
             }
             loading={loadingVol}
             loadError={loadError}
@@ -282,82 +278,42 @@ export const ImagingWorkstationPage: React.FC = () => {
           />
         </div>
 
-        {/* Right Panel: Physical Geometry, Cursor Inspector & Orientation Verification */}
+        {/* Right Panel: Information about the selected position */}
         <aside className="neu-card rounded-2xl p-3.5 xl:col-span-3 space-y-3 text-xs">
           <div className="flex items-center gap-1.5 border-b border-[#E4EBF2] pb-2">
             <Compass className="h-4 w-4 text-[#167D83]" />
-            <h2 className="font-semibold text-[#1B2938]">Geometry &amp; Cursor Inspector</h2>
+            <h2 className="font-semibold text-[#1B2938]">Image Information</h2>
           </div>
 
-          {/* Live Cursor Readout */}
+          {/* Tumour outline at the selected point */}
           <div className="rounded-xl bg-[#EEF2F6] p-3 border border-[#DCE4EC] space-y-1.5">
-            <div className="text-[11px] font-semibold text-[#526477]">Synchronized Crosshair</div>
+            <div className="text-[11px] font-semibold text-[#526477]">Tumour outline at this point</div>
             {cursorInfo ? (
-              <dl className="space-y-1 font-mono-tech text-[11px]">
-                <div className="flex justify-between">
-                  <dt className="text-[#526477]">World RAS (mm)</dt>
-                  <dd className="font-semibold text-[#167D83]">
-                    {cursorInfo.worldMm.map((v) => v.toFixed(1)).join(", ")}
-                  </dd>
-                </div>
-                <div className="flex justify-between">
-                  <dt className="text-[#526477]">RAS Voxel</dt>
-                  <dd className="text-[#1B2938]">{cursorInfo.voxel.join(", ")}</dd>
-                </div>
-                <div className="flex justify-between">
-                  <dt className="text-[#526477]">Intensity</dt>
-                  <dd className="font-semibold text-[#1B2938]">{cursorInfo.intensity.toFixed(2)}</dd>
-                </div>
-                <div className="flex justify-between">
-                  <dt className="text-[#526477]">Mask Label</dt>
-                  <dd className="font-semibold text-[#1B2938]">
-                    {cursorInfo.maskLabel === 0
-                      ? "0 (Background)"
-                      : cursorInfo.maskLabel === 1
-                        ? "1 (NCR / NET)"
-                        : cursorInfo.maskLabel === 2
-                          ? "2 (Edema / ED)"
-                          : cursorInfo.maskLabel === 4
-                            ? "4 (Enhancing / ET)"
-                            : `Label ${cursorInfo.maskLabel}`}
-                  </dd>
-                </div>
-              </dl>
+              <div className="text-[#1B2938]">
+                {cursorInfo.maskLabel === 0
+                  ? "This point is outside the outlined area."
+                  : cursorInfo.maskLabel === 1
+                    ? "This point is in the tumour core."
+                    : cursorInfo.maskLabel === 2
+                      ? "This point is in the swelling around the tumour."
+                      : cursorInfo.maskLabel === 4
+                        ? "This point is in the active tumour area."
+                        : "This point is inside the outlined area."}
+              </div>
             ) : (
-              <div className="text-[#64748B]">Load a volume to inspect physical coordinates.</div>
+              <div className="text-[#64748B]">Move over a scan to see whether this point is inside the outline.</div>
             )}
           </div>
 
-          {/* Orientation & Provenance Proof */}
+          {/* Image viewing direction */}
           <div className="rounded-xl bg-[#EEF2F6] p-3 border border-[#DCE4EC] space-y-1.5">
             <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#1B2938]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#167D83]" />
-              <span>Radiological Orientation Check</span>
+              <Compass className="h-3.5 w-3.5 text-[#167D83]" />
+              <span>Viewing direction</span>
             </div>
             <p className="text-[11px] text-[#526477] leading-relaxed">
-              Display enforces standard <strong>Radiological Convention</strong>: Patient{" "}
-              <strong>Right (R)</strong> appears on viewer <strong>Left</strong> in Axial &amp;
-              Coronal views; <strong>Superior (S)</strong> is Top; <strong>Anterior (A)</strong> is
-              Top (Axial) and Left (Sagittal).
+              The scans use the standard medical viewing direction, so the left and right sides are shown consistently.
             </p>
-            {activeVolume && (
-              <dl className="pt-1 space-y-1 font-mono-tech text-[11px]">
-                <div className="flex justify-between">
-                  <dt className="text-[#526477]">Source Header</dt>
-                  <dd className="font-semibold text-[#1B2938]">{activeVolume.sourceOrientation}</dd>
-                </div>
-                <div className="flex justify-between">
-                  <dt className="text-[#526477]">Canonical Space</dt>
-                  <dd className="font-semibold text-[#167D83]">RAS (Verified)</dd>
-                </div>
-                <div className="flex justify-between">
-                  <dt className="text-[#526477]">SHA-256</dt>
-                  <dd className="text-[#3B4E62]">
-                    {(activeVolume.sha256Header ?? activeSeqMeta?.sha256 ?? "N/A").slice(0, 12)}…
-                  </dd>
-                </div>
-              </dl>
-            )}
           </div>
 
           {/* Phantom Landmark Verification Checklist */}
@@ -365,19 +321,17 @@ export const ImagingWorkstationPage: React.FC = () => {
             <div className="rounded-xl bg-[#D9F1EE]/70 p-3 border border-[#9CD9D2] space-y-1.5">
               <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#115E63]">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                <span>Milestone 1 Phantom Landmarks</span>
+                <span>Test image</span>
               </div>
               <ul className="space-y-1 text-[11px] text-[#115E63] list-disc pl-4">
                 <li>
-                  Bright sphere at <strong>+R/+A/+S</strong> → Upper-Left in Axial, Coronal &amp;
-                  Sagittal.
+                  The test image helps check that the scans appear in the expected direction.
                 </li>
                 <li>
-                  Tumour mask ({`{1,2,4}`}) sits in <strong>Right Hemisphere</strong> → Left half of
-                  Axial &amp; Coronal viewports.
+                  The coloured outline shows the sample tumour area.
                 </li>
                 <li>
-                  Orientation bar at <strong>-L/-P/-I</strong> → Lower-Right.
+                  Use the three views to inspect the image from different sides.
                 </li>
               </ul>
             </div>
