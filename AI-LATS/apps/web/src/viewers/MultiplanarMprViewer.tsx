@@ -16,6 +16,7 @@ import {
   ensureCornerstoneInitialized,
 } from "./cornerstoneLifecycle";
 import { type CanonicalRasVolume, rasVoxelToWorldMm } from "./niftiVolumeEngine";
+import { MprViewportSkeleton } from "../components/common/Skeletons";
 
 export type MprPlane = "axial" | "sagittal" | "coronal";
 export type ViewportLayout = "mpr-3" | "axial-1" | "two-up";
@@ -642,10 +643,7 @@ export const MultiplanarMprViewer: React.FC<MultiplanarMprViewerProps> = ({
       {/* Main Viewport Grid */}
       <div className="p-2.5">
         {loading ? (
-          <div className="flex h-[380px] flex-col items-center justify-center gap-2 text-xs text-[#A7BAC8]">
-            <div className="h-7 w-7 animate-spin rounded-full border-2 border-[#167D83] border-t-transparent" />
-            <span>Loading scan…</span>
-          </div>
+          <MprViewportSkeleton layout={layout} />
         ) : loadError ? (
           <div className="flex h-[320px] flex-col items-center justify-center gap-2 rounded-xl border border-[#7F1D1D] bg-[#2B1215] p-6 text-center text-xs text-[#FECACA]">
             <strong>Could not load this scan</strong>

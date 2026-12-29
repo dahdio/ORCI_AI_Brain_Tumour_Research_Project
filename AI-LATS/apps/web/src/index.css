@@ -170,3 +170,25 @@
   width: 0;
   height: 0;
 }
+
+/* Layout-matched Skeleton Shimmer (Soft UI light & dark medical imaging viewport) */
+@keyframes ailats-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #E1EAF2 25%, #F2F6FA 50%, #E1EAF2 75%);
+  background-size: 200% 100%;
+  animation: ailats-shimmer 1.6s ease-in-out infinite;
+}
+
+.skeleton-shimmer-dark {
+  background: linear-gradient(90deg, #101B27 25%, #1A2C3E 50%, #101B27 75%);
+  background-size: 200% 100%;
+  animation: ailats-shimmer 1.6s ease-in-out infinite;
+}

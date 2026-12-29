@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { FlaskConical } from "lucide-react";
 import { apiClient } from "../../api/client";
 import { StatusBadge } from "../../components/common/StatusBadge";
+import { ExperimentsSkeleton } from "../../components/common/Skeletons";
 import type { ExperimentEvalSummary } from "../../types/api.generated";
 
 const readableExperiment = (code: string) => {
@@ -48,9 +49,7 @@ export const ExperimentsPage: React.FC = () => {
       </div>
 
       {loading ? (
-        <div className="neu-card rounded-2xl p-8 text-center text-sm text-[#526477]">
-          Loading research experiments…
-        </div>
+        <ExperimentsSkeleton />
       ) : (
         <div className="space-y-4">
           {experiments.map((exp) => {

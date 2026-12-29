@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { CaseProvider } from "./context/CaseContext";
 import { AppShell } from "./components/layout/AppShell";
+import { AppShellSkeleton } from "./components/common/Skeletons";
 import { LoginPage } from "./features/auth/LoginPage";
 import { DashboardPage } from "./features/dashboard/DashboardPage";
 import { CasesPage } from "./features/cases/CasesPage";
@@ -24,18 +25,7 @@ const AuthenticatedWorkstation: React.FC = () => {
   const { user, loading, wakingUp } = useAuth();
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#EEF2F6] text-[#1B2938] p-4">
-        <div className="neu-card rounded-2xl p-6 max-w-sm w-full text-center space-y-2">
-          <div className="text-base font-bold tracking-tight">AI-LATS Workstation</div>
-          <p className="text-xs text-[#526477]">
-            {wakingUp
-              ? "Waking up the private research API server (free tier cold start may take ~30 to 50 s)…"
-              : "Checking session…"}
-          </p>
-        </div>
-      </div>
-    );
+    return <AppShellSkeleton wakingUp={wakingUp} />;
   }
 
   if (!user) {

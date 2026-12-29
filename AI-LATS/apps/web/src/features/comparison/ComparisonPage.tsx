@@ -8,6 +8,7 @@ import type {
 } from "../../types/api.generated";
 import { BlockedStateCard } from "../../components/common/BlockedStateCard";
 import { StatusBadge } from "../../components/common/StatusBadge";
+import { RadiotherapyComparisonSkeleton } from "../../components/common/Skeletons";
 import { ComparativeDvhChart, type LockedDvhStructure } from "../../viewers/ComparativeDvhChart";
 import { TcpSensitivityChart } from "../../viewers/TcpSensitivityChart";
 import { DoseDifferencePanel, type AxialDoseSlicePayload } from "../../viewers/DoseDifferencePanel";
@@ -146,6 +147,10 @@ export const ComparisonPage: React.FC = () => {
         <div className="rounded-xl border border-[#DC2626] bg-[#FEE2E2] px-4 py-3 text-xs text-[#991B1B]">
           {error}
         </div>
+      )}
+
+      {((mode === "case" && !caseComp && !error) || (mode !== "case" && !demo && !error)) && (
+        <RadiotherapyComparisonSkeleton cards={2} />
       )}
 
       {/* Active Case Blocked State when Paired Plan A & B Not Yet Persisted */}

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useCaseContext } from "../../context/CaseContext";
 import { StatusBadge } from "../../components/common/StatusBadge";
+import { DashboardSkeleton } from "../../components/common/Skeletons";
 
 const scanName = (modality: string) => {
   if (modality === "T1ce") return "T1 with contrast";
@@ -21,11 +22,7 @@ export const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
 
   if (!dashboard) {
-    return (
-      <div className="neu-card rounded-2xl p-8 text-center text-sm text-[#526477]">
-        Loading dashboard…
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   const summaryCards = [

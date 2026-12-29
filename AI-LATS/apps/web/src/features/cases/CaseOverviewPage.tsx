@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { GitBranch, Scan, ShieldCheck } from "lucide-react";
 import { useCaseContext } from "../../context/CaseContext";
 import { StatusBadge } from "../../components/common/StatusBadge";
+import { CaseOverviewSkeleton } from "../../components/common/Skeletons";
 
 export const CaseOverviewPage: React.FC = () => {
   const { caseId } = useParams<{ caseId: string }>();
@@ -16,11 +17,7 @@ export const CaseOverviewPage: React.FC = () => {
   }, [caseId, activeCaseId, selectCase]);
 
   if (loadingCase || !activeCaseDetail) {
-    return (
-      <div className="neu-card rounded-2xl p-8 text-center text-sm text-[#526477]">
-        Loading authoritative PostgreSQL 19 case record…
-      </div>
-    );
+    return <CaseOverviewSkeleton />;
   }
 
   const { case: c, subject, dataset, series, segmentations, adc_calibrations, artifact_lineage } =

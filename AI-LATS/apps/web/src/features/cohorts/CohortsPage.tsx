@@ -4,6 +4,7 @@ import { Database, ShieldCheck } from "lucide-react";
 import { apiClient } from "../../api/client";
 import { useCaseContext } from "../../context/CaseContext";
 import { StatusBadge } from "../../components/common/StatusBadge";
+import { TableRowsSkeleton } from "../../components/common/Skeletons";
 import type { EnrichedCaseItem } from "../../types/api.generated";
 
 export const CohortsPage: React.FC = () => {
@@ -11,9 +12,12 @@ export const CohortsPage: React.FC = () => {
   const navigate = useNavigate();
   const [cfbCases, setCfbCases] = useState<EnrichedCaseItem[]>([]);
   const [cfbTotal, setCfbTotal] = useState(0);
+  const [cfbLoading, setCfbLoading] = useState(true);
   const [onlyMatched, setOnlyMatched] = useState(true);
 
   useEffect(() => {
+    let cancelled = false;
+    setCfbLoading(true);
     apiClient
       .listWorkstationCases({
         dataset_name: "CFB-GBM",
@@ -22,9 +26,17 @@ export const CohortsPage: React.FC = () => {
         offset: 0,
       })
       .then((res) => {
-        setCfbCases(res.items);
-        setCfbTotal(res.total);
+        if (!cancelled) {
+          setCfbCases(res.items);
+          setCfbTotal(res.total);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setCfbLoading(false);
       });
+    return () => {
+      cancelled = true;
+    };
   }, [onlyMatched]);
 
   return (
@@ -60,7 +72,10 @@ export const CohortsPage: React.FC = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E4EBF2]">
-              {dashboard?.datasets.map((ds) => (
+              {!dashboard ? (
+                <TableRowsSkeleton rows={2} cols={7} colWidths={["w-32", "w-40", "w-20", "w-16", "w-16", "w-14", "w-16"]} />
+              ) : (
+                dashboard.datasets.map((ds) => (
                 <tr key={ds.id}>
                   <td className="py-2.5 pr-3 font-semibold text-[#1B2938]">
                     {ds.name} <span className="font-mono-tech text-[#526477]">{ds.version}</span>
@@ -88,7 +103,8 @@ export const CohortsPage: React.FC = () => {
                     {ds.included_case_count}
                   </td>
                 </tr>
-              ))}
+                ))
+              )}
             </tbody>
           </table>
         </div>
@@ -136,7 +152,13 @@ export const CohortsPage: React.FC = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E4EBF2]">
-              {cfbCases.map((c) => {
+              {cfbLoading ? (
+                <TableRowsSkeleton
+                  rows={8}
+                  cols={10}
+                  colWidths={["w-24", "w-8", "w-8", "w-8", "w-8", "w-12", "w-8", "w-8", "w-8", "w-20"]}
+                />
+              ) : cfbCases.map((c) => {
                 const av = (c.metadata_jsonb?.availability_t0 ?? {}) as Record<string, unknown>;
                 const tick = (val: unknown) => (val ? "✓" : "-");
                 return (

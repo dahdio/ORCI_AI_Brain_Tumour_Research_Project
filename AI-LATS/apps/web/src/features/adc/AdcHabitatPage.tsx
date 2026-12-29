@@ -4,6 +4,7 @@ import { apiClient } from "../../api/client";
 import { useCaseContext } from "../../context/CaseContext";
 import { StatusBadge } from "../../components/common/StatusBadge";
 import { BlockedStateCard } from "../../components/common/BlockedStateCard";
+import { AdcAnalyticsSkeleton } from "../../components/common/Skeletons";
 import { AdcHistogramChart } from "../../viewers/AdcHistogramChart";
 import type {
   CaseAdcHabitatResponse,
@@ -248,7 +249,9 @@ export const AdcHabitatPage: React.FC = () => {
       )}
 
       {/* Server-side Calibration Gate for uncalibrated real cases */}
-      {sourceMode === "case" && caseAdc && !caseAdc.calibration_verified ? (
+      {loading && ((sourceMode === "case" && !caseAdc) || (sourceMode === "phantom" && !phantomE03)) ? (
+        <AdcAnalyticsSkeleton />
+      ) : sourceMode === "case" && caseAdc && !caseAdc.calibration_verified ? (
         <BlockedStateCard
           title="Diffusion scan not ready for this analysis"
           requirementFailed="The scan needs a known reference so its values can be measured reliably."

@@ -9,6 +9,7 @@ import type {
 } from "../../types/api.generated";
 import { BlockedStateCard } from "../../components/common/BlockedStateCard";
 import { StatusBadge } from "../../components/common/StatusBadge";
+import { RadiotherapyComparisonSkeleton } from "../../components/common/Skeletons";
 import { DvhComparisonChart } from "../../viewers/DvhComparisonChart";
 
 type DvhMap = Record<string, { dose_gy: number[]; volume_pct: number[] }>;
@@ -188,6 +189,10 @@ export const RadiotherapyPage: React.FC = () => {
         <div className="rounded-xl border border-[#DC2626] bg-[#FEE2E2] px-4 py-3 text-xs text-[#991B1B]">
           {error}
         </div>
+      )}
+
+      {loading && ((viewMode === "case" && !caseRt) || (viewMode !== "case" && !demo)) && (
+        <RadiotherapyComparisonSkeleton cards={3} />
       )}
 
       {/* Active Case Mode - Honest Server-Side Gate */}

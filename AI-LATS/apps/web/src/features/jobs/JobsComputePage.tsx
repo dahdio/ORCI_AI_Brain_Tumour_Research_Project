@@ -3,6 +3,7 @@ import { Cpu, Play, RefreshCw } from "lucide-react";
 import { apiClient } from "../../api/client";
 import { useCaseContext } from "../../context/CaseContext";
 import { StatusBadge } from "../../components/common/StatusBadge";
+import { TableRowsSkeleton } from "../../components/common/Skeletons";
 import type { JobRead } from "../../types/api.generated";
 
 const readableJobType = (value: string) => {
@@ -114,7 +115,22 @@ export const JobsComputePage: React.FC = () => {
           <h2 className="text-base font-semibold text-[#1B2938]">Recent Tasks</h2>
         </div>
         {loading ? (
-          <div className="text-xs text-[#526477] py-6 text-center">Loading tasks…</div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[#DCE4EC] text-[11px] uppercase text-[#526477]">
+                <tr>
+                  <th className="py-2 pr-3">Task</th>
+                  <th className="py-2 pr-3">What it does</th>
+                  <th className="py-2 pr-3">Runs on</th>
+                  <th className="py-2 pr-3">Status</th>
+                  <th className="py-2 pr-3">Progress</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E4EBF2]">
+                <TableRowsSkeleton rows={5} cols={5} colWidths={["w-20", "w-40", "w-28", "w-24", "w-32"]} />
+              </tbody>
+            </table>
+          </div>
         ) : jobs.length === 0 ? (
           <div className="rounded-xl border border-[#DCE4EC] bg-[#EEF2F6] p-5 text-xs text-[#526477]">
             No tasks have been recorded yet. Choose <strong>Run a test job</strong> to check that task processing works.

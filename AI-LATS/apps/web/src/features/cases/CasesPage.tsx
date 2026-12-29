@@ -4,6 +4,7 @@ import { Search, Scan, Filter } from "lucide-react";
 import { apiClient } from "../../api/client";
 import { useCaseContext } from "../../context/CaseContext";
 import { StatusBadge } from "../../components/common/StatusBadge";
+import { TableRowsSkeleton } from "../../components/common/Skeletons";
 import type { EnrichedCaseItem } from "../../types/api.generated";
 
 function getStudyStatus(item: EnrichedCaseItem): string {
@@ -209,11 +210,11 @@ export const CasesPage: React.FC = () => {
             </thead>
             <tbody className="divide-y divide-[#E4EBF2] bg-[#F8FAFC]">
               {loading ? (
-                <tr>
-                  <td colSpan={7} className="py-8 text-center text-[#526477]">
-                    Loading case list…
-                  </td>
-                </tr>
+                <TableRowsSkeleton
+                  rows={8}
+                  cols={7}
+                  colWidths={["w-32", "w-28", "w-40", "w-24", "w-28", "w-24", "w-20 ml-auto"]}
+                />
               ) : items.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-[#526477]">

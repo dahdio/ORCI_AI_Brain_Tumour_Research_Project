@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Sparkles } from "lucide-react";
 import { apiClient } from "../../api/client";
 import { StatusBadge } from "../../components/common/StatusBadge";
+import { TableRowsSkeleton } from "../../components/common/Skeletons";
 import type { ModelVersionItem } from "../../types/api.generated";
 
 export const ModelRegistryPage: React.FC = () => {
@@ -33,8 +34,21 @@ export const ModelRegistryPage: React.FC = () => {
         </div>
 
         {loading ? (
-          <div className="py-6 text-center text-xs text-[#526477]">
-            Loading model results…
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[#DCE4EC] text-[11px] uppercase text-[#526477]">
+                <tr>
+                  <th className="py-2 pr-3">Model</th>
+                  <th className="py-2 pr-3">Model type</th>
+                  <th className="py-2 pr-3">MRI scans used</th>
+                  <th className="py-2 pr-3">Computer used</th>
+                  <th className="py-2">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E4EBF2]">
+                <TableRowsSkeleton rows={4} cols={5} colWidths={["w-40", "w-28", "w-44", "w-28", "w-24"]} />
+              </tbody>
+            </table>
           </div>
         ) : models.length === 0 ? (
           <div className="rounded-xl bg-[#EEF2F6] border border-[#DCE4EC] p-5 text-xs text-[#526477]">

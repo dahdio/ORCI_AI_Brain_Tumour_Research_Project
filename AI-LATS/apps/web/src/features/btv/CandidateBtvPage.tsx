@@ -4,6 +4,7 @@ import { apiClient } from "../../api/client";
 import { useCaseContext } from "../../context/CaseContext";
 import { StatusBadge } from "../../components/common/StatusBadge";
 import { BlockedStateCard } from "../../components/common/BlockedStateCard";
+import { BtvWorkspaceSkeleton } from "../../components/common/Skeletons";
 import { VtkSurfaceViewer, type SurfaceMeshPayload } from "../../viewers/VtkSurfaceViewer";
 import type { CaseBtvResponse, PhantomE03DemoResponse } from "../../types/api.generated";
 
@@ -114,7 +115,9 @@ export const CandidateBtvPage: React.FC = () => {
         </div>
       )}
 
-      {sourceMode === "case" && !loading && !latestCaseBtv ? (
+      {loading && ((sourceMode === "phantom" && !phantomE03) || (sourceMode === "case" && !caseBtvs)) ? (
+        <BtvWorkspaceSkeleton />
+      ) : sourceMode === "case" && !loading && !latestCaseBtv ? (
         <BlockedStateCard
           title="No target area is ready for this case"
           requirementFailed="A prepared and checked diffusion scan is needed to find a possible target area."

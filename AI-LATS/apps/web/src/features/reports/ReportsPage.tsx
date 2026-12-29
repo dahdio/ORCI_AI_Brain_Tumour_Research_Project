@@ -11,6 +11,7 @@ import { apiClient } from "../../api/client";
 import { useCaseContext } from "../../context/CaseContext";
 import type { Phase9AuditSummaryResponse } from "../../types/api.generated";
 import { StatusBadge } from "../../components/common/StatusBadge";
+import { TableRowsSkeleton } from "../../components/common/Skeletons";
 
 const DEMO_12_STEPS = [
   "1. Review the project dashboard and research-only notice",
@@ -246,7 +247,23 @@ export const ReportsPage: React.FC = () => {
               )}
             </div>
           </div>
-          {activeItems.length > 0 && (
+          {!audit && !error ? (
+            <div className="max-h-[340px] overflow-y-auto pr-1">
+              <table className="w-full text-left text-[11px]">
+                <thead>
+                  <tr className="border-b border-[#DCE4EC] text-[#526477]">
+                    <th className="py-1 pr-2">Item</th>
+                    <th className="py-1 pr-2">Topic</th>
+                    <th className="py-1 pr-2">Progress</th>
+                    <th className="py-1">What we checked</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E4EBF2]">
+                  <TableRowsSkeleton rows={6} cols={4} colWidths={["w-14", "w-24", "w-24", "w-56"]} />
+                </tbody>
+              </table>
+            </div>
+          ) : activeItems.length > 0 && (
             <div className="max-h-[340px] overflow-y-auto pr-1">
               <table className="w-full text-left text-[11px]">
                 <thead>
