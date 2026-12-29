@@ -130,11 +130,12 @@ function Add-Tree([string]$RelSubtree, [string]$LocalDir) {
 Add-Tree "datasets/UCSF-PDGM/raw" "F:\ailats_data\AI-LATS\datasets\UCSF-PDGM\raw"
 # 2. Pilot 4 predicted masks (E01 + E02)
 Add-Tree "predictions" "F:\ailats_data\AI-LATS\predictions"
-# 3. Fold 0 & Fold 1 QA reports, metrics, manifests, and all 118 validation predictions
+# 3. Fold 0 & Fold 1 QA reports, metrics, manifests, and all 118 validation predictions (skip top-level Fold 1 duplicate NIfTIs)
 Add-Tree "nnunet/validation/E01_Fold0_epoch250" "G:\My Drive\AI-LATS\nnunet\validation\E01_Fold0_epoch250"
 Add-Tree "nnunet/validation/E01_Fold1_epoch250" "G:\My Drive\AI-LATS\nnunet\validation\E01_Fold1_epoch250"
-# 4. Tiny asymmetric verification phantom (6 files, 308 KB)
-Add-Tree "phantoms/asym_v1" "F:\ailats_data\phantoms\asym_v1"
+$Targets = [System.Collections.ArrayList]@($Targets | Where-Object {
+    -not ($_.rel -match "^nnunet/validation/E01_Fold1_epoch250/UCSF-PDGM-\d+\.nii\.gz$")
+})
 
 Write-Host "=== Total cloud-viewable target files: $($Targets.Count) ==="
 

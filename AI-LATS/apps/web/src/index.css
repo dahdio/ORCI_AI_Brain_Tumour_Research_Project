@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   AI-LATS Design System — Soft UI + Restrained Neumorphism + Dark Imaging
+   AI-LATS Design System - Soft UI + Restrained Neumorphism + Dark Imaging
    Aligned with AI_LATS_Web_Application_UI_UX_Blueprint.md (Blueprint 1.0)
    ========================================================================== */
 
@@ -25,6 +25,25 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  * {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
   body {
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: var(--ailats-canvas);
@@ -39,9 +58,39 @@
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     font-variant-numeric: tabular-nums;
   }
+
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+
+  .scrollbar-hidden {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html,
+    .smooth-scroll {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
-/* Soft Neumorphic shell surfaces (restrained depth — 2 levels only) */
+/* Soft Neumorphic shell surfaces (restrained depth - 2 levels only) */
 .neu-card {
   background-color: var(--ailats-surface);
   border: 1px solid var(--ailats-border);
@@ -105,15 +154,13 @@
   outline-offset: 2px;
 }
 
-/* Dark medical imaging canvas scrollbar */
+/* Keep scrolling functional on dark imaging panels without visible scrollbars */
+.dark-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
 .dark-scroll::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-.dark-scroll::-webkit-scrollbar-track {
-  background: #0B131C;
-}
-.dark-scroll::-webkit-scrollbar-thumb {
-  background: #2C4154;
-  border-radius: 3px;
+  display: none;
+  width: 0;
+  height: 0;
 }
