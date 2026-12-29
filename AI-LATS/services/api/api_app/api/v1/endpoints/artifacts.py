@@ -16,7 +16,12 @@ from ailats_core.storage.gdrive_client import (
     GoogleDriveArtifactClient,
     GoogleDriveNotConfiguredError,
 )
-from api_app.dependencies import provide_db, provide_gdrive_client, provide_local_store
+from api_app.dependencies import (
+    provide_db,
+    provide_gdrive_client,
+    provide_local_store,
+    provide_view_cache_store,
+)
 
 router = APIRouter(prefix="/artifacts", tags=["artifacts"])
 
@@ -72,33 +77,46 @@ def download_artifact(
     request: Request,
     db: Session = Depends(provide_db),
     local_store: LocalArtifactStore = Depends(provide_local_store),
+    view_cache_store: LocalArtifactStore = Depends(provide_view_cache_store),
     gdrive_client: GoogleDriveArtifactClient = Depends(provide_gdrive_client),
 ) -> FileResponse:
-    """Serve verified binary artifact with HTTP Range support (Starlette FileResponse)."""
+    """Serve verified binary artifact with HTTP Range support (Starlette FileResponse).
+
+    Resolution order (Render 512 MB RAM & ephemeral-disk safe):
+    1. Bounded LRU `view_cache_store` (fast cache hit on Render & local)
+    2. Durable `local_store` (fast hit on local Windows workstation)
+    3. On cache miss, stream directly from Google Drive by verified `external_file_id`
+       into the bounded LRU `view_cache_store` with SHA-256 verification.
+    """
     art = db.get(Artifact, artifact_id)
     if art is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Artifact not found")
 
+    local_path = None
     try:
-        local_path = local_store.verify_file(art.storage_key, art.sha256)
-    except FileNotFoundError:
-        if art.storage_provider == "google_drive" and art.external_file_id:
+        try:
+            local_path = view_cache_store.verify_file(art.storage_key, art.sha256)
+        except FileNotFoundError:
             try:
-                local_path = gdrive_client.download_by_file_id(
-                    external_file_id=art.external_file_id,
-                    dest_store=local_store,
-                    storage_key=art.storage_key,
-                    expected_sha256=art.sha256,
-                )
-            except GoogleDriveNotConfiguredError as exc:
-                raise HTTPException(
-                    status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)
-                ) from exc
-        else:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail=f"Artifact binary not available locally: {art.storage_key}",
-            )
+                local_path = local_store.verify_file(art.storage_key, art.sha256)
+            except FileNotFoundError:
+                if art.storage_provider == "google_drive" and art.external_file_id:
+                    try:
+                        local_path = gdrive_client.download_by_file_id(
+                            external_file_id=art.external_file_id,
+                            dest_store=view_cache_store,
+                            storage_key=art.storage_key,
+                            expected_sha256=art.sha256,
+                        )
+                    except GoogleDriveNotConfiguredError as exc:
+                        raise HTTPException(
+                            status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)
+                        ) from exc
+                else:
+                    raise HTTPException(
+                        status_code=status.HTTP_404_NOT_FOUND,
+                        detail=f"Artifact binary not available locally or on Drive: {art.storage_key}",
+                    )
     except ArtifactIntegrityError as exc:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc)

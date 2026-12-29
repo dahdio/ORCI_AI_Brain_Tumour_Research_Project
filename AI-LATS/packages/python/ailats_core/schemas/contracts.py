@@ -40,9 +40,36 @@ class HealthResponse(BaseModel):
     status: Literal["ok", "degraded"]
     postgres: str
     memurai: str
+    execution_mode: str = "local_memurai"
     research_disclaimer: str = (
-        "Research Prototype / In-Silico Simulation — Not for Clinical Treatment Decisions"
+        "Research Prototype / In-Silico Simulation - Not for Clinical Treatment Decisions"
     )
+
+
+# --- Invite-Only Auth (Option A) ---
+
+
+class UserRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: uuid.UUID
+    email: str
+    full_name: str
+    role: str
+    is_active: bool
+    created_at: datetime
+    last_login_at: datetime | None = None
+
+
+class LoginRequest(BaseModel):
+    email: str = Field(min_length=3, max_length=255)
+    password: str = Field(min_length=1, max_length=256)
+
+
+class LoginResponse(BaseModel):
+    user: UserRead
+    access_token: str
+    token_type: str = "bearer"
+    expires_in_seconds: int
 
 
 # --- Datasets ---

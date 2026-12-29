@@ -36,6 +36,14 @@ def submit_job(
     db: Session = Depends(provide_db),
     settings: Settings = Depends(provide_settings),
 ) -> Job:
+    if settings.is_cloud_batch_only and payload.execution_mode == "local_redis":
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=(
+                "Local worker dispatch is disabled in cloud_batch_only mode. "
+                "Submit a 'colab_batch' job or run local processing on the Windows workstation."
+            ),
+        )
     job, _ = create_job_with_outbox(db, payload, stream_name=settings.redis_stream_jobs)
     return job
 

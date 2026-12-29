@@ -9,8 +9,8 @@ from alembic import context
 from sqlalchemy import engine_from_config, pool
 
 from ailats_core.config import get_settings
-from ailats_core.database.session import Base
-import ailats_core.database.models  # noqa: F401 — register all tables on Base.metadata
+from ailats_core.database.session import Base, normalize_database_url
+import ailats_core.database.models  # noqa: F401 - register all tables on Base.metadata
 
 config = context.config
 
@@ -18,7 +18,7 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 # Prefer DATABASE_URL env var or Settings over alembic.ini fallback
-db_url = os.environ.get("DATABASE_URL") or get_settings().database_url
+db_url = normalize_database_url(os.environ.get("DATABASE_URL") or get_settings().database_url)
 config.set_main_option("sqlalchemy.url", db_url)
 
 target_metadata = Base.metadata

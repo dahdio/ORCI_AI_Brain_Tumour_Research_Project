@@ -1,0 +1,36 @@
+# Slim production Dockerfile for AI-LATS FastAPI backend on Render Free (512 MB RAM).
+# Build context: AI-LATS/
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    AILATS_ENV=production \
+    AILATS_EXECUTION_MODE=cloud_batch_only \
+    AILATS_LOCAL_WORKING_DIR=/tmp/ailats_data \
+    AILATS_VIEW_CACHE_DIR=/tmp/ailats_cache \
+    AILATS_VIEW_CACHE_MAX_GB=0.15 \
+    PYTHONPATH=/app/packages/python:/app/services/api:/app
+
+WORKDIR /app
+
+# Install slim Python runtime dependencies
+COPY services/api/requirements.cloud.txt /app/requirements.cloud.txt
+RUN pip install --upgrade pip && pip install -r /app/requirements.cloud.txt
+
+# Copy backend packages, scientific read/analytics modules, migrations, and audit bundles
+COPY packages/python /app/packages/python
+COPY services/api /app/services/api
+COPY ml /app/ml
+COPY pipelines /app/pipelines
+COPY radiotherapy /app/radiotherapy
+COPY database /app/database
+COPY experiments/audit /app/experiments/audit
+COPY scripts/deploy /app/scripts/deploy
+
+RUN mkdir -p /tmp/ailats_data /tmp/ailats_cache
+
+EXPOSE 8000
+
+# Single Uvicorn worker keeps steady-state memory well below Render's 512 MB cap
+CMD ["sh", "-c", "uvicorn api_app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]

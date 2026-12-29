@@ -13,18 +13,34 @@ import type {
   ExperimentEvalSummary,
   HealthResponse,
   JobRead,
+  LoginResponse,
   ModelVersionItem,
   PaginatedWorklistResponse,
   PhantomE03DemoResponse,
   PhantomInfoResponse,
   Phase9AuditSummaryResponse,
   RtTracksSummaryResponse,
+  UserRead,
 } from "../types/api.generated";
 
-const API_BASE = "/api/v1";
+const VITE_API_BASE = (import.meta as unknown as { env?: Record<string, string | undefined> }).env
+  ?.VITE_API_BASE_URL;
+const API_BASE = VITE_API_BASE?.replace(/\/+$/, "") || "/api/v1";
+
+export class ApiError extends Error {
+  status: number;
+  path: string;
+  constructor(status: number, path: string, message: string) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.path = path;
+  }
+}
 
 async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
   const resp = await fetch(`${API_BASE}${path}`, {
+    credentials: "include",
     headers: {
       "Content-Type": "application/json",
       ...(init?.headers ?? {}),
@@ -33,13 +49,30 @@ async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
   });
   if (!resp.ok) {
     const body = await resp.text().catch(() => "");
-    throw new Error(`API ${resp.status} on ${path}: ${body || resp.statusText}`);
+    throw new ApiError(
+      resp.status,
+      path,
+      `API ${resp.status} on ${path}: ${body || resp.statusText}`
+    );
   }
   return (await resp.json()) as T;
 }
 
 export const apiClient = {
   getHealth: () => fetchJson<HealthResponse>("/health"),
+
+  login: (email: string, password: string) =>
+    fetchJson<LoginResponse>("/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ email, password }),
+    }),
+
+  logout: () =>
+    fetchJson<{ status: string }>("/auth/logout", {
+      method: "POST",
+    }),
+
+  getMe: () => fetchJson<UserRead>("/auth/me"),
 
   getDashboardSummary: () => fetchJson<DashboardSummaryResponse>("/dashboard/summary"),
 

@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: ai-lats-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: AI-LATS
+    dockerfilePath: ./Dockerfile.api
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: AILATS_ENV
+        value: production
+      - key: AILATS_EXECUTION_MODE
+        value: cloud_batch_only
+      - key: AILATS_AUTH_ENABLED
+        value: "true"
+      - key: AILATS_AUTH_TOKEN_TTL_HOURS
+        value: "24"
+      - key: AILATS_LOCAL_WORKING_DIR
+        value: /tmp/ailats_data
+      - key: AILATS_VIEW_CACHE_DIR
+        value: /tmp/ailats_cache
+      - key: AILATS_VIEW_CACHE_MAX_GB
+        value: "0.15"
+      - key: DATABASE_URL
+        sync: false
+      - key: AILATS_AUTH_SECRET
+        generateValue: true
+      - key: AILATS_MANIFEST_HMAC_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: GDRIVE_SERVICE_ACCOUNT_JSON
+        sync: false

@@ -321,6 +321,11 @@ def get_asymmetric_phantom_e03_demo(
     cal_adc = pdir / "phantom_asymmetric_ADC_calibrated_mm2s.nii.gz"
 
     if not raw_adc.is_file() or not mask_path.is_file():
+        from pipelines.preprocessing.phantom import generate_asymmetric_geometric_phantom
+
+        generate_asymmetric_geometric_phantom(pdir)
+
+    if not raw_adc.is_file() or not mask_path.is_file():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Asymmetric phantom missing")
 
     if not cal_adc.is_file():

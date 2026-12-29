@@ -491,7 +491,13 @@ def get_case_detail(case_id: uuid.UUID, db: Session = Depends(provide_db)) -> Ca
 
 
 def _phantom_dir(settings: Settings) -> Path:
-    return settings.local_working_dir / "phantoms" / "asym_v1"
+    pdir = settings.local_working_dir / "phantoms" / "asym_v1"
+    meta_path = pdir / "phantom_asymmetric_metadata.json"
+    if not meta_path.is_file():
+        from pipelines.preprocessing.phantom import generate_asymmetric_geometric_phantom
+
+        generate_asymmetric_geometric_phantom(pdir)
+    return pdir
 
 
 @router.get("/phantoms/asymmetric", response_model=PhantomInfoResponse)

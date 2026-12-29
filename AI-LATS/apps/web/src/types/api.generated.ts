@@ -1,6 +1,6 @@
 /*
  * AUTO-GENERATED from FastAPI OpenAPI 3.1 specification (AI-LATS v0.2.0).
- * Do NOT edit manually — regenerate with scripts/phase2/export_openapi_types.py
+ * Do NOT edit manually - regenerate with scripts/phase2/export_openapi_types.py
  */
 
 export interface ArtifactCreate {
@@ -318,7 +318,25 @@ export interface HealthResponse {
   status: "ok" | "degraded";
   postgres: string;
   memurai: string;
+  execution_mode?: string;
   research_disclaimer?: string;
+}
+
+export interface UserRead {
+  id: string;
+  email: string;
+  full_name: string;
+  role: string;
+  is_active: boolean;
+  created_at: string;
+  last_login_at?: string | null;
+}
+
+export interface LoginResponse {
+  user: UserRead;
+  access_token: string;
+  token_type: string;
+  expires_in_seconds: number;
 }
 
 export interface JobCreate {

@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { apiClient } from "../api/client";
+import { useAuth } from "./AuthContext";
 import type {
   CaseDetailResponse,
   DashboardSummaryResponse,
@@ -20,6 +21,7 @@ interface CaseContextValue {
 const CaseContext = createContext<CaseContextValue | undefined>(undefined);
 
 export const CaseProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { user } = useAuth();
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [dashboard, setDashboard] = useState<DashboardSummaryResponse | null>(null);
   const [activeCaseId, setActiveCaseId] = useState<string | null>(null);
@@ -28,6 +30,13 @@ export const CaseProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [apiError, setApiError] = useState<string | null>(null);
 
   const refreshGlobal = useCallback(async () => {
+    if (!user) {
+      setDashboard(null);
+      setActiveCaseId(null);
+      setActiveCaseDetail(null);
+      setApiError(null);
+      return;
+    }
     try {
       setApiError(null);
       const [h, d] = await Promise.all([
@@ -44,14 +53,14 @@ export const CaseProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch (err) {
       setApiError(err instanceof Error ? err.message : "Failed to reach FastAPI backend");
     }
-  }, []);
+  }, [user]);
 
   useEffect(() => {
     void refreshGlobal();
   }, [refreshGlobal]);
 
   useEffect(() => {
-    if (!activeCaseId) {
+    if (!user || !activeCaseId) {
       setActiveCaseDetail(null);
       return;
     }

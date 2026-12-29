@@ -13,8 +13,18 @@ class Base(DeclarativeBase):
     """Shared declarative base for all AI-LATS PostgreSQL models."""
 
 
+def normalize_database_url(url: str) -> str:
+    """Normalize standard Neon/Render Postgres URLs to SQLAlchemy psycopg3 driver."""
+    clean = url.strip()
+    if clean.startswith("postgres://"):
+        return "postgresql+psycopg://" + clean[len("postgres://") :]
+    if clean.startswith("postgresql://"):
+        return "postgresql+psycopg://" + clean[len("postgresql://") :]
+    return clean
+
+
 def build_engine(database_url: str | None = None) -> Engine:
-    url = database_url or get_settings().database_url
+    url = normalize_database_url(database_url or get_settings().database_url)
     return create_engine(
         url,
         pool_pre_ping=True,

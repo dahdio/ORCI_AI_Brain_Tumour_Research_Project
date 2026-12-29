@@ -32,13 +32,63 @@ class LocalArtifactStore:
         self.cache_max_bytes = cache_max_bytes
 
     def resolve_safe_path(self, storage_key: str) -> Path:
-        clean_key = storage_key.lstrip("/\\").replace("\\", "/")
+        clean_key = storage_key.replace("\\", "/")
+        # Normalize any legacy Windows drive prefix (e.g. F:/ailats_data/AI-LATS/...) safely
+        lower = clean_key.lower()
+        for legacy_prefix in ("f:/ailats_data/", "c:/ailats_data/"):
+            if lower.startswith(legacy_prefix):
+                clean_key = clean_key[len(legacy_prefix) :]
+                break
+        clean_key = clean_key.lstrip("/")
         candidate = (self.root_dir / clean_key).resolve()
         try:
             candidate.relative_to(self.root_dir)
         except ValueError as exc:
             raise ArtifactIntegrityError(f"Path traversal blocked for storage_key: {storage_key}") from exc
         return candidate
+
+    def import_temp_file_verified(
+        self, tmp_path: Path, storage_key: str, expected_sha256: str
+    ) -> StoredFileInfo:
+        """Verify SHA-256 of a streamed temp file on disk and atomically store it (low-RAM)."""
+        dest = self.resolve_safe_path(storage_key)
+        try:
+            digest = sha256_file(tmp_path)
+            if digest != expected_sha256:
+                raise ArtifactIntegrityError(
+                    f"Downloaded artifact '{storage_key}' failed SHA-256 verification: "
+                    f"expected {expected_sha256}, got {digest}"
+                )
+            size = tmp_path.stat().st_size
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            if dest.exists():
+                existing_sha = sha256_file(dest)
+                if existing_sha == expected_sha256:
+                    tmp_path.unlink(missing_ok=True)
+                    os.utime(dest, None)
+                    return StoredFileInfo(
+                        storage_key=storage_key.lstrip("/\\").replace("\\", "/"),
+                        local_path=dest,
+                        sha256=existing_sha,
+                        size_bytes=dest.stat().st_size,
+                    )
+                raise ArtifactIntegrityError(
+                    f"Immutable artifact already exists at '{storage_key}' with different digest"
+                )
+            try:
+                os.replace(tmp_path, dest)
+            except OSError:
+                shutil.move(str(tmp_path), str(dest))
+        except Exception:
+            tmp_path.unlink(missing_ok=True)
+            raise
+        self._evict_lru_if_needed(protect=dest)
+        return StoredFileInfo(
+            storage_key=storage_key.lstrip("/\\").replace("\\", "/"),
+            local_path=dest,
+            sha256=digest,
+            size_bytes=size,
+        )
 
     def write_immutable_bytes(self, storage_key: str, data: bytes) -> StoredFileInfo:
         dest = self.resolve_safe_path(storage_key)

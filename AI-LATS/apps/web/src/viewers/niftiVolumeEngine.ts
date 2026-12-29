@@ -140,7 +140,7 @@ export async function loadNiftiAsCanonicalRas(
   options: { isMask?: boolean; signal?: AbortSignal } = {}
 ): Promise<CanonicalRasVolume> {
   const isMask = Boolean(options.isMask);
-  const resp = await fetch(url, { signal: options.signal });
+  const resp = await fetch(url, { signal: options.signal, credentials: "include" });
   if (!resp.ok) {
     throw new Error(`Failed to fetch NIfTI (${resp.status}) from ${url}`);
   }
